@@ -2,7 +2,7 @@
 
 ## 4.10.1. Unowned References
 
-Normally when creating an object in Vala you are returned a reference to
+Normally when creating an object in NeoVala you are returned a reference to
 it. Specifically this means that as well as being passed a pointer to
 the object in memory, it is also recorded in the object itself that this
 pointer exists. Similarly, whenever another reference to the object is
@@ -54,7 +54,7 @@ If the calling code is written as
 Object o = get_unowned_ref ();
 ```
 
-Vala will try to either obtain a reference of or a duplicate of the
+NeoVala will try to either obtain a reference of or a duplicate of the
 instance the unowned reference pointing to.
 
 ## 4.10.3. Properties ownership
@@ -153,7 +153,7 @@ The keyword `owned` is used to transfer ownership.
 -   As a prefix of a parameter type, it means that ownership of the
     object is transferred into this code context.
 -   As a type conversion operator, it can be used to avoid duplicating
-    non-reference counting classes, which is usually impossible in Vala.
+    non-reference counting classes, which is usually impossible in NeoVala.
     For example,
 
 ```vala

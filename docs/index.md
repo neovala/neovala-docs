@@ -2,19 +2,22 @@
 sidebar: false
 ---
 
-# Vala Documentation
+# NeoVala Documentation
 
 ## Introduction
 
-Vala is a programming language using modern high-level abstractions
+NeoVala is a fork of the Vala programming language that is maintained in a way
+to encourage accelerated progress across its entire ecosystem.
+
+NeoVala is a programming language using modern high-level abstractions
 without imposing additional runtime requirements and without using a
 different ABI compared to applications and libraries written in C.
 
-Vala uses the GObject type system and has additional code generation
-routines that make targeting the GNOME stack simple. Vala has many other
+NeoVala uses the GObject type system and has additional code generation
+routines that make targeting the GNOME stack simple. NeoVala has many other
 uses where native binaries are required.
 
-[Learn more about Vala](https://vala.dev/about/)
+[Learn more about NeoVala](https://neovala.dev/about/)
 
 ## Sections
 
@@ -32,18 +35,18 @@ uses where native binaries are required.
 - [Reference Manual](https://gnome.pages.gitlab.gnome.org/vala/manual/index.html)
 - [GNOME Developer Documentation](https://developer.gnome.org/documentation/)
 - [elementary OS Developer Documentation](https://docs.elementary.io/develop)
-- [Vala Compiler Repository](https://gitlab.gnome.org/GNOME/vala)
-- [Vala Website](https://vala.dev)
+- [NeoVala Compiler Repository](https://github.com/neovala/neovala)
+- [NeoVala Website](https://neovala.dev/)
 - [Vala Project GNOME Wiki (Retired)](https://wiki.gnome.org/Projects/Vala)
 - [Introducing Vala Programming (O'Reilly Book)](https://www.oreilly.com/library/view/introducing-vala-programming/9781484253809/)
 - [vala-list (Mailing list archives)](https://mail.gnome.org/archives/vala-list/)
 - [vala-devel-list (Mailing list archives)](https://mail.gnome.org/archives/vala-devel-list/)
-- [awesome-vala (A curated list of Vala projects)](https://github.com/vala-lang/awesome-vala)
+- [awesome-vala (A curated list of NeoVala projects)](https://github.com/vala-lang/awesome-vala)
 
 ## Community
 
-- [Vala Community Links](https://vala.dev/#community)
+- [NeoVala Community Links](https://neovala.dev/#community)
 
 ## Contribute
 
-- [View the source code of this documentation](https://github.com/vala-lang/vala-docs)
+- [View the source code of this documentation](https://github.com/neovala/neovala-docs)

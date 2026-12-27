@@ -2,7 +2,7 @@
 
 ## 2.7.1. Methods
 
-Functions are called **methods** in Vala, regardless of whether they are
+Functions are called **methods** in NeoVala, regardless of whether they are
 defined inside a class or not. From now on we will stick to the term
 **method**.
 
@@ -17,18 +17,18 @@ arguments, one an integer and the other an `Object` (the first passed by
 value, the second as a reference as described). The method will return
 an integer, which in this case is 1.
 
-All Vala methods are C functions, and therefore take an arbitrary number
+All NeoVala methods are C functions, and therefore take an arbitrary number
 of arguments and return one value (or none if the method is declared
 `void`). They may approximate more return values by placing data in
 locations known to the calling code. Details of how to do this are in
 the "Parameter Directions" section in the advanced part of this
 tutorial.
 
-The naming convention for methods in Vala is `all_lower_case` with
+The naming convention for methods in NeoVala is `all_lower_case` with
 underscores as word separators. This may be a little bit unfamiliar to
 C# or Java programmers who are accustomed to `CamelCase` or
 `mixedCamelCase` method names. But with this style you will be
-consistent with other Vala and C/GObject libraries.
+consistent with other NeoVala and C/GObject libraries.
 
 It is not possible to have multiple methods with the same name but
 different signature within the same scope ("method overloading"):
@@ -38,8 +38,8 @@ void draw (string text) { }
 void draw (Shape shape) { }  // not possible
 ```
 
-This is due to the fact that libraries produced with Vala are intended
-to be usable for C programmers as well. In Vala, you would do something
+This is due to the fact that libraries produced with NeoVala are intended
+to be usable for C programmers as well. In NeoVala, you would do something
 like this instead:
 
 ```vala
@@ -59,7 +59,7 @@ void f (int x) { f (x, "hello"); }           // not possible
 ```
 
 In this case you can use
-Vala's default argument feature for method parameters in order to achieve a similar behavior with just one method.  
+NeoVala's default argument feature for method parameters in order to achieve a similar behavior with just one method.  
 You can define default values for the last parameters of a method, so that you don't
 have to pass them explicitly to a method call:
 
@@ -77,9 +77,9 @@ f (2, "hi", 0.75);
 
 It's even possible to define methods with real variable-length argument lists (`varargs`) like `stdout.printf ()`, 
 although not necessarily recommended.  You will learn how to do that later.  
-Vala performs a basic nullability check on the method parameters and return values.  
+NeoVala performs a basic nullability check on the method parameters and return values.  
 If it is allowable for a method parameter or a return value to be `null`, the type symbol should be postfixed with a `?` 
-modifier.  This extra information helps the Vala compiler to perform static checks and to add runtime assertions on the 
+modifier.  This extra information helps the NeoVala compiler to perform static checks and to add runtime assertions on the 
 preconditions of the methods, which may help in avoiding related errors such as dereferencing a `null`
 reference.
 ```vala
@@ -131,7 +131,7 @@ class Foo {
     }    
 }
 ```
-More samples in the [Delegates section of the Vala Reference Manual](https://gnome.pages.gitlab.gnome.org/vala/manual/delegates.html).  
+More samples in the [Delegates section of the NeoVala Reference Manual](https://gnome.pages.gitlab.gnome.org/vala/manual/delegates.html).  
 
 ## 2.7.3. Anonymous Methods / Closures (Lambda Expressions) {#_2-7-3-anonymous-methods-closures}
 
@@ -139,7 +139,7 @@ More samples in the [Delegates section of the Vala Reference Manual](https://gno
 (a) => { stdout.printf ("%d\n", a); }
 ```
 
-An **anonymous method**, also known as **lambda expression**, **function literal** or **closure**, can be defined in Vala with 
+An **anonymous method**, also known as **lambda expression**, **function literal** or **closure**, can be defined in NeoVala with 
 the `=>` operator. The parameter list is on the left hand side of the operator, the method body on the right hand side.  
 An anonymous method standing by itself like the one above does not make much sense.  
 It is only useful if you assign it directly to a variable of a delegate type or pass it as a method argument to another 
@@ -285,7 +285,7 @@ using NameSpaceName;
 
 For example, if the namespace `Gtk` is imported with `using Gtk;` you can simply write `Window` instead of `Gtk.Window`. 
 A fully qualified name would only be necessary in case of ambiguity, for example between `GLib.Object` and `Gtk.Object`.  
-The namespace `GLib` is imported by default.  Imagine an invisible `using GLib;` line at the beginning of every Vala 
+The namespace `GLib` is imported by default.  Imagine an invisible `using GLib;` line at the beginning of every NeoVala 
 file.  Everything that you don't put into a separate namespace will land in the anonymous global namespace. 
 If you have to reference the global namespace explicitly due to ambiguity you can do that with the `global::` prefix.
 
@@ -306,7 +306,7 @@ struct StructName {
 }
 ```
 
-defines a `struct` type, i.e., a compound value type. A Vala
+defines a `struct` type, i.e., a compound value type. A NeoVala
 struct may have methods in a limited way and also may have private
 members, meaning the explicit `public` access modifier is
 required.
@@ -484,7 +484,7 @@ interface InterfaceName : SuperInterfaceName {
 
 Defines an interface, i.e., a non-instantiable type. In order to create
 an instance of an interface, you must first implement its abstract
-methods in a non-abstract class. Vala interfaces are more powerful than
+methods in a non-abstract class. NeoVala interfaces are more powerful than
 Java or C# interfaces. In fact, they can be used as
 [mixins](https://en.wikipedia.org/wiki/Mixin). The details of interfaces
 are described in the section about object-oriented programming.

@@ -10,7 +10,7 @@ p3.X = 2;
 p3.Y = 3;
 ```
 
-Vala: structs are instantiated without using the `new` operator.
+NeoVala: structs are instantiated without using the `new` operator.
 
 ```vala
 var p1 = Point ();
@@ -18,5 +18,5 @@ var p2 = Point () { x = 2, y = 3 };
 Point p3 = { 2, 3 };
 ```
 
-Vala structs must be initialized before first use. A Vala struct cannot
+NeoVala structs must be initialized before first use. A NeoVala struct cannot
 implement interfaces.

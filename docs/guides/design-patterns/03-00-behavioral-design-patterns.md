@@ -274,7 +274,7 @@ container-specific and thus cannot be decoupled.
 
 **Programmatic example**
 
-In Vala, we'll use Libgee, which implements collections and derivatives,
+In NeoVala, we'll use Libgee, which implements collections and derivatives,
 including iterators. Translating our radio stations example from above.
 First, we have `RadioStation`
 

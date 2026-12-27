@@ -1,6 +1,6 @@
 # 3.4. Binding to C Heap Handlers
 
-One of the unique features of Vala is to have both singly-owned
+One of the unique features of NeoVala is to have both singly-owned
 instances and reference-counted instances. Reference-counted instances
 can be stored in new locations and memory management done by counting
 the number of references; destruction of the instance is done when there
@@ -11,13 +11,13 @@ the instance is destroyed. Reference-counted objects can thus be
 cannot be copied without duplicating the actual data in them, if that is
 even possible.
 
-While this is primarily a concern for objects, all instances in Vala
+While this is primarily a concern for objects, all instances in NeoVala
 must subscribe to one of these memory management schemes. Different
 types of objects can follow different schemes and some types can
 subscribe to different schemes depending on subtle differences in
 declaration.
 
-| **Vala Type**                   | **Scheme**        | **C Type**                                   | **Memory Management Binding Needed?**        |
+| **NeoVala Type**                   | **Scheme**        | **C Type**                                   | **Memory Management Binding Needed?**        |
 |---------------------------------|-------------------|----------------------------------------------|----------------------------------------------|
 | Enum and Flag                   | Value             | int                                          | No                                           |
 | Delegate `(has_target = false)` | Value             | Function Pointer                             | No                                           |

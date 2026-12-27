@@ -21,7 +21,7 @@ public class Person {
 }
 ```
 
-Vala: language support for properties, `get { }` and `set { }` blocks, can be accessed like fields
+NeoVala: language support for properties, `get { }` and `set { }` blocks, can be accessed like fields
 
 ```vala
 public class Person : Object {

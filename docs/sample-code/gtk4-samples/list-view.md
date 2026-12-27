@@ -122,7 +122,7 @@ The same sample, with the UI described in
 being built in code.
 
 The item layouts are defined in Blueprint using `BuilderListItemFactory`, so the
-Vala setup and bind handlers are no longer needed.
+NeoVala setup and bind handlers are no longer needed.
 
 ### Source Code
 

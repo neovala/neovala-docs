@@ -1,8 +1,8 @@
 # SDL samples
 
-Adapted from the archived GNOME Wiki page [Projects/Vala/SDLSample](https://wiki.gnome.org/Projects/Vala/SDLSample). That page targeted SDL 1.2 with `SDLGraphics` circles. SDL 1.2 is obsolete; the runnable sample below targets SDL 3 with Vala bindings from [sdl3-vapi](https://codeberg.org/edwood-grant/sdl3-vapi) (third-party vapi files; not shipped with Vala).
+Adapted from the archived GNOME Wiki page [Projects/Vala/SDLSample](https://wiki.gnome.org/Projects/Vala/SDLSample). That page targeted SDL 1.2 with `SDLGraphics` circles. SDL 1.2 is obsolete; the runnable sample below targets SDL 3 with NeoVala bindings from [sdl3-vapi](https://codeberg.org/edwood-grant/sdl3-vapi) (third-party vapi files; not shipped with NeoVala).
 
-Install SDL 3 development libraries on your system (`sdl3` for pkg-config). Clone or download [sdl3-vapi](https://codeberg.org/edwood-grant/sdl3-vapi) and point `valac` at its `vapi/` directory with `--vapidir`. Do not mix these bindings with Vala’s built-in SDL 2 vapi: both use the `SDL` namespace and are incompatible (see the sdl3-vapi README).
+Install SDL 3 development libraries on your system (`sdl3` for pkg-config). Clone or download [sdl3-vapi](https://codeberg.org/edwood-grant/sdl3-vapi) and point `valac` at its `vapi/` directory with `--vapidir`. Do not mix these bindings with NeoVala’s built-in SDL 2 vapi: both use the `SDL` namespace and are incompatible (see the sdl3-vapi README).
 
 ## SDL 3: window, renderer, random rectangles
 

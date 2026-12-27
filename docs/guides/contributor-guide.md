@@ -1,30 +1,27 @@
-# Documentation for Contributors to Vala
+# Documentation for Contributors to NeoVala
 
-Vala follows a collaborative, open source development model. The
+NeoVala follows a collaborative, open source development model. The
 following guidelines are here to help if you want to contribute back to
 the project.
 
 ## Building from Source
 
-See the ['Building Vala' section of the README.md file](https://gitlab.gnome.org/GNOME/vala/-/blob/master/README.md) in
-Vala's source repository.
+See the ['Building NeoVala' section of the README.md file](https://github.com/neovala/neovala/blob/main/README.md) in
+NeoVala's source repository.
 
 ## Development Process
 
 ### Submitting Bug Reports
 
-Vala uses [GNOME's GitLab](https://gitlab.gnome.org/GNOME/vala/issues) to track issues.
+NeoVala uses [GitHub issues](https://github.com/neovala/neovala/issues) to track issues.
 
 ### Submitting Patches
 
-Patches should be submitted through Vala's GNOME GitLab instance as a
-[merge request](https://gitlab.gnome.org/GNOME/vala/merge_requests). See
-the [GNOME Project Handbook - Change Submission Page](https://handbook.gnome.org/development/change-submission.html)
-for more details.
+Patches should be submitted through NeoVala's GitHub repository as a
+[pull request](https://github.com/neovala/neovala/pulls).
 
-If you are not a GNOME developer then you will need to first create a
-fork of Vala to your personal GNOME GitLab instance, which you then
-clone to your local machine.
+First create a fork of NeoVala under your GitHub account, then clone it to
+your local machine.
 
 Patches to the compiler should include one or more test cases.
 
@@ -32,16 +29,16 @@ Patches will also be accepted as attachments to an issue.
 
 ### Reviewing and Updating Patches
 
-#### Testing and Reviewing Merge Requests (As a non-maintainer)
+#### Testing and Reviewing Pull Requests (As a non-maintainer)
 
-Testing and reviewing merge requests helps reduce the burden on the maintainers and helps speed up development of the project.
+Testing and reviewing pull requests helps reduce the burden on the maintainers and helps speed up development of the project.
 
-For example: If there's a merge request that adds a feature that you like, helping test and review the merge request may speed up the amount of time it takes to get the feature added into the project.
+For example: If there's a pull request that adds a feature that you like, helping test and review the pull request may speed up the amount of time it takes to get the feature added into the project.
 
-#### Keeping your pending merge requests up-to-date
+#### Keeping your pending pull requests up-to-date
 
-If your merge request requires updating after review then squash the changes (`git rebase --interactive`) and force push (`git push --force`) the updated branch to your
-GNOME GitLab instance. GitLab will then pick up the changes and show them in the merge request.
+If your pull request requires updating after review then squash the changes (`git rebase --interactive`) and force push (`git push --force`) the updated branch to your
+GitHub fork. GitHub will then pick up the changes and show them in the pull request.
 
 ### Committing Patches
 
@@ -53,19 +50,19 @@ titles typically have the following format: `type_or_location_of_change: Summary
 Here's are some examples: 
 - "glib-2.0: allow FileUtils.open_tmp's first argument to be null".
 - "ci: Skip meson dist in flatpak jobs"
-- "vala: Keep depfile empty if no dependencies were written"
+- "NeoVala: Keep depfile empty if no dependencies were written"
 
 If changes have been made to multiple parts of the repo, you can reference multiple locations in a comma-separated list
-like this: "vala, libvaladoc: Fix color support detection in log reporting".
+like this: "NeoVala, libvaladoc: Fix color support detection in log reporting".
 
 While this commit title format is not mandatory, it does give reviewers context of the changes made
 in your commits at a glance.
 
-Merge requests titles tend to use the same title conventions too.
+Pull request titles tend to use the same title conventions too.
 
 ## Maintaining Bindings
 
-The Vala repository carries a number of bindings to libraries. The
+The NeoVala repository carries a number of bindings to libraries. The
 bindings are written in one of three ways:
 
 1.  Manually
@@ -83,10 +80,10 @@ directory then the VAPI is generated from a GIDL file. For example the
 `gtk+-2.0.vapi` is generated from a GIDL file, but the `gtk+-3.0.vapi`
 is generated from the GIR.
 
-Patches should be submitted through the merge request process
+Patches should be submitted through the pull request process
 [outlined above](#submitting-patches).
 Patches for generated bindings should also include the changes to the
-VAPI itself. The Vala repository keeps the generated VAPIs in version
+VAPI itself. The NeoVala repository keeps the generated VAPIs in version
 control as well as the metadata. There is no need for test cases to be
 added for bindings.
 
@@ -111,7 +108,7 @@ This will generate output similar to
 
 ### Debugging
 
-Using `--enable-debug` will include debugging symbols in the Vala
+Using `--enable-debug` will include debugging symbols in the NeoVala
 compiler:
 
 ```shell
@@ -119,7 +116,7 @@ make distclean
 ./autogen.sh --enable-debug
 ```
 
-This will enable Vala source files with line numbers to be shown when
+This will enable NeoVala source files with line numbers to be shown when
 using `gdb` to generate a backtrace after a segmentation fault.
 
 You can also change GLib criticals and warnings to generate a
@@ -134,6 +131,8 @@ See [Running and debugging GLib Applications](https://developer.gnome.org/glib/s
 for more information on `G_DEBUG`.
 
 ### The Build Server
+
+This server belongs to upstream Vala.
 
 Vala maintainers make use of a [Buildbot server](http://paldo.org:8010/)
 to build a selection of projects written in Vala with a version of Vala

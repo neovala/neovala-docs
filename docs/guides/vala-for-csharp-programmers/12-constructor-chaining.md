@@ -14,7 +14,7 @@ class Foo : Bar
 }
 ```
 
-Vala: base call inside constructor
+NeoVala: base call inside constructor
 
 ```vala
 class Foo : Bar {
@@ -37,7 +37,7 @@ class Foo
 }
 ```
 
-Vala
+NeoVala
 
 ```vala
 class Foo : Object {

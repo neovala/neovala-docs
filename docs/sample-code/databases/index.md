@@ -1,6 +1,6 @@
 # Database samples
 
-These pages contain database-related Vala examples.
+These pages contain database-related NeoVala examples.
 
 <ul class="section-toc">
 <li><a href="./sqlite-sample">SQLite (sqlite3)</a></li>

@@ -1,10 +1,10 @@
 # 7.1. valac
 
-`valac` is the Vala compiler. Its primary function is to transform
-Vala code into compilable C code.
+`valac` is the NeoVala compiler. Its primary function is to transform
+NeoVala code into compilable C code.
 
-You can generally ignore warnings from the C compiler when using Vala
-and just need to notice the warnings from `valac` Vala has better
+You can generally ignore warnings from the C compiler when using NeoVala
+and just need to notice the warnings from `valac` NeoVala has better
 information than the C compiler, so it knows certain things are valid
 when the C compiler has no way of knowing that.
 
@@ -18,7 +18,7 @@ generates code which is compatible with older versions of the
 `GLib`. Some methods may have been deprecated in your new version of GLib
 so that C language compiler will warn you.
 
-Imagine a machine with older glib version want to run your vala program!
+Imagine a machine with older glib version want to run your NeoVala program!
 
 valac could generate C code with target GLib version:
 

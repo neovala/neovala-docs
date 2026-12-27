@@ -17,7 +17,7 @@ using (var res = new MyResource()) {
 }
 ```
 
-Vala: destructors are deterministic, you can implement the
+NeoVala: destructors are deterministic, you can implement the
 [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization)
 pattern with destructor
 

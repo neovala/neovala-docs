@@ -4,7 +4,7 @@ This sample shows how to walk a Unicode string with `get_next_char`, obtain each
 `unichar`, and inspect its [`UnicodeType`](https://valadoc.org/glib-2.0/GLib.UnicodeType.html).
 
 Adapted from the archived
-[Vala Character Sample](https://wiki.gnome.org/Projects/Vala/CharacterSample) page. 
+[NeoVala Character Sample](https://wiki.gnome.org/Projects/Vala/CharacterSample) page. 
 
 See [Language Features and Introductory Samples](../language-features-and-introductory-samples) for the full set.
 

@@ -10,7 +10,7 @@ interface IFoo
 }
 ```
 
-Vala: `public abstract` necessary
+NeoVala: `public abstract` necessary
 
 ```vala
 interface Foo {
@@ -19,8 +19,8 @@ interface Foo {
 }
 ```
 
-Why? Because Vala interfaces may have non-abstract methods (i.e. methods
-with implementations) and `private` methods! This means Vala interfaces
+Why? Because NeoVala interfaces may have non-abstract methods (i.e. methods
+with implementations) and `private` methods! This means NeoVala interfaces
 can be used as [mixins](https://en.wikipedia.org/wiki/Mixin) (restricted
 form of multiple inheritance).
 
@@ -46,7 +46,7 @@ class Demo : IfaceB
 }
 ```
 
-Vala: interface prerequisites
+NeoVala: interface prerequisites
 
 ```vala
 interface IfaceA : Object {
@@ -63,11 +63,11 @@ class Demo : Object, IfaceA, IfaceB {
 }
 ```
 
-Interfaces in Vala may not inherit from other interfaces, but they may
+Interfaces in NeoVala may not inherit from other interfaces, but they may
 declare other interfaces to be prerequisites, which works in roughly the
 same way. Interfaces may also have a class as a prerequisite. This is
 often used to ensure that an instance of an interface is also an
 `Object` subclass. The fact that interfaces cannot inherit from other
-interfaces is mostly only a technical distinction - in practice Vala's
+interfaces is mostly only a technical distinction - in practice NeoVala's
 system works the same as C# in this area, but with the extra feature of
 prerequisite classes.

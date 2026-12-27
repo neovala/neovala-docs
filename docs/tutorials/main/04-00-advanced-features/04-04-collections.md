@@ -1,7 +1,7 @@
 # 4.4. Collections
 
 [Gee](https://wiki.gnome.org/Projects/Libgee) is a library of collection
-classes, written in Vala. The classes should all be familiar to users of
+classes, written in NeoVala. The classes should all be familiar to users of
 libraries such as Java's Foundation Classes. Gee consists of a set of
 interfaces and various types that implement these in different ways.
 
@@ -26,7 +26,7 @@ used with existing code.
 
 Also common to every `Collection` type is the `Iterable` interface. This
 means that any object in this category can be iterated through using a
-standard set of methods, or directly in Vala using the `foreach` syntax.
+standard set of methods, or directly in NeoVala using the `foreach` syntax.
 
 All classes and interfaces use the generics system. This means that they
 must be instantiated with a particular type or set of types that they

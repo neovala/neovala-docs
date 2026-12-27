@@ -4,7 +4,7 @@ Open an SQLite database through Libgda, create tables, insert rows, and run `SEL
 
 The program expects to use (or create) a SQLite database file named `test.db` in the current working directory, matching the default connection string `SQLite://DB_DIR=.;DB_NAME=test`.
 
-You need Libgda 5.x (or newer), its Vala bindings, and `libxml-2.0` as used by the VAPI. If your distribution splits GIR/VAPI packages, install the development package that provides `libgda-5.0.vapi`.
+You need Libgda 5.x (or newer), its NeoVala bindings, and `libxml-2.0` as used by the VAPI. If your distribution splits GIR/VAPI packages, install the development package that provides `libgda-5.0.vapi`.
 
 ```vala
 /* file: gda-sample.vala */

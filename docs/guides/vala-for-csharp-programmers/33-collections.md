@@ -2,7 +2,7 @@
 
 C#: `System.Collections.Generic` namespace
 
-Vala: `Gee` namespace, `--pkg gee-0.8`,
+NeoVala: `Gee` namespace, `--pkg gee-0.8`,
 [Libgee](https://wiki.gnome.org/Projects/Libgee)
 
 Rough equivalents:
@@ -33,7 +33,7 @@ _Interfaces_:
 See [Gee Examples](../../sample-code/basics/gee-samples)
 
 You can access and assign Gee collection items via indexers (e.g.
-`my_map[key]` is equivalent to `my_map.get (key)`). Vala supports an
+`my_map[key]` is equivalent to `my_map.get (key)`). NeoVala supports an
 `in` operator for collections: `x in my_collection` is equivalent to
 `my_collection.contains (x)`. This operator also works with strings,
 even though strings are not collections.

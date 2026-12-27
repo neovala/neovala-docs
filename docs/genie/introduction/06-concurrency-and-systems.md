@@ -95,7 +95,7 @@ resumes correctly.
 
 ### GVariant
 
-The Vala compiler contains a module to generate
+The NeoVala compiler contains a module to generate
 [`GVariant`](https://valadoc.org/glib-2.0/GLib.Variant). This is used in
 Genie by casting to `Variant`. `GVariant` is used by GLib libraries for
 serialization and deserialization, for example in D-Bus APIs and `GSettings`.
@@ -110,7 +110,7 @@ Genie.
 GLib has functions to access
 [environment variables](https://en.wikipedia.org/wiki/Environment_variable).
 These functions are cross-platform and work on Windows and POSIX
-environments, such as Linux and macOS. They are bound in Vala within the
+environments, such as Linux and macOS. They are bound in NeoVala within the
 [`GLib.Environment`](https://valadoc.org/glib-2.0/GLib.Environment.html)
 namespace. The following Genie code example lists all the variables in its
 environment using a string template to format the output:

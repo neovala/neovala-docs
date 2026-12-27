@@ -436,7 +436,7 @@ creating an object from scratch and setting it up.
 
 **Programmatic Example**
 
-In Vala, there's no 'native', generic, shallow or deep, 'clone' method
+In NeoVala, there's no 'native', generic, shallow or deep, 'clone' method
 and this topic is a bit controversial, so we just implement a clone
 method that returns another instance of the same class with duplicated
 properties.

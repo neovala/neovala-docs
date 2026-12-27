@@ -76,7 +76,7 @@ used later by `Vala.NullChecker`.
 
 Symbol Resolution runs before there is any dedicated attribute processing
 step (there isn't one - see
-[3.2.5. Attributes](./03-02-parser#3-2-5-attributes) for why), so where
+[3.2.5. Attributes](./03-02-parser#_3-2-5-attributes) for why), so where
 `Vala.SymbolResolver` needs to know something an attribute encodes, it reads
 it straight off the symbol with `Vala.CodeNode.has_attribute ()`. This is
 called out in a comment in `get_type_for_struct ()`

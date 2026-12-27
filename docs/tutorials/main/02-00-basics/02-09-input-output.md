@@ -2,7 +2,7 @@
 
 ## Stdout
 
-The [*Hello World* program](../01-00-first-program) in chapter 1 used [`print ()`](https://valadoc.org/glib-2.0/GLib.print.html) to print a string. Vala also offers `stdout.printf ()`, which writes to the C standard output stream.
+The [*Hello World* program](../01-00-first-program) in chapter 1 used [`print ()`](https://valadoc.org/glib-2.0/GLib.print.html) to print a string. NeoVala also offers `stdout.printf ()`, which writes to the C standard output stream.
 
 Both take a *format string* followed by any number of arguments of different types. The format string follows the same rules as [C format strings](http://en.wikipedia.org/wiki/Printf) (see [2.10. Format Strings](02-10-format-strings)): it contains placeholders that are replaced with the argument values when the function is called.
 
@@ -19,7 +19,7 @@ Neither function adds a newline for you, so end the format string with `\n` when
 The two work mostly the same, but they come from different places:
 
 - `stdout.printf ()` comes from the C standard library. `stdout` is a [`FileStream`](https://valadoc.org/glib-2.0/GLib.FileStream.html), so you can use it with the other file stream APIs, such as `stdout.flush ()` and `stdout.puts ()`, and pass it to code that expects a `FileStream`.
-- `print ()` is part of GLib. It works well with the rest of the GLib library, for example with the [format macros GLib provides for its basic types](https://docs.gtk.org/glib/types.html). These are available in Vala as constants such as `int64.FORMAT` and `uint64.FORMAT`.
+- `print ()` is part of GLib. It works well with the rest of the GLib library, for example with the [format macros GLib provides for its basic types](https://docs.gtk.org/glib/types.html). These are available in NeoVala as constants such as `int64.FORMAT` and `uint64.FORMAT`.
 - The output of `print ()` can be redirected with [`set_print_handler ()`](https://valadoc.org/glib-2.0/GLib.set_print_handler.html), for example to show it in a window or write it to a file. `stdout.printf ()` always writes to the C standard output stream.
 
 ```vala
@@ -315,11 +315,11 @@ Use `critical ()` when you detect a bug in your own program or in a library you 
 critical ("Index %d is out of range", index);
 ```
 
-Vala's runtime checks, such as a failed `requires` precondition in a method, also log a critical message.
+NeoVala's runtime checks, such as a failed `requires` precondition in a method, also log a critical message.
 
 #### `error ()`
 
-Use `error ()` only for failures that should never happen and that you can't recover from. It prints a message and then **always** terminates the program, usually with a core dump, so don't use it for errors you expect to happen, such as a file not existing. Vala knows `error ()` never returns, so code after it is unreachable.
+Use `error ()` only for failures that should never happen and that you can't recover from. It prints a message and then **always** terminates the program, usually with a core dump, so don't use it for errors you expect to happen, such as a file not existing. NeoVala knows `error ()` never returns, so code after it is unreachable.
 
 ```vala
 error ("Unrecoverable state, shutting down");
@@ -395,7 +395,7 @@ By default, `debug ()`, `info ()`, `message ()`, `warning ()`, `critical ()` and
 valac --Xcc=-DG_LOG_USE_STRUCTURED my-program.vala
 ```
 
-Your code doesn't change. The convenience functions still take a format string and arguments, but each message is also written with fields such as `CODE_FILE`, `CODE_LINE` and `CODE_FUNC`, so tools that understand them can show where a message came from. Because Vala compiles to C, these fields name the generated C file and line, not your `.vala` file. Environment variables such as `G_MESSAGES_DEBUG` work the same way.
+Your code doesn't change. The convenience functions still take a format string and arguments, but each message is also written with fields such as `CODE_FILE`, `CODE_LINE` and `CODE_FUNC`, so tools that understand them can show where a message came from. Because NeoVala compiles to C, these fields name the generated C file and line, not your `.vala` file. Environment variables such as `G_MESSAGES_DEBUG` work the same way.
 
 To change where structured messages go, use [`Log.set_writer_func ()`](https://valadoc.org/glib-2.0/GLib.Log.set_writer_func.html) instead of the log handlers from the previous section. Once `G_LOG_USE_STRUCTURED` is defined, handlers set with `Log.set_default_handler ()` or `Log.set_handler ()` are no longer called, and the writer function receives the messages instead.
 
@@ -442,7 +442,7 @@ while ((line = fs.read_line ()) != null) {
 
 The [`GLib.FileUtils`](https://valadoc.org/glib-2.0/GLib.FileUtils.html) namespace contains convenience functions for performing operations when working with files.
 
-A common use-case when working with Vala is reading and writing the contents of files.
+A common use-case when working with NeoVala is reading and writing the contents of files.
 
 You can use `FileUtils.get_contents ()` and `FileUtils.set_contents ()` to read and write the contents of a file.
 

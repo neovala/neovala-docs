@@ -48,8 +48,8 @@ If the resulting library name does not match the `pkg-config` package name decla
 
 `vapigen` is where two more `CCode` attribute consumers show up, on top of
 the ones described in
-[3.2.5. Attributes](03-00-the-vala-compiler/03-02-parser#3-2-5-attributes)
-and [3.6.2. Attributes](03-00-the-vala-compiler/03-06-c-code-generation#3-6-2-attributes).
+[3.2.5. Attributes](03-00-the-vala-compiler/03-02-parser#_3-2-5-attributes)
+and [3.6.2. Attributes](03-00-the-vala-compiler/03-06-c-code-generation#_3-6-2-attributes).
 Both matter here specifically because `.gir`-derived symbols never pass
 through `Vala.Parser`, so they need their C mapping set some other way.
 

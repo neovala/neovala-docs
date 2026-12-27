@@ -2,4 +2,4 @@
 
 C#: `@"verbatim string"`
 
-Vala: `"""verbatim string"""`
+NeoVala: `"""verbatim string"""`

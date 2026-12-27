@@ -33,7 +33,7 @@ public class ExceptionDemo {
 }
 ```
 
-Vala: exceptions are called errors, not class-based, no wrapping
+NeoVala: exceptions are called errors, not class-based, no wrapping
 
 ```vala
 // error domain with multiple error codes instead of exception classes

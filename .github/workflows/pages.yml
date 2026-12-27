@@ -1,39 +1,56 @@
-name: Pages
+name: Deploy VitePress site to Pages
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push events but only for the "deploy" branch
   push:
-    branches: [ "main" ]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  # This workflow contains a single job called "build"
-  build-and-deploy:
-    concurrency: ci-${{ github.ref }} # Recommended if you intend to make multiple deployments in quick succession.
-    # The type of runner that the job will run on
+  build:
     runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v5
-      
-      - name: Use Node.js 18.x
-        uses: actions/setup-node@v4
         with:
-          node-version: 18.x
-      # Runs a set of commands using the runners shell
-      - name: Build
-        run: |
-          npm ci
-          npm run docs:build
+          # Full history so VitePress "last updated" dates are correct.
+          fetch-depth: 0
 
-      - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          folder: docs/.vitepress/dist # The folder the action should deploy.
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build site
+        run: bun run docs:build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

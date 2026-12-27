@@ -1,6 +1,6 @@
 # 2.8. Documentation and Valadoc.org
 
-[Valadoc.org](https://valadoc.org) is often the first website a Vala
+[Valadoc.org](https://valadoc.org) is often the first website a NeoVala
 developer visits when seeking how to use a binding. A new VAPI committed
 to [Vala Extra VAPIs](https://gitlab.gnome.org/GNOME/vala-extra-vapis)
 can be added to Valadoc.org by adding the VAPI to the 

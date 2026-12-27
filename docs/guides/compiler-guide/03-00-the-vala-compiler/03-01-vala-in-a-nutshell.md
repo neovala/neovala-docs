@@ -1,6 +1,6 @@
-# 3.1. Vala in a Nutshell
+# 3.1. NeoVala in a Nutshell
 
-The Vala compiler **valac** is a small shell around libvala which
+The NeoVala compiler **valac** is a small shell around libvala which
 handles command-line arguments, locates the sources and libraries which
 are required, and drives the compilation procedure.
 
@@ -15,21 +15,21 @@ The code for **valac** can be found in `compiler/valacompiler.vala`.
 
 ## 3.1.1. Command-line Options
 
-These are handled in the normal way by the Vala binding to
+These are handled in the normal way by the NeoVala binding to
 `GLib.OptionContext`. Most of the instance variables in `Vala.Compiler`
 are referenced in the options array. It's not very interesting.
 
 ## 3.1.2. The Compilation Procedure and Vala.CodeContext
 
 `Vala.Compiler` (`compiler/valacompiler.vala`) plugs together the classes
-of libvala in a big pipeline. This modular design makes Vala more
+of libvala in a big pipeline. This modular design makes NeoVala more
 maintainable and external tools can easily use this code.
 
 ## 3.1.3. The valac Pipeline
 
 1.  Initialize `CodeContext` with command-line options.
 2.  Add packages from command-line and others depending on the profile.
-3.  Add sources, Vala, Genie, GIR, VAPI, and C from command-line.
+3.  Add sources, NeoVala, Genie, GIR, VAPI, and C from command-line.
 4.  Parse everything.
 5.  Resolve symbols.
 6.  Run the Semantic Analyzer.
@@ -60,23 +60,23 @@ later.
 
 ![Data diagram](assets/valac-data.png)
 
-The Vala code tree is an abstract syntax tree (AST) built by parsing the
-Vala sources. For example, if you see a class called `Vala.Destructor`
+The NeoVala code tree is an abstract syntax tree (AST) built by parsing the
+NeoVala sources. For example, if you see a class called `Vala.Destructor`
 (`vala/valadestructor.vala`) which inherits `Vala.Symbol`
 (`vala/valasymbol.vala`), then it is a part of the AST. Data
 structures for the AST and the parser which builds it are in the `vala`
 directory.
 
-Vala also uses a tree to represent the C `ccode` that will be output.
+NeoVala also uses a tree to represent the C `ccode` that will be output.
 Data structures for the C code (CCode classes) tree are in the `ccode`
 directory.
 
-The machinery which transforms the Vala AST into a C code tree is in the
+The machinery which transforms the NeoVala AST into a C code tree is in the
 `codegen` directory arranged in a modular visitor. The AST is traversed
 and a CCode tree is created.
 
-Vala is split upon these lines, most probably to break the system into
+NeoVala is split upon these lines, most probably to break the system into
 conceptually-related, understandable chunks. However, with suitable
 modifications, the different modules could be replaced. Conceivably,
-Vala could produce non-GObject C code. More realistically, Vala could
+NeoVala could produce non-GObject C code. More realistically, NeoVala could
 produce intermediate code as a [GCC frontend](http://gcc.gnu.org/frontends.html).

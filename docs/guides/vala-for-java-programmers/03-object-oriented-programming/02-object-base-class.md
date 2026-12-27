@@ -8,7 +8,7 @@ public class Foo {
 }
 ```
 
-Vala: no implicit inheritance from `Object` (`GLib.Object`):
+NeoVala: no implicit inheritance from `Object` (`GLib.Object`):
 
 ```vala
 public class Foo : Object {

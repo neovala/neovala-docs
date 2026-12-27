@@ -1,6 +1,6 @@
 # 7.2. valadoc
 
-`valadoc` is a command line tool that generates Vala programming
+`valadoc` is a command line tool that generates NeoVala programming
 documentation from a library's API (Application Programming Interface).
 
 See the

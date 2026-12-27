@@ -1,6 +1,6 @@
 # Reflection
 
-Reflection support in Vala is limited. Vala provides run-time type
+Reflection support in NeoVala is limited. NeoVala provides run-time type
 information for its data types (`is` operator, `foo.get_type ()`,
 dynamic casting via `as` operator). For example, you can get the names
 of types, of signals and properties of a class and of enum values.

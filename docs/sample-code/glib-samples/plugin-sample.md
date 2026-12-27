@@ -1,7 +1,7 @@
 # Plugin Sample (GModule)
 
 This sample loads a shared library at runtime with [`GLib.Module`](https://valadoc.org/gmodule-2.0/GLib.Module.html)
-and calls an exported C symbol from Vala. It is a minimal **GModule** example (no
+and calls an exported C symbol from NeoVala. It is a minimal **GModule** example (no
 [TypeModule](type-module-sample) registration).
 
 ## Plugin (`plugin.vala`)

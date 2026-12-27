@@ -1,12 +1,12 @@
 # 3.7. C Code Compilation and Linking
 
-At this stage, the Vala compiler using the C compiler on the system to compile the generated C code.
+At this stage, the NeoVala compiler using the C compiler on the system to compile the generated C code.
 
 Then quits.
 
 If the `ccode` flag is set to true then the compiler will stop after generating the C Code.
 
-In `Vala.Complier.run ()` (`compiler/valacompiler.vala`), `Vala.CCodeCompiler.compile ()` triggers the compilation progress then, the Vala compiler quits.
+In `Vala.Complier.run ()` (`compiler/valacompiler.vala`), `Vala.CCodeCompiler.compile ()` triggers the compilation progress then, the NeoVala compiler quits.
 
 ## 3.7.1 How It Works
 
@@ -28,7 +28,7 @@ Ultimately, what's going on in `Vala.CCodeCompiler.compile ()` is that it's buil
 
 ### 3.7.2.1 Obtaining pkg-config Compile Flags
 
-At first, it a space-separated string all of the packages from the code context, this include packages that were explicitly defined in the Vala compiler command flags.
+At first, it a space-separated string all of the packages from the code context, this include packages that were explicitly defined in the NeoVala compiler command flags.
 
 If the profile set in the compiler was the G object one, then the `gobject–2.0` package name will also be included in the string.
 

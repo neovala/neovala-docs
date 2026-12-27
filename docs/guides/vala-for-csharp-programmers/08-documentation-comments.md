@@ -11,7 +11,7 @@ C#:
 /// <returns>...</returns>
 ```
 
-Vala:
+NeoVala:
 [Valadoc](../../tutorials/main/02-00-basics/02-03-comments) comments
 
 ```vala

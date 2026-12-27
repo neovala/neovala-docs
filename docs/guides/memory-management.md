@@ -2,13 +2,13 @@
 
 Original source: [Projects/Vala/ReferenceHandling](https://wiki.gnome.org/Projects/Vala/ReferenceHandling) on the archived GNOME Wiki.
 
-For ownership rules when writing VAPI bindings, see also [Using Vala's Automatic Memory Management](bindings/writing-a-vapi-manually/03-00-using-auto-memory-management).
+For ownership rules when writing VAPI bindings, see also [Using NeoVala's Automatic Memory Management](bindings/writing-a-vapi-manually/03-00-using-auto-memory-management).
 
-## Vala's memory management explained
+## NeoVala's memory management explained
 
-Vala's memory management is based on **automatic reference counting** instead of tracing garbage collection.
+NeoVala's memory management is based on **automatic reference counting** instead of tracing garbage collection.
 
-That has both [advantages and disadvantages](https://en.wikipedia.org/wiki/Reference_counting#Advantages_and_disadvantages). Reference counting is deterministic, but you can form **reference cycles** in some cases. In those cases you must use [weak references](https://en.wikipedia.org/wiki/Weak_reference) to break the cycles. The Vala keyword for this is `weak`.
+That has both [advantages and disadvantages](https://en.wikipedia.org/wiki/Reference_counting#Advantages_and_disadvantages). Reference counting is deterministic, but you can form **reference cycles** in some cases. In those cases you must use [weak references](https://en.wikipedia.org/wiki/Weak_reference) to break the cycles. The NeoVala keyword for this is `weak`.
 
 ### How reference counting works
 
@@ -65,7 +65,7 @@ void main () {
 
 You can observe rising memory use in a system monitor. Stop the program before it affects your system.
 
-An equivalent C# or Java program would typically avoid this leak because a tracing garbage collector collects objects that are no longer reachable from the current scope. In Vala you must break reference cycles yourself when they occur.
+An equivalent C# or Java program would typically avoid this leak because a tracing garbage collector collects objects that are no longer reachable from the current scope. In NeoVala you must break reference cycles yourself when they occur.
 
 ### Breaking cycles with `weak`
 
@@ -94,7 +94,7 @@ You break such cycles the same way: ensure at least one reference in the loop is
 
 ## Unowned references
 
-Most Vala classes and GObject-based library types are reference counted. Vala also supports **compact** classes (with the `[Compact]` attribute) for C APIs that are not GObject-based and do not use reference counting by default.
+Most NeoVala classes and GObject-based library types are reference counted. NeoVala also supports **compact** classes (with the `[Compact]` attribute) for C APIs that are not GObject-based and do not use reference counting by default.
 
 For types without reference counting, there is only **one** strong (owning) reference. When that reference goes out of scope, the object is freed. Any other pointers must be **unowned**: they do not keep the object alive, and when they go out of scope the object is not freed on their account.
 
@@ -105,9 +105,9 @@ The diagram below contrasts a normal reference-counted object (many strong refs)
 When a method returns an **unowned** reference (the return type is marked `unowned`) to an object you need to keep, you can either:
 
 - **Copy** the object if it provides a copy method, then you hold a normal owned reference to the copy, or  
-- Store the value in a variable declared `unowned`, so Vala does not free the object on your side (you must ensure the real owner outlives that use).
+- Store the value in a variable declared `unowned`, so NeoVala does not free the object on your side (you must ensure the real owner outlives that use).
 
-Vala does not allow assigning an unowned reference to a strong reference without an explicit copy or ownership transfer. You can **transfer** ownership with `(owned)`:
+NeoVala does not allow assigning an unowned reference to a strong reference without an explicit copy or ownership transfer. You can **transfer** ownership with `(owned)`:
 
 ```vala
 [Compact]
@@ -124,7 +124,7 @@ The next figure shows **before** and **after** that transfer: `a` had the strong
 
 ![Before ownership transfer: a owns, b is unowned. After: c owns, a and b are unowned](assets/memory-management-ownership-transfer.png)
 
-Vala **strings** are based on `char*` in C and are not reference-counted like GObject instances, but Vala copies them when needed for ordinary code. Application writers rarely need to think about it. **Binding** authors must mark string parameters and returns `owned` or `unowned` to match the C API.
+NeoVala **strings** are based on `char*` in C and are not reference-counted like GObject instances, but NeoVala copies them when needed for ordinary code. Application writers rarely need to think about it. **Binding** authors must mark string parameters and returns `owned` or `unowned` to match the C API.
 
 Some older bindings used `weak` where `unowned` would be correct, because historically one keyword covered both ideas. Use **`weak` only** to break reference cycles. Use **`unowned`** only for non-owning pointers and ownership rules as described above.
 
@@ -161,7 +161,7 @@ void main () {
 
 ### Compact classes without reference counting
 
-Compact classes are not registered with GObject's type system in the usual way. They often wrap non-GObject C libraries. You can define your own compact classes in Vala, but they are limited (for example, no inheritance, no interface implementation, no private fields in the same way as ordinary classes).
+Compact classes are not registered with GObject's type system in the usual way. They often wrap non-GObject C libraries. You can define your own compact classes in NeoVala, but they are limited (for example, no inheritance, no interface implementation, no private fields in the same way as ordinary classes).
 
 Creating and destroying compact instances can be cheaper than full GObject types, but only optimize after profiling shows it matters.
 
@@ -185,7 +185,7 @@ void main () {
 
 ### Compact classes with reference counting
 
-You can add reference counting to a compact class by implementing it in C and telling Vala which functions to use with `[CCode]`:
+You can add reference counting to a compact class by implementing it in C and telling NeoVala which functions to use with `[CCode]`:
 
 ```vala
 [Compact]
@@ -220,7 +220,7 @@ Behavior is automatic again once the ref/unref functions match the C API.
 
 ### Immutable compact classes with a copy function
 
-If a compact class has no reference counting but is **immutable** and provides a copy function, Vala may **copy** the object when you assign it to a strong reference (see `[Immutable]` and `copy_function`):
+If a compact class has no reference counting but is **immutable** and provides a copy function, NeoVala may **copy** the object when you assign it to a strong reference (see `[Immutable]` and `copy_function`):
 
 ```vala
 [Compact]

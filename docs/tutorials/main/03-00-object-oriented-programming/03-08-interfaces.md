@@ -1,6 +1,6 @@
 # 3.8. Interfaces
 
-A class in Vala may implement any number of interfaces. Each interface
+A class in NeoVala may implement any number of interfaces. Each interface
 is a type, much like a class, but one that cannot be instantiated. By
 "implementing" one or more interfaces, a class may declare that its
 instances are also instances of the interface, and therefore may be used
@@ -23,7 +23,7 @@ public interface ITest : GLib.Object {
 This code describes an interface "`ITest`" which requires GLib.Object
 as parent of the implementor class and contains two members. "data_1"
 is a property, as described above, except that it is declared
-`abstract`. Vala will therefore not implement this property, but instead
+`abstract`. NeoVala will therefore not implement this property, but instead
 require that classes implementing this interface have a property called
 "data_1" that has both `get` and `set` accessors - it is required that
 this be `abstract` as an interface may not have any data members. The
@@ -52,7 +52,7 @@ i.method_1 ();
 
 ## 3.8.1. Defining Prerequisites
 
-Interfaces in Vala may not inherit from other interfaces, but they may
+Interfaces in NeoVala may not inherit from other interfaces, but they may
 declare other interfaces to be prerequisites, which works in roughly the
 same way. For example, it may be desirable to say that any class that
 implements a `List` interface must also implement a `Collection` and
@@ -65,7 +65,7 @@ public interface List : Collection, Traversable {
 ```
 
 This definition of "List" may not be implemented in a class without
-"Collection" also being implemented, and so Vala enforces the
+"Collection" also being implemented, and so NeoVala enforces the
 following style of declaration for a class wishing to implement
 "List", where all implemented interfaces must be described:
 
@@ -74,7 +74,7 @@ public class ListClass : GLib.Object, Collection, List {
 }
 ```
 
-Vala interfaces may also have a class as a prerequisite. If a class name
+NeoVala interfaces may also have a class as a prerequisite. If a class name
 is given in the list of prerequisites, the interface may only be
 implemented in classes that derive from that prerequisite class. This is
 often used to ensure that an instance of an interface is also a
@@ -82,18 +82,18 @@ GLib.Object subclass, and so the interface can be used, for example, as
 the type of a property.
 
 The fact that interfaces can not inherit from other interfaces is mostly
-only a technical distinction - in practice Vala's system works the same
+only a technical distinction - in practice NeoVala's system works the same
 as other languages in this area, but with the extra feature of
 prerequisite classes.
 
 ## 3.8.2. Defining default implementation in methods
 
-There's another important difference between Vala interfaces and
-Java/C# interfaces: Vala interfaces may have non-abstract methods.
+There's another important difference between NeoVala interfaces and
+Java/C# interfaces: NeoVala interfaces may have non-abstract methods.
 
-Vala actually allows method implementations in interfaces, then a method
+NeoVala actually allows method implementations in interfaces, then a method
 with a default implementation must be declared as `virtual`. Due to this
-fact Vala interfaces can act as
+fact NeoVala interfaces can act as
 [mixins](http://en.wikipedia.org/wiki/Mixins). This is a restricted
 form of multiple inheritance.
 
@@ -182,7 +182,7 @@ allowing a read-only property for any object using an instance of
 
 ## 3.8.4. Mixins and Multiple Inheritance
 
-As described above, Vala, while it is backed by C and GObject, can
+As described above, NeoVala, while it is backed by C and GObject, can
 provide a limited multiple inheritance mechanism by adding virtual
 methods to Interfaces. It is possible to add some ways to define default
 method implementations in interface implementor class and allow derived

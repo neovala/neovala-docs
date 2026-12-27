@@ -7,9 +7,9 @@ Java:
 - one toplevel class per file
 - file name resembles class name
 
-Vala:
+NeoVala:
 
-- a Vala source file may contain multiple classes
+- a NeoVala source file may contain multiple classes
 - file name doesn't need to resemble a class name
 
 ## Hierarchy
@@ -26,7 +26,7 @@ package org.foo.bar;
 // ...
 ```
 
-Vala:
+NeoVala:
 
 - namespaces, not related to directory hierarchy
 - no reverse domain name scheme
@@ -39,7 +39,7 @@ namespace Foo.Bar {
 }
 ```
 
-Vala namespaces may contain methods without classes. They are implicitly
+NeoVala namespaces may contain methods without classes. They are implicitly
 static.
 
 ## Default Import
@@ -48,6 +48,6 @@ Java:
 
 - package `java.lang.*` imported by default
 
-Vala:
+NeoVala:
 
 - namespace `GLib` imported by default

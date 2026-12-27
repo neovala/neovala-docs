@@ -1,6 +1,6 @@
 # 3.1. Basics
 
-Although Vala doesn't force you to work with objects, some features are
+Although NeoVala doesn't force you to work with objects, some features are
 not available any other way. As such, you will certainly want to program
 in an object-oriented style most of the time. As with most current
 languages, in order to define your own object types, you write a class
@@ -17,7 +17,7 @@ are sets of method definitions that must be implemented by the class -
 an instance of a class is also an instance of each interface implemented
 by its class or super classes.
 
-Classes in Vala may also have "static" members. This modifier allows
+Classes in NeoVala may also have "static" members. This modifier allows
 either data or methods to be defined as belonging to the class as a
 whole, rather than to a specific instance of it. Such members can be
 accessed without possessing an instance of the class.
@@ -51,7 +51,7 @@ called `method_1`, which returns an integer. The class declaration
 states that this class is a subclass of `GLib.Object`, and therefore
 instances of it are also instances of `Object`, and contain all the members of that
 type also. The fact that this class is descended from `Object` also
-means that there are special features of Vala that can be used to easily
+means that there are special features of NeoVala that can be used to easily
 access some of `Object`'s features.
 
 This class is described as `public` (by default, classes are
@@ -64,7 +64,7 @@ The members are also all described as either `public` or `private`. The
 member `first_data` is `public`, so it is visible directly to any user
 of the class, and can be modified without the containing instance being
 aware of it. The second data member is `private`, and so can only be
-referenced by code belonging to this class. Vala supports four different
+referenced by code belonging to this class. NeoVala supports four different
 access modifiers:
 
 | Modifier    | Description                                                                                                     |

@@ -1,7 +1,7 @@
 # 10.1. Array Lengths
 
 Sometimes functions which return an array include lengths, but not the
-way Vala expects. The two most common are:
+way NeoVala expects. The two most common are:
 
 ```c
 int get_array(foo**out_array_p);

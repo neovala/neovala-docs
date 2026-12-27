@@ -24,7 +24,7 @@ With exception of the `indent` attribute, all attributes only apply to the
 following symbol and its children.
 
 For a complete and current list of available attributes, see the
-[Vala Reference Manual - Attributes](https://gnome.pages.gitlab.gnome.org/vala/manual/attributes.html).
+[NeoVala Reference Manual - Attributes](https://gnome.pages.gitlab.gnome.org/vala/manual/attributes.html).
 
 ## Advanced Memory Management
 
@@ -106,7 +106,7 @@ o : unowned Object = get_unowned_ref()
 
 ### Ownership Transfer
 
-The keyword `(owned)`, like in Vala, is used to transfer ownership.
+The keyword `(owned)`, like in NeoVala, is used to transfer ownership.
 
 As a prefix of a parameter (or property) type it means that ownership of the
 object is transferred. As an operator, it can be used to avoid copies of
@@ -154,9 +154,9 @@ In order to free the memory pointed to:
 delete o
 ```
 
-## Using Genie and Vala Together
+## Using Genie and NeoVala Together
 
-Since Genie and Vala share the same compiler, it is very easy to use them
+Since Genie and NeoVala share the same compiler, it is very easy to use them
 together in a single project.
 
 Here is a quick example:
@@ -205,7 +205,7 @@ Notes:
 
 - [Developing Genie](../developing-genie.md) - useful starting point if you want to
   improve the Genie scanner and parser, includes communication channels for
-  developers and a detailed guide on downloading and compiling the Vala
+  developers and a detailed guide on downloading and compiling the NeoVala
   source code.
 - [Tutorials, Blogs and Code Examples](../resources.md) - a page listing links
   to numerous tutorials, articles, blogs, code examples and projects.

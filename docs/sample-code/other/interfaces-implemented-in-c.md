@@ -1,8 +1,8 @@
-# Implementing Vala interfaces in GObject/C
+# Implementing NeoVala interfaces in GObject/C
 
-Vala interfaces behave much like Java or C#: classes can implement one or more of them. You are not required to implement those interfaces in Vala; a GObject type written in C can implement them as well. This walkthrough is adapted from the archived GNOME Wiki page [Projects/Vala/MultiImplementInC](https://wiki.gnome.org/Projects/Vala/MultiImplementInC).
+NeoVala interfaces behave much like Java or C#: classes can implement one or more of them. You are not required to implement those interfaces in NeoVala; a GObject type written in C can implement them as well. This walkthrough is adapted from the archived GNOME Wiki page [Projects/Vala/MultiImplementInC](https://wiki.gnome.org/Projects/Vala/MultiImplementInC).
 
-## Vala interface definitions
+## NeoVala interface definitions
 
 `test-testone.vala`:
 
@@ -121,7 +121,7 @@ G_END_DECLS
 
 ## Generating a VAPI for `TestImpl`
 
-The wiki described using `gen-introspect` and `vapigen` from a Vala installation prefix. On current systems the tool names and paths differ; use the `vapigen` and GObject introspection utilities provided by your distribution’s Vala and `gobject-introspection` packages.
+The wiki described using `gen-introspect` and `vapigen` from a NeoVala installation prefix. On current systems the tool names and paths differ; use the `vapigen` and GObject introspection utilities provided by your distribution’s NeoVala and `gobject-introspection` packages.
 
 After generation, adjust the class declaration in `test-impl.vapi` so it lists the implemented interfaces:
 
@@ -147,9 +147,9 @@ namespace Test {
 
 ## Autotools sketch (`Makefile.am`)
 
-The wiki included a `Makefile.am` fragment that runs `valac -C` on the Vala sources, links `test-impl.c`, and ships the hand-written `test-impl.vapi`. Modern projects more often use [Meson](./win32-cross-build#meson-cross-compilation-for-windows) or CMake instead of Automake; treat this as historical structure for the file list, not as a requirement.
+The wiki included a `Makefile.am` fragment that runs `valac -C` on the NeoVala sources, links `test-impl.c`, and ships the hand-written `test-impl.vapi`. Modern projects more often use [Meson](./win32-cross-build#meson-cross-compilation-for-windows) or CMake instead of Automake; treat this as historical structure for the file list, not as a requirement.
 
-## Vala test program (`tester.vala`)
+## NeoVala test program (`tester.vala`)
 
 ```vala
 namespace Test {

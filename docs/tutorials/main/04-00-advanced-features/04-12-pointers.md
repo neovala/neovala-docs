@@ -1,8 +1,8 @@
 # 4.12. Pointers
 
-Pointers are Vala's way of allowing manual memory management. Normally
+Pointers are NeoVala's way of allowing manual memory management. Normally
 when you create an instance of a type you receive a reference to it, and
-Vala will take care of destroying the instance when there are no more
+NeoVala will take care of destroying the instance when there are no more
 references left to it. By requesting instead a pointer to an instance,
 you take responsibility for destroying the instance when it is no longer
 wanted, and therefore get greater control over how much memory is used.
@@ -37,7 +37,7 @@ In order to free the memory pointed to:
 delete o;
 ```
 
-Vala also supports the **address-of** (`&`) and **indirection** (`*`)
+NeoVala also supports the **address-of** (`&`) and **indirection** (`*`)
 operators known from C:
 
 ```vala

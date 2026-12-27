@@ -2,19 +2,19 @@
 
 GLib includes a large set of utilities, including wrappers for most of
 the standard libc functions and more. These tools are available on all
-Vala platforms, even those which are not POSIX compliant. For a complete
+NeoVala platforms, even those which are not POSIX compliant. For a complete
 description of all that GLib provides, see the 
 [GLib Reference Manual](https://docs.gtk.org/glib/). 
 That reference is related to the C API for GLib, but it is mainly 
-very simple to work out how to translate into Vala.
+very simple to work out how to translate into NeoVala.
 
-The GLib functions are available in Vala through the following naming
+The GLib functions are available in NeoVala through the following naming
 convention:
 
 | Language | Code                   |
 |----------|------------------------|
 | C        | `g_topic_foobar ()`     |
-| Vala     | `GLib.Topic.foobar ()` |
+| NeoVala     | `GLib.Topic.foobar ()` |
 
 **Example:**
 
@@ -32,10 +32,10 @@ GLib.Foo foo = new GLib.Foo ();
 foo.bar ();
 ```
 
-The APIs are not identical between C and Vala, but these naming rules
+The APIs are not identical between C and NeoVala, but these naming rules
 should mean you can find the functions you need in the GLib VAPI files
-shipped with Vala, and from there find the parameters. This will
-hopefully suffice until more Vala documentation can be generated.
+shipped with NeoVala, and from there find the parameters. This will
+hopefully suffice until more NeoVala documentation can be generated.
 
 ## 8.2.1. File Handling
 

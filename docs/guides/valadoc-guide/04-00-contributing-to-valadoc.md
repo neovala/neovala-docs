@@ -11,7 +11,7 @@ You can also add your own pages to this guide too.
 ## 4.2. Valadoc Command Line Tool
 
 The source files for `valadoc` are inside the
-[Vala Compiler Repository](https://gitlab.gnome.org/GNOME/vala).
+[NeoVala Compiler Repository](https://github.com/neovala/neovala).
 
 The two key directories for `valadoc` are `libvaladoc/` and `valadoc/`.
 Any help with issues and merge requests are appreciated!
@@ -29,7 +29,7 @@ process works and how you can help contribute to the project in its
 The packages that feed the public API reference are maintained in
 several upstream repositories:
 
--   [Vala](https://gitlab.gnome.org/GNOME/vala) (the compiler repository
+-   [NeoVala](https://github.com/neovala/neovala) (the compiler repository
     itself) — Core VAPIs and the `valadoc` sources described above
 -   [vala-girs](https://github.com/nemequ/vala-girs) — GIR packages and
     related bindings metadata

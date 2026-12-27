@@ -1,7 +1,7 @@
 # 6.1. Using Libraries
 
-Using a library in Vala is largely automated if you use the `valac`
-compiler. The Vala specific library files make up what is known as a
+Using a library in NeoVala is largely automated if you use the `valac`
+compiler. The NeoVala specific library files make up what is known as a
 package. You tell the compiler that a package is needed by your program
 as follows:
 
@@ -16,7 +16,7 @@ depends on. These dependencies would be listed in `gee-0.8.deps`.
 If there were any. In this example `valac` is set to build all the way to
 binary, and will therefore incorporate information from `pkg-config` to
 link the correct libraries. This is why the `pkg-config` names are also
-used for Vala package names.
+used for NeoVala package names.
 
 `.deps` files contains a list of package names. For example for `gio-2.0.deps` contains the following:
 
@@ -33,7 +33,7 @@ built with reference to the package, you must still include the required
 qualified names of all symbols.
 
 It is also possible to treat a local library (one that is not installed)
-as a package. For comparison, Vala itself uses an internal version of
+as a package. For comparison, NeoVala itself uses an internal version of
 Gee. When `valac` is built it creates a VAPI file of this internal
 library and uses it roughly as follows:
 

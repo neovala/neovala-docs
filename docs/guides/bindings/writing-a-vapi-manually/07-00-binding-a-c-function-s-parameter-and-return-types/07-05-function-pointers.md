@@ -1,6 +1,6 @@
 # 7.5. Function Pointers
 
-Function pointers in C are bound as delegates in Vala. A delegate is a
+Function pointers in C are bound as delegates in NeoVala. A delegate is a
 type that declares the function signature a function pointer should
 have. A function pointer can also have an associated data parameter
 called a target.
@@ -8,7 +8,7 @@ called a target.
 For delegates without targets, they can simply be treated as simple
 types.
 
-For targeted delegates, the target must be included. Vala, by default,
+For targeted delegates, the target must be included. NeoVala, by default,
 assumes this will be after the function pointer itself, but this can be
 adjusted with the `delegate_target_pos`. The position where the target
 is received is defined in the delegate's definition; not the calling

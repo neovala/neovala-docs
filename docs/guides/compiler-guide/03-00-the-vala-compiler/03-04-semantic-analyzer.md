@@ -41,7 +41,7 @@ If while checking the symbols, any errors have been reported, after the semantic
 Semantic analysis is where most attribute-driven validation happens, since
 this is the stage that walks every symbol and calls `Vala.CodeNode.check ()`
 on it. There's no separate step for this - the same attribute accessors
-described in [3.2.5. Attributes](./03-02-parser#3-2-5-attributes) are simply
+described in [3.2.5. Attributes](./03-02-parser#_3-2-5-attributes) are simply
 called from inside `check ()` and from computed properties that `check ()`
 relies on.
 

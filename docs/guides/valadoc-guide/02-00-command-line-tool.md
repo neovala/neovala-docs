@@ -3,7 +3,7 @@
 ::: warning Warning
 
 The `valadoc` command line tool may not be bundled with your
-installation of the Vala. You will need to find a way to install it on
+installation of the NeoVala. You will need to find a way to install it on
 your operating system.
 :::
 
@@ -173,7 +173,7 @@ public Type register_plugin (Valadoc.ModuleLoader module_loader) {
 
 Build it as a shared library named `libdoclet.so` (use the suffix
 for your platform) inside its own directory. The name of the
-valadoc package to pass to `--pkg` depends on your Vala version, for
+valadoc package to pass to `--pkg` depends on your NeoVala version, for
 example `valadoc-0.56`:
 
 ```shell

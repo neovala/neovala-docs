@@ -25,7 +25,7 @@
   <li>
     <a href="04-00-advanced-features/04-06-multi-threading">4.6. Multi-Threading</a>
     <ul class="section-toc section-toc-sub">
-      <li><a href="04-00-advanced-features/04-06-multi-threading#_4-6-1-threads-in-vala">4.6.1. Threads in Vala</a></li>
+      <li><a href="04-00-advanced-features/04-06-multi-threading#_4-6-1-threads-in-neovala">4.6.1. Threads in NeoVala</a></li>
       <li><a href="04-00-advanced-features/04-06-multi-threading#_4-6-2-resource-control">4.6.2. Resource Control</a></li>
     </ul>
   </li>

@@ -1,6 +1,6 @@
 # Other samples
 
-These pages port miscellaneous Vala examples from the archived GNOME Wiki into the modern documentation. They cover terminal UI, scientific computing, scripting, image and archive I/O, networking, GObject/C interop, and cross-compilation workflows.
+These pages port miscellaneous NeoVala examples from the archived GNOME Wiki into the modern documentation. They cover terminal UI, scientific computing, scripting, image and archive I/O, networking, GObject/C interop, and cross-compilation workflows.
 
 <ul class="section-toc">
 <li><a href="./curses-sample">Curses (ncurses)</a></li>

@@ -6,7 +6,7 @@ Java: `.jar` files
 javac -classpath foo-1.0.jar;bar-3.0.jar SourceFile.java
 ```
 
-Vala: packages (C libraries with `.vapi` files)
+NeoVala: packages (C libraries with `.vapi` files)
 
 ```bash
 valac --pkg foo-1.0 --pkg bar-3.0 source.vala

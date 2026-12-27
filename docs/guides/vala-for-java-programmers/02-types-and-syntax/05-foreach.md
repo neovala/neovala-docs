@@ -7,7 +7,7 @@ for (int i : numbers) {
 }
 ```
 
-Vala:
+NeoVala:
 
 ```vala
 foreach (int i in numbers) {

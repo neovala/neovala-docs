@@ -2,7 +2,7 @@
 
 Java: `native` keyword, JNI
 
-Vala: all method calls are "native" calls. Bind C functions quickly with `extern` keyword or write a `.vapi` file. Use `CCode` attribute to specify the original function name (only if it differs from the Vala name)
+NeoVala: all method calls are "native" calls. Bind C functions quickly with `extern` keyword or write a `.vapi` file. Use `CCode` attribute to specify the original function name (only if it differs from the NeoVala name)
 
 ```vala
 public class MainClass : Object {
@@ -22,7 +22,7 @@ Pass library name to the compiler with `-X -l...` (with `-X` meaning the next op
 valac demo.vala -X -lfoo
 ```
 
-You can also pass a C source file containing the external method to the Vala compiler. This allows for mixed Vala and C source code projects.
+You can also pass a C source file containing the external method to the NeoVala compiler. This allows for mixed NeoVala and C source code projects.
 
 ```bash
 valac demo.vala foo.c

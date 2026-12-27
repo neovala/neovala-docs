@@ -1,6 +1,6 @@
 # Valadoc Guide
 
-`valadoc` is a command line tool that generates Vala programming
+`valadoc` is a command line tool that generates NeoVala programming
 documentation from a library's API (Application Programming Interface).
 
 The library's API can be
@@ -10,8 +10,8 @@ from source files and held in a GIR (GObject Introspection
 Repository) file. valadoc can generate documentation from both a VAPI
 file or a GIR file.
 
-If the library is written in Vala then valadoc can generate the
-documentation from the library's Vala source files.
+If the library is written in NeoVala then valadoc can generate the
+documentation from the library's NeoVala source files.
 
 <ul class="section-toc">
 <li><a href="valadoc-guide/01-00-quick-start">1. Quick Start</a></li>

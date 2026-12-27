@@ -1,9 +1,9 @@
 # 4.5. Compact Classes
 
-Vala has [three types of class](https://gnome.pages.gitlab.gnome.org/vala/manual/classes.html):
+NeoVala has [three types of class](https://gnome.pages.gitlab.gnome.org/vala/manual/classes.html):
 GObject subclasses, GType classes and compact classes. The relevant
 parts of a non-GLib based C library can be bound to a compact class in
-Vala.
+NeoVala.
 
 ## 4.5.1. Singly-Owned Classes
 
@@ -31,11 +31,11 @@ These should both be bound as compact classes. The `foo_make` and
 the type (this is where documentation is helpful). There's an important
 subtle difference between these two: where the pointer is mentioned. In
 the case of `Foo`, the pointer is mentioned in every function, while
-`Bar` has it baked into the `typedef.` Vala will always add a star, so
+`Bar` has it baked into the `typedef.` NeoVala will always add a star, so
 `Bar` will be actually be bound using `struct bar`.
 
 The second difference is the constructor: `Foo`'s constructor will not
-fail, but `Bar`'s might fail. Vala constructors are not permitted to
+fail, but `Bar`'s might fail. NeoVala constructors are not permitted to
 return null. `Bar`'s constructor is best bound as a static method, as
 these can return null.
 

@@ -2,4 +2,4 @@
 
 C#: must be inside `unsafe { }` block
 
-Vala: may be used everywhere. However, be careful nonetheless.
+NeoVala: may be used everywhere. However, be careful nonetheless.

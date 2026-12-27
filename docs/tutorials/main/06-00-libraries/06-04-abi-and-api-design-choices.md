@@ -27,7 +27,7 @@ abi-compliance-checker -l my_library -old ABI-0.dump -new ABI-1.dump
 ```
 
 The report is an HTML file showing changes in the ABI. An 
-[example report for Vala](https://abi-laboratory.pro/?view=timeline&l=vala) is
+[example report for NeoVala](https://abi-laboratory.pro/?view=timeline&l=vala) is
 available online.
 
 ## 6.4.2. API Design
@@ -50,7 +50,7 @@ This will be translated to C as the function name `my_class_new` and can
 be called with a string argument to create the object.
 
 The problem is GObject has an alternative way of creating an object. In
-Vala this is of the form:
+NeoVala this is of the form:
 
 ```vala
 void main () {
@@ -58,18 +58,18 @@ void main () {
 }
 ```
 
-The Vala `Object.new` method is bound to GObject
+The NeoVala `Object.new` method is bound to GObject
 [g_object_new](https://docs.gtk.org/gobject/ctor.Object.new.html)
 function in C and is often used to instantiate GObjects. This can be
 from C, but also from languages using GObject introspection bindings.
-The problem is the construction defined Vala is not called.
+The problem is the construction defined NeoVala is not called.
 
-Vala does have a way to run a function at instantiation time that is the
+NeoVala does have a way to run a function at instantiation time that is the
 use of the construct {} in the class. See
 [GObject Style Construction page](../03-00-object-oriented-programming/03-02-construction#gobject-style-construction)
 in the
-[Vala Main Tutorial](../../main)
-in the Vala tutorial.
+[NeoVala Main Tutorial](../../main)
+in the NeoVala tutorial.
 
 ### 6.4.2.2. Avoid Using varargs
 
@@ -77,7 +77,7 @@ A function with a variable number of arguments is not introspectable.
 Although the GObject Introspection Repository will contain a method or
 function that can be called with a variable number of arguments, the
 method or function will be marked as `introspectable="0"`. This causes
-binding generators to ignore the method or function. In Vala this can be
+binding generators to ignore the method or function. In NeoVala this can be
 overridden using `skip = false` in the metadata, but such techniques are
 not available in all bindings.
 
@@ -104,8 +104,8 @@ list.add ('Hi')
 
 -   [APIs, like diamonds, are forever](http://essentials.xebia.com/apis-are-forever/) - some
     criteria for good API design
--   [Libraries in Vala - ABI compatibility - part I](https://blog.piechotka.com.pl/2013/07/30/libraries-in-vala-abi-compatibility-part-i/)
--   [Libraries in Vala - ABI compatibility - part II](https://blog.piechotka.com.pl/2013/12/20/libraries-in-vala-abi-compatibility-part-ii/)
+-   [Libraries in NeoVala - ABI compatibility - part I](https://blog.piechotka.com.pl/2013/07/30/libraries-in-vala-abi-compatibility-part-i/)
+-   [Libraries in NeoVala - ABI compatibility - part II](https://blog.piechotka.com.pl/2013/12/20/libraries-in-vala-abi-compatibility-part-ii/)
 -   [Writing Bindable APIs (GObject Intropsection)](https://gi.readthedocs.io/en/latest/writingbindableapis.html)
 -   [Minimalistic example of the GLib's GBoxedType usage](https://storageapis.wordpress.com/2014/07/25/minimalistic-example-of-the-glibs-gboxedtype-usage/) -
     explanation of basic types when used with GObject Introspection and

@@ -1,7 +1,7 @@
-# Vala for C# Programmers
+# NeoVala for C# Programmers
 
 These pages describe the syntax differences, not the similarities
-between Vala and C#. It is intended to be a quick introduction to Vala
+between NeoVala and C#. It is intended to be a quick introduction to NeoVala
 for programmers who already know C#.
 
 <ul class="section-toc">

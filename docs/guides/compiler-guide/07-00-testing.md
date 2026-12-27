@@ -1,6 +1,6 @@
 # 7. Testing
 
-A goal for Vala 1.0 is to have every tests for every documented feature
+A goal for NeoVala 1.0 is to have every tests for every documented feature
 of the language.
 
 Tests are located in the `tests` directory in the repository. There is
@@ -58,7 +58,7 @@ flags) that `testrunner.sh` relies on.
 
 ## 7.3. How do tests work?
 
-The Vala compiler's tests either compare source file inputs with
+The NeoVala compiler's tests either compare source file inputs with
 expected outputs or test for invalid source code (to verify that the
 compiler is reporting errors correctly). C outputs are also supported.
 
@@ -66,7 +66,7 @@ Test sources are organised into subdirectories of `tests` by topic
 (e.g. `basic-types`, `arrays`, `dbus`, `errors`, `genie`), and each
 test is one of the following file types:
 
-- `.vala` / `.gs` - A Vala or Genie source file that is expected to
+- `.vala` / `.gs` - A NeoVala or Genie source file that is expected to
   compile and run successfully. If a matching `.c-expected` file
   exists alongside it, the generated C code is compared against it.
 - `.test` - A plain text file containing one or more headers followed

@@ -6,7 +6,7 @@ Experimental Feature
 :::
 
 [Regular expressions](http://www.regular-expressions.info/) are a
-powerful technique for pattern matching in strings. Vala has
+powerful technique for pattern matching in strings. NeoVala has
 experimental support for regular expression literals (`/regex/`).
 Example:
 

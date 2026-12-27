@@ -1,7 +1,7 @@
 # 5.4. Static Methods
 
 Enums, flags, simple types, structs and classes can contain functions.
-When the Vala compiler generates the C function call the data structure
+When the NeoVala compiler generates the C function call the data structure
 will be included as the first argument. To prevent the automatic
 generation of the argument use the `static` keyword with the function
 definition in the VAPI.

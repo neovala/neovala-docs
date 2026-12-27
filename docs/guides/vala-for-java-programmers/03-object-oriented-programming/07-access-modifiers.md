@@ -1,6 +1,6 @@
 # 3.7. Access Modifiers
 
-| Java | Vala |
+| Java | NeoVala |
 | --- | --- |
 | public | public |
 | protected | protected |

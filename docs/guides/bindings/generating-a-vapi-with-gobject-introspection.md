@@ -2,15 +2,15 @@
 
 ## Introduction
 
-Vala is designed to use existing libraries that have a C ABI
+NeoVala is designed to use existing libraries that have a C ABI
 (Application Binary Interface) without the need for runtime bindings. A
-Vala program requires a Vala API file (`.vapi`) at compile-time for each
+NeoVala program requires a NeoVala API file (`.vapi`) at compile-time for each
 library used. A VAPI file contains declarations for a library's
-classes, methods, etc. in Vala syntax and how to translate them to C.
+classes, methods, etc. in NeoVala syntax and how to translate them to C.
 
 The `vapigen` tool is used to generate a VAPI file from a GIR (GObject
 Introspection Repository) file. `vapigen` is usually included with
-`valac` by the distributions or a separate Vala tools/development
+`valac` by the distributions or a separate NeoVala tools/development
 package.
 
 The binding generation follows several steps:
@@ -38,7 +38,7 @@ benefit from the fix.
 
 There is also some background information on typelib files and other
 languages that produce C ABI compatible libraries. This helps put the
-Vala binding generation process in a wider context.
+NeoVala binding generation process in a wider context.
 
 If a library generates a GIR file it can usually be obtained from your
 distribution as part of the development files for the library.
@@ -157,7 +157,7 @@ For more details on GObject introspection read
 
 You may come across documentation about generating a GIR from a typelib
 file, but GIR files generated in this way will have lost relevant
-information and lead to an awkward binding with Vala.
+information and lead to an awkward binding with NeoVala.
 
 ### Other Languages that Support the C ABI
 
@@ -176,13 +176,13 @@ generators like `vapigen`.
 
 ## Generating the VAPI File
 
-To convert the `.gir` file into a Vala API file use:
+To convert the `.gir` file into a NeoVala API file use:
 
 ```shell
 vapigen --library poppler-glib poppler-glib/poppler-glib.gir
 ```
 
-If you are updating an officially maintained vala binding in the source
+If you are updating an officially maintained NeoVala binding in the source
 code tree, you can go in the vapi directory and run:
 
 ```shell
@@ -219,7 +219,7 @@ Instead of updating the VAPI file, and keeping it updated with every
 upstream API change, `vapigen` output can be tweaked with a `.metadata`
 file. For instance, in *poppler-glib* the *poppler_page_get_size*
 function has two out parameters, *width* and *height*; in order to
-create a valid Vala signature in our VAPI file, we need to add these
+create a valid NeoVala signature in our VAPI file, we need to add these
 lines inside the `poppler-glib.metadata` file:
 
 ```xml
@@ -245,7 +245,7 @@ vapigen \
     Foo-1.0.gir
 ```
 
-GObject Introspection and Vala support different things. Sometimes one
+GObject Introspection and NeoVala support different things. Sometimes one
 not supporting something the other does is a bug, sometimes it is that
 one has made certain assumptions about APIs that the other does not. If
 there is a problem generating the VAPI then it is best to work through
@@ -257,7 +257,7 @@ the problem in this order:
 3.  Add metadata for `vapigen`
 
 For detailed information on the features and syntax of metadata files,
-see the Vala Manual section on [GIR metadata format](https://gnome.pages.gitlab.gnome.org/vala/manual/gir-metadata-format.html).
+see the NeoVala Manual section on [GIR metadata format](https://gnome.pages.gitlab.gnome.org/vala/manual/gir-metadata-format.html).
 
 ## C Headers
 
@@ -288,7 +288,7 @@ PnpIds cheader_filename="libgnome-desktop/gnome-pnp-ids.h"
 ### Duplicate Symbols
 
 The single most common error seen the first time one tries to generate a
-VAPI is one about duplicate symbols. Vala has a single scope for
+VAPI is one about duplicate symbols. NeoVala has a single scope for
 methods, virtual methods, signals, and properties. Assuming that the
 signatures match, vapigen will automatically combine several of these
 into a single entity--the most extreme example of this is probably a
@@ -325,11 +325,11 @@ subclass).
 
 ### Nested Namespaces
 
-GIR does not support nested namespaces ([bug #660879](https://bugzilla.gnome.org/show_bug.cgi?id=660879)), but Vala
-does. If you prefer, you can just ignore this Vala feature, but some
+GIR does not support nested namespaces ([bug #660879](https://bugzilla.gnome.org/show_bug.cgi?id=660879)), but NeoVala
+does. If you prefer, you can just ignore this NeoVala feature, but some
 bindings can be quite a bit cleaner if we make use of it.
 
-A good example of nested namespaces in Vala is moving the hundreds of
+A good example of nested namespaces in NeoVala is moving the hundreds of
 keysmys in Clutter into a Clutter.Key namespace, allowing us to use
 Clutter.Key.Right instead of Clutter.KEY_Right. This is accomplished
 with a single line of metadata:
@@ -352,7 +352,7 @@ content_type_* parent="GLib.ContentType" name="content_type_(.*)"
 GIR assumes all pointer return values are nullable ("allow-none" in
 G-I terminology) and does not provide a way to override this assumption
 ([bug #660879](https://bugzilla.gnome.org/show_bug.cgi?id=660879)).
-Vala, on the other hand, assumes return values are not nullable unless
+NeoVala, on the other hand, assumes return values are not nullable unless
 otherwise specified, and comparing a non-nullable value to
 null (e.g., to check for validity) will cause a warning. Luckily, making
 a value nullable is easy to do from a metadata file, as you can see from
@@ -366,10 +366,10 @@ Actor.get_parent nullable
 ### Variadic Functions
 
 GObject introspection does not currently support variadic methods. It
-actually generates all the information Vala needs to do so, but it will
+actually generates all the information NeoVala needs to do so, but it will
 mark the function as introspectable="0", which is the same that
 happens when you add a "skip" annotation to the method. Therefore, in
-order to expose these functions in Vala, we need a simple annotation to
+order to expose these functions in NeoVala, we need a simple annotation to
 un-skip the symbol. For example, this is how
 [clutter_actor_animate](http://developer-old.gnome.org/clutter/stable/clutter-Implicit-Animations.html#clutter-actor-animate)
 is exposed from metadata:
@@ -382,7 +382,7 @@ Actor.animate skip=false
 
 GObject introspection does not currently offer a way to specify whether
 or not fields contain an owned reference. It is therefore impossible for
-Vala to know whether or not it should ref or copy a value being assigned
+NeoVala to know whether or not it should ref or copy a value being assigned
 to this field. Again, this is easy to fix with metadata... using
 [GDBusAnnotationInfo](http://developer.gnome.org/gio/stable/gio-D-Bus-Introspection-Data.html#GDBusAnnotationInfo-struct)
 as an example:
@@ -400,7 +400,7 @@ annotations to the metadata.
 
 ### Abstract/Virtual Distinction
 
-Vala distinguishes between abstract and virtual methods (virtual methods
+NeoVala distinguishes between abstract and virtual methods (virtual methods
 do not need to be implemented by a class which implements the interface
 whereas abstract methods do require an implementation) while GIR does
 not. In order to mark a method as virtual instead of abstract, you could
@@ -418,7 +418,7 @@ that support is hard-coded and cannot currently be extended to other
 types which should be generic ([bug #639908](https://bugzilla.gnome.org/show_bug.cgi?id=639908)). For
 example,
 [GDataList](http://developer-old.gnome.org/glib/unstable/glib-Keyed-Data-Lists.html)
-is a generic in Vala but is not supported as such by GObject
+is a generic in NeoVala but is not supported as such by GObject
 Introspection, so the following is necessary for
 [soup_form_encode_datalist](http://developer.gnome.org/libsoup/stable/libsoup-2.4-HTML-Form-Support.html#soup-form-encode-datalist):
 
@@ -456,7 +456,7 @@ Buffer base_type="Gst.MiniObject"
 GObject Introspection does not currently offer a way to annotate the
 relationship between an async function and its corresponding finish
 function ([bug #623635](https://bugzilla.gnome.org/show_bug.cgi?id=623635)). By default,
-Vala will look for a function with the same base name, but a "_finish"
+NeoVala will look for a function with the same base name, but a "_finish"
 suffix, but you can point it to other functions in metadata using
 "finish_name":
 
@@ -469,20 +469,20 @@ Service.lookupv finish_name="secret_service_lookup_finish"
 Since GObject Introspection is focused primarily on runtime bindings for
 languages such as Python and JavaScript, it ignores preprocessor macros.
 Although this decision makes sense for them (you can't dlsym(3) a
-macro), Vala is capable of utilizing macros. However, since no
+macro), NeoVala is capable of utilizing macros. However, since no
 information on macros is included in the GIR the only way to expose
 macros is by adding them to a *-custom.vala file.
 
-## Fixing VAPI Generation with Custom Vala Code
+## Fixing VAPI Generation with Custom NeoVala Code
 
 Remember that thing about the world not being perfect? Well, a metadata
 file isn't always enough either. Sometimes you'll need the ability to
-inject custom Vala code into your VAPI. Technically, this file can have
+inject custom NeoVala code into your VAPI. Technically, this file can have
 any name and there can be more than one per package, but the convention
 is to use the same file name and directory as the GIR followed by
 "-custom.vala". For instance, our Foo-1.0.gir might have a
 corresponding metadata file named Foo-1.0-custom.vala. Once you have
-your custom Vala file, simply include it in the argument list you pass
+your custom NeoVala file, simply include it in the argument list you pass
 to `vapigen`:
 
 ```shell
@@ -496,7 +496,7 @@ vapigen \
 
 ### No Generic Methods
 
-Vala supports generic methods, such as
+NeoVala supports generic methods, such as
 [g_object_get](http://developer.gnome.org/gobject/stable/gobject-The-Base-Object-Type.html#g-object-get),
 while GObject Introspection does not. Unfortunately, metadata alone
 cannot currently resolve this issue--you will need to skip the method
@@ -509,7 +509,7 @@ The traditional approach was to use
 to generate `.gi` files. Then use `vapigen` to generate the VAPI. This
 method is now deprecated.
 
-For the maintenance of existing bindings see the Vala Manual 
+For the maintenance of existing bindings see the NeoVala Manual 
 [GIDL metadata format](https://gnome.pages.gitlab.gnome.org/vala/manual/gidl-metadata-format.html).
 This metadata format was used to control the generation of the VAPI from
 a `.gi` file.

@@ -1,7 +1,7 @@
 # 7.4. Strings and Buffers
 
-In C, strings and buffers are generally treated like arrays, but Vala
-may require slightly more finesse. In Vala, a string is a
+In C, strings and buffers are generally treated like arrays, but NeoVala
+may require slightly more finesse. In NeoVala, a string is a
 null-terminated list of UTF-8 data that is immutable. If the use case is
 anything but that, an array of `uint8` is the preferred way of dealing
 with that data.

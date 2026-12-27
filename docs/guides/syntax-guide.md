@@ -1,8 +1,8 @@
 # Syntax Guide
 
-Original Source: [Vala Syntax Guide](https://wiki.gnome.org/Projects/Vala/Syntax)
+Original Source: [NeoVala Syntax Guide](https://wiki.gnome.org/Projects/Vala/Syntax)
 
-The syntax of Vala is similar to C#, modified to better fit the GObject type system. Vala supports modern language features as the following:
+The syntax of NeoVala is similar to C#, modified to better fit the GObject type system. NeoVala supports modern language features as the following:
 
 - OOP (classes, abstract classes, mixin interfaces, type polymorphism)
 - Namespaces
@@ -951,7 +951,7 @@ void main () {
 
 ### Dynamic Types
 
-`dynamic` defers member lookup to run-time, which is how Vala talks to D-Bus services:
+`dynamic` defers member lookup to run-time, which is how NeoVala talks to D-Bus services:
 
 ```vala
 void main () {

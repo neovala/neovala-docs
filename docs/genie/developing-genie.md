@@ -10,8 +10,8 @@ available from the GNOME software repository and you are free to copy and use
 the software under the terms of the GNU Lesser General Public License
 (LGPLv2.1+).
 
-Genie acts as a parser for the Vala compiler and makes up only three files
-within the Vala repository. The relation between Genie, the Vala compiler and
+Genie acts as a parser for the NeoVala compiler and makes up only three files
+within the NeoVala repository. The relation between Genie, the NeoVala compiler and
 the C compiler is illustrated and explained below.
 
 There are several ways to contribute to and enhance Genie. These include
@@ -22,26 +22,26 @@ contribute to the project.
 ## Issue Tracking
 
 Bugs and feature requests for Genie are recorded on
-[GNOME GitLab](https://gitlab.gnome.org/GNOME/vala/issues) alongside Vala
+[GitHub](https://github.com/neovala/neovala/issues) alongside NeoVala
 issues. Before filing a new issue, search the existing issues to check if a
 bug or feature request is not already recorded. When filing a bug, include a
 simple test case that illustrates the problem.
 
 A patch to the Genie parser can be submitted as a
-[merge request](https://gitlab.gnome.org/GNOME/vala/merge_requests) against
-the Vala repository.
+[pull request](https://github.com/neovala/neovala/pulls) against
+the NeoVala repository.
 
 ## Genie's Relation to `valac`
 
 When starting to analyse a problem with compiling a program it is useful to
 break the compilation process down into three stages. The first stage is
 carried out by the Genie parser and translates the program source file into
-a Vala abstract syntax tree (AST). The second stage is carried out by the
+a NeoVala abstract syntax tree (AST). The second stage is carried out by the
 `valac` compiler and translates the AST into C code. The third stage is
 carried out by a C compiler, `gcc` by default, and compiles the C source file
 into a binary.
 
-![Diagram: Genie (`.gs`) and Vala (`.vala`) sources together with VAPI files (for example GLib and GObject, plus optional others) are turned into a syntax tree, then C code, then a binary executable.](assets/genie-valac-compilation-flow.png)
+![Diagram: Genie (`.gs`) and NeoVala (`.vala`) sources together with VAPI files (for example GLib and GObject, plus optional others) are turned into a syntax tree, then C code, then a binary executable.](assets/genie-valac-compilation-flow.png)
 
 Further details are given below on how to examine the output of each stage.
 Note that `valac` can process other input files at the same time as Genie
@@ -50,35 +50,35 @@ source files.
 ### Stage 1 - Genie Parser
 
 The Genie parser is made up of three files in the `valac` source code, all
-under [`vala/`](https://gitlab.gnome.org/GNOME/vala/-/tree/main/vala) in the
-main Vala repository:
+under [`vala/`](https://github.com/neovala/neovala/tree/main/vala) in the
+main NeoVala repository:
 
-- [`valagenietokentype.vala`](https://gitlab.gnome.org/GNOME/vala/-/blob/main/vala/valagenietokentype.vala) -
+- [`valagenietokentype.vala`](https://github.com/neovala/neovala/blob/main/vala/valagenietokentype.vala) -
   contains an enumerated list of tokens. This file is unlikely to need
   modifying unless adding new functionality.
-- [`valageniescanner.vala`](https://gitlab.gnome.org/GNOME/vala/-/blob/main/vala/valageniescanner.vala) -
+- [`valageniescanner.vala`](https://github.com/neovala/neovala/blob/main/vala/valageniescanner.vala) -
   the scanner reads `.gs` files and converts the text into tokens.
-- [`valagenieparser.vala`](https://gitlab.gnome.org/GNOME/vala/-/blob/main/vala/valagenieparser.vala) -
-  parses the tokens and creates a Vala AST.
+- [`valagenieparser.vala`](https://github.com/neovala/neovala/blob/main/vala/valagenieparser.vala) -
+  parses the tokens and creates a NeoVala AST.
 
 A project can include other files that are then included in the AST. These
-can be Vala source files and Vala API bindings to C libraries. So it is
+can be NeoVala source files and NeoVala API bindings to C libraries. So it is
 advisable to develop a simple Genie test program that only includes the
 feature you are testing. This avoids introducing any unnecessary
-uncertainties into the testing. The only two Vala API files that are
+uncertainties into the testing. The only two NeoVala API files that are
 included automatically are for GLib and GLib's GObject system.
 
 Use the `--dump-tree=filename.vala` switch with `valac` to see the AST
-converted to Vala code. This is useful to check if the parser is working as
+converted to NeoVala code. This is useful to check if the parser is working as
 expected.
 
 ### Stage 2 - C Code Generation
 
-The Vala compiler will use the AST to generate C code. At this stage the
+The NeoVala compiler will use the AST to generate C code. At this stage the
 Genie parser has finished its work, so any bugs seen here are likely to be
-within the Vala compiler itself or an error in the C bindings. The Genie
+within the NeoVala compiler itself or an error in the C bindings. The Genie
 parser, however, may not have created the AST correctly and this can be
-ruled out by coding the test in Vala to compare with the Genie results.
+ruled out by coding the test in NeoVala to compare with the Genie results.
 
 To only see the C code and not produce a binary use the `--ccode` switch with
 `valac`.
@@ -104,32 +104,32 @@ useful for tracking down memory leaks.
 When submitting a bug report it is helpful to attach a test case to show the
 problem. This can be used to test any patch submitted.
 
-Vala has a test suite that can be browsed at
-[`tests/`](https://gitlab.gnome.org/GNOME/vala/-/tree/main/tests) in the
-Vala repository.
+NeoVala has a test suite that can be browsed at
+[`tests/`](https://github.com/neovala/neovala/tree/main/tests) in the
+NeoVala repository.
 
 ::: info Note
-There is currently no dedicated test suite for Genie in the Vala source
+There is currently no dedicated test suite for Genie in the NeoVala source
 code. Contributions adding Genie tests would be very welcome.
 :::
 
 ## Building `valac` from Source
 
 To start tracking down the cause of a bug and developing a fix for it you
-need to build the Vala compiler from its source code. The instructions that
+need to build the NeoVala compiler from its source code. The instructions that
 follow are for a GNU/Linux operating system, such as Fedora or Ubuntu, but
-Vala can also be built on Windows or macOS with the right tools.
+NeoVala can also be built on Windows or macOS with the right tools.
 
-These instructions place the Vala compiler in your local user directory.
+These instructions place the NeoVala compiler in your local user directory.
 This makes your development `valac` independent of the `valac` you would
 normally use to compile Genie programs. This allows normal Genie coding to
 continue, while keeping development of the fixed compiler separate.
 
 ### Setting up a Build Environment
 
-The Vala compiler is self-compiling so a copy of `valac` will be needed.
-The Vala repository is built with **GNU Autotools and `make`** (see the
-[upstream README](https://gitlab.gnome.org/GNOME/vala/-/blob/main/README.md)
+The NeoVala compiler is self-compiling so a copy of `valac` will be needed.
+The NeoVala repository is built with **GNU Autotools and `make`** (see the
+[upstream README](https://github.com/neovala/neovala/blob/main/README.md)
 for the canonical steps).
 
 Anyone already compiling Genie programs will have the following installed,
@@ -137,7 +137,7 @@ but they are listed here for completeness:
 
 | Description       | Fedora command                  | Ubuntu / Debian command         |
 | ----------------- | ------------------------------- | ------------------------------- |
-| Vala compiler     | `dnf install vala`              | `apt-get install valac`         |
+| NeoVala compiler     | `dnf install vala`              | `apt-get install valac`         |
 | GLib and headers  | `dnf install glib2-devel`       | `apt-get install libglib2.0-dev` |
 | A C compiler (GCC) | `dnf install gcc`              | `apt-get install gcc`           |
 
@@ -159,20 +159,20 @@ packages:
 The following instructions use two directories under your home directory
 (`$HOME`):
 
-- `$HOME/vala/source/` — created when you clone the Vala repository; this is
+- `$HOME/vala/source/` — created when you clone the NeoVala repository; this is
   where you run `make` and where the build artifacts live.
 - `$HOME/vala/installed/` — created and filled when you run `make install`; this
   is the install prefix (for example `bin/valac`) from `./autogen.sh
   --prefix=$HOME/vala/installed/`.
 
-The first stage is to download a copy of the Vala source code repository and
+The first stage is to download a copy of the NeoVala source code repository and
 generate the `configure` script. This stage is done once you do the following:
 
 ```shell
-# 1. Download a copy of the Vala source code
-git clone https://gitlab.gnome.org/GNOME/vala.git $HOME/vala/source/
+# 1. Download a copy of the NeoVala source code
+git clone https://github.com/neovala/neovala.git $HOME/vala/source/
 
-# 2. Change current working directory to Vala source
+# 2. Change current working directory to NeoVala source
 cd $HOME/vala/source/
 
 # 3. Generate build system and configure install prefix (no sudo for a local prefix)
@@ -224,7 +224,7 @@ To set them just for the current project replace `--global` with `--local`.
 
 ### Refresh Your `valac` and Create a Branch
 
-It is best to work with an up-to-date version of the Vala compiler. This is
+It is best to work with an up-to-date version of the NeoVala compiler. This is
 so when it comes to submitting your patch it is less likely to need
 revision because of changes upstream.
 
@@ -275,18 +275,17 @@ make install
 Then run your test cases against the version of `valac` just generated. So
 long as everything works it is time to submit your changes.
 
-### Submit a Merge Request
+### Submit a Pull Request
 
 The recommended way to contribute is by opening a
-[merge request](https://gitlab.gnome.org/GNOME/vala/merge_requests) on GNOME
-GitLab.
+[pull request](https://github.com/neovala/neovala/pulls) on GitHub.
 
-1. [Fork the Vala repository](https://gitlab.gnome.org/GNOME/vala) to your
-   personal GNOME GitLab account.
+1. [Fork the NeoVala repository](https://github.com/neovala/neovala) to your
+   GitHub account.
 2. Push your branch to your fork.
-3. Open a merge request against the `main` branch of `GNOME/vala`.
+3. Open a pull request against the `main` branch of `neovala/neovala`.
 
-If you prefer (or need to) attach a patch file rather than open a merge
+If you prefer (or need to) attach a patch file rather than open a pull
 request, you can still generate one with:
 
 ```shell
@@ -295,7 +294,7 @@ git format-patch <abbreviated_hash>
 ```
 
 where `<abbreviated_hash>` is the commit just before your work. The resulting
-`.patch` files can be attached to a GitLab issue.
+`.patch` files can be attached to a GitHub issue.
 
 ## Reviewing a Patch
 
@@ -306,12 +305,12 @@ A submitted patch needs to be reviewed by someone else to check that it:
 - meets the security standards of the project
 - provides a simple and elegant solution
 - meets the coding standards of the project (see the
-  [Vala Hacking Guide](https://gitlab.gnome.org/GNOME/vala/-/blob/main/HACKING.md))
+  [NeoVala Hacking Guide](https://github.com/neovala/neovala/blob/main/HACKING.md))
 
 ### Refresh the Build Environment
 
 Before applying the patch, remove the old build of `valac` and make sure the
-Vala source is clean and up-to-date:
+NeoVala source is clean and up-to-date:
 
 ```shell
 rm -rf $HOME/vala/installed/*
@@ -323,10 +322,15 @@ git pull
 
 ### Download and Apply the Patch
 
-If the patch was submitted as a merge request, the easiest way to review it
-is to check out the contributor's branch directly using GitLab's
-instructions on the merge request page (typically the **Check out branch**
-button).
+If the patch was submitted as a pull request, the easiest way to review it
+is to check out the contributor's branch directly. GitHub lets you fetch any
+pull request by its number:
+
+```shell
+cd $HOME/vala/source
+git fetch origin pull/<number>/head:testing_branch
+git checkout testing_branch
+```
 
 If the patch was attached to an issue as a `.patch` file, you can apply it
 in a fresh test branch:
@@ -349,4 +353,4 @@ confirm the patch works as expected.
 - [Genie Tutorials, Blogs and Code Examples](resources.md) - additional
   learning resources.
 - [Contributor Guide](../guides/contributor-guide) - general guidelines for
-  contributing to the Vala project.
+  contributing to the NeoVala project.

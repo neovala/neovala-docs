@@ -1,23 +1,23 @@
 # 6. Libraries
 
-At the system level, a Vala library is exactly a C library, and so the
+At the system level, a NeoVala library is exactly a C library, and so the
 same tools are used. In order to make the process simpler, and so that
-the Vala compiler can understand the process there is then an extra
-level of Vala specific information.
+the NeoVala compiler can understand the process there is then an extra
+level of NeoVala specific information.
 
-A "Vala library" is therefore, the system part:
+A "NeoVala library" is therefore, the system part:
 
 -   A system library (e.g. `libgee.so`)
 -   A `pkg-config` entry (e.g. `gee-0.8.pc`)
 
-Both of which are installed in the standard locations. And the Vala
+Both of which are installed in the standard locations. And the NeoVala
 specific files:
 
 -   A VAPI file (e.g. `gee-0.8.vapi`)
 -   An optional dependency file (e.g. `gee-0.8.deps`)
 
 These files are explained later in this section. It should be noted that
-the library names are the same in the Vala specific files as in the
+the library names are the same in the NeoVala specific files as in the
 `pkg-config` files.
 
 <ul class="section-toc">
@@ -42,7 +42,7 @@ the library names are the same in the Vala specific files as in the
     </ul>
   </li>
   <li>
-    <a href="06-00-libraries/06-05-binding-to-vala-libraries-from-other-languages">6.5. Binding to Vala Libraries from Other Languages</a>
+    <a href="06-00-libraries/06-05-binding-to-vala-libraries-from-other-languages">6.5. Binding to NeoVala Libraries from Other Languages</a>
     <ul class="section-toc section-toc-sub">
       <li><a href="06-00-libraries/06-05-binding-to-vala-libraries-from-other-languages#_6-5-1-haskell">6.5.1. Haskell</a></li>
       <li><a href="06-00-libraries/06-05-binding-to-vala-libraries-from-other-languages#_6-5-2-javascript">6.5.2. JavaScript</a></li>

@@ -2,7 +2,7 @@
 
 Java: enums are class based
 
-Vala: enums are integer based. Methods allowed, however no constructors, fields, etc.
+NeoVala: enums are integer based. Methods allowed, however no constructors, fields, etc.
 
 ```vala
 enum Season {

@@ -13,7 +13,7 @@ always passed as a pointer, so nullability makes only a semantic
 difference; when return values, nullability changes the behaviour, as
 discussed below.
 
-Vala always assume an out parameter can be null. For example:
+NeoVala always assume an out parameter can be null. For example:
 
 ```vala
 public delegate void ComputeFunc (int x);
@@ -28,4 +28,4 @@ get_compute_func (2.72, null); // This is perfectly okay according to Vala.
 It's important to note that nullability refers to the type of the
 parameter, not the parameter handling. Many C libraries do not check
 that an out parameter is not null before accessing it, resulting in a
-segmentation fault. There is no syntax in Vala to prevent this.
+segmentation fault. There is no syntax in NeoVala to prevent this.

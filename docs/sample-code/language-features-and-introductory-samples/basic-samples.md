@@ -2,7 +2,7 @@
 
 Small console programs covering Hello World, I/O, math, command-line arguments,
 files, processes, and a minimal GObject class. Adapted from the archived
-[Basic Vala Samples](https://wiki.gnome.org/Projects/Vala/BasicSample) page.
+[Basic NeoVala Samples](https://wiki.gnome.org/Projects/Vala/BasicSample) page.
 
 See [Language Features and Introductory Samples](../language-features-and-introductory-samples) for the full set.
 
@@ -40,7 +40,7 @@ void main () {
 }
 ```
 
-Vala provides `stdin`, `stdout`, and `stderr` for the three standard streams.
+NeoVala provides `stdin`, `stdout`, and `stderr` for the three standard streams.
 The `printf` method takes a format string and a variable number of arguments.
 
 ## Mathematics

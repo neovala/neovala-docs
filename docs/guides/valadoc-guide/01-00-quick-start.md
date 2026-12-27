@@ -5,7 +5,7 @@
 ::: warning Warning
 
 The `valadoc` command line tool may not be bundled with your
-installation of the Vala. To follow this example, install the `valadoc`
+installation of the NeoVala. To follow this example, install the `valadoc`
 tool in your operating system.
 :::
 

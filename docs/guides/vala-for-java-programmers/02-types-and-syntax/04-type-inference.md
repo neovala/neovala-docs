@@ -1,6 +1,6 @@
 # 2.4. Type Inference
 
-Vala supports a mechanism called type inference (implicit typing) for
+NeoVala supports a mechanism called type inference (implicit typing) for
 local variables: local variables may be declared using the `var` keyword
 instead of the type name if the compiler can deduce (infer) the type
 from the initial assignment. This helps avoiding unnecessary redundancy

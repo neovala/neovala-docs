@@ -10,7 +10,7 @@ public class Demo extends Foo implements Bar {
 }
 ```
 
-Vala: colon followed by comma separated list, both for super class and
+NeoVala: colon followed by comma separated list, both for super class and
 interfaces:
 
 ```vala
@@ -21,4 +21,4 @@ public class Demo : Foo, Bar {
 }
 ```
 
-`super` is called `base` in Vala.
+`super` is called `base` in NeoVala.

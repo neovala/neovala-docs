@@ -5,7 +5,7 @@
 Experimental Feature
 :::
 
-If you compile your code with `--enable-experimental-non-null` the Vala
+If you compile your code with `--enable-experimental-non-null` the NeoVala
 compiler will run in strict non-null type checking mode and consider
 **every** type to be not nullable by default unless it is explicitly
 declared nullable by marking it with a question mark:

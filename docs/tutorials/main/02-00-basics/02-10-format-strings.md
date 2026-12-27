@@ -57,7 +57,7 @@ stdout.printf ("%.2f %x %c\n", 3.14159, 255, 'V'); // Prints "3.14 ff V"
 
 GLib provides format macros for printing fixed-size and platform-dependent types portably, because the right length modifier differs between platforms. They are plain strings, so they work with any `printf`-style function, but they come from GLib rather than from the C standard.
 
-The macros are available in Vala as constants on the matching type. Join them with a `%` at the start of the placeholder by concatenating strings:
+The macros are available in NeoVala as constants on the matching type. Join them with a `%` at the start of the placeholder by concatenating strings:
 
 - `int16.FORMAT`, `uint16.FORMAT`: Format for 16-bit integers
 - `int32.FORMAT`, `uint32.FORMAT`: Format for 32-bit integers

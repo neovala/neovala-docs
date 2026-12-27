@@ -1,6 +1,6 @@
 # 4.3. Parameter Directions
 
-A method in Vala is passed zero or more arguments. The default behavior
+A method in NeoVala is passed zero or more arguments. The default behavior
 when a method is called is as follows:
 
 -   Any value type parameters are copied to a location local to the
@@ -72,7 +72,7 @@ The treatment of each variable will be:
     will be set to `null`.
 -   "q" is again of the same type. This case is treated like "p"
     with the important differences that the method may choose not to
-    change the reference, and may access the object referred to. Vala
+    change the reference, and may access the object referred to. NeoVala
     will ensure that in this instance "q" actually refers to any
     object, and is not set to `null`.
 
@@ -85,6 +85,6 @@ void method_1 (int a, out int b, ref int c) {
 }
 ```
 
-When setting the value to the out argument "b", Vala will ensure that
+When setting the value to the out argument "b", NeoVala will ensure that
 "b" is not `null`. So you can safely pass `null` as the second
 argument of `method_1 ()` if you are not interested by this value.

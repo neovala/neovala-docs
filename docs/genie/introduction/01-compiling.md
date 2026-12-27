@@ -3,7 +3,7 @@
 This section gives an overview of Genie's relation to the C programming
 language. There are two useful points for anyone getting to know Genie. The
 first is of immediate practical use and that is Genie's relation to C
-libraries. C libraries can be easily used in Genie when a VAPI (Vala
+libraries. C libraries can be easily used in Genie when a VAPI (NeoVala
 Application Programming Interface) file exists. The second is to gain an
 overview of what is going on in the background when `valac` is run. This will
 help to understand compiler feedback messages, organise larger projects,
@@ -20,8 +20,8 @@ was issued, `valac` went through three stages, illustrated below:
 ![Diagram: the three stages valac follows when compiling a Genie program. Stage 1 turns .gs (and optional .vala) files into a syntax tree using glib-2.0.vapi, gobject-2.0.vapi, and any other vapi files. Stage 2 turns the syntax tree into C code. Stage 3 combines that C code with any .c and .h files to produce a binary.](../assets/genie-valac-stages.png)
 
 1. **Genie parser** - converts the `hello.gs` file into an internal
-   representation (a Vala abstract syntax tree). Note that `.vala` files can
-   be given as parameters to `valac` at the same time, so Genie and Vala
+   representation (a NeoVala abstract syntax tree). Note that `.vala` files can
+   be given as parameters to `valac` at the same time, so Genie and NeoVala
    files are compiled to the same binary.
 2. **C code generation** - `valac` checks that the internal representation is
    meaningful code (for example that identifiers are defined) and then
@@ -33,13 +33,13 @@ was issued, `valac` went through three stages, illustrated below:
 
 ## Using a C Library
 
-Genie and Vala maintain a high level of compatibility with C programs and
+Genie and NeoVala maintain a high level of compatibility with C programs and
 libraries. This is a powerful feature because it allows you to select from
 many efficient and well tested C libraries to use in your Genie code.
 
-A translation file is used by the Vala compiler to translate the Genie or
-Vala syntax into the correct C code for use with a specific C library. A
-translation file is called a VAPI (Vala Application Programming Interface)
+A translation file is used by the NeoVala compiler to translate the Genie or
+NeoVala syntax into the correct C code for use with a specific C library. A
+translation file is called a VAPI (NeoVala Application Programming Interface)
 file. By default `valac` includes two VAPI files when it compiles a Genie
 program. These are for [GLib](https://docs.gtk.org/glib/) and
 [GObject](https://docs.gtk.org/gobject/).
@@ -125,7 +125,7 @@ For larger projects, consider using a proper build system such as
 
 ## Compile Time Checks
 
-The Vala compiler will run a number of checks on the Genie code. This is
+The NeoVala compiler will run a number of checks on the Genie code. This is
 called [static code analysis](https://en.wikipedia.org/wiki/Static_program_analysis).
 One of the main checks carried out is to make sure data types match. This
 code:

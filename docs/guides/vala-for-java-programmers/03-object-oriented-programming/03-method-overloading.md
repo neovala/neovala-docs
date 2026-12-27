@@ -23,7 +23,7 @@ public class Demo {
 }
 ```
 
-Vala: no method overloading, use different names instead or default values for arguments
+NeoVala: no method overloading, use different names instead or default values for arguments
 
 ```vala
 public class Demo : Object {
@@ -40,4 +40,4 @@ public class Demo : Object {
 }
 ```
 
-Vala does not support method overloading because libraries written in Vala are intended to be usable by C programmers as well with meaningful function names.
+NeoVala does not support method overloading because libraries written in NeoVala are intended to be usable by C programmers as well with meaningful function names.

@@ -1,10 +1,10 @@
-# 3. The Vala Compiler
+# 3. The NeoVala Compiler
 
-I suppose the best place to start is `valac`, the tool which Vala
+I suppose the best place to start is `valac`, the tool which NeoVala
 programmers know the best.
 
 <ul class="section-toc">
-<li><a href="03-00-the-vala-compiler/03-01-vala-in-a-nutshell">3.1. Vala in a Nutshell</a></li>
+<li><a href="03-00-the-vala-compiler/03-01-vala-in-a-nutshell">3.1. NeoVala in a Nutshell</a></li>
 <li><a href="03-00-the-vala-compiler/03-02-parser">3.2. Parser</a></li>
 <li><a href="03-00-the-vala-compiler/03-03-symbol-resolution">3.3. Symbol Resolution</a></li>
 <li><a href="03-00-the-vala-compiler/03-04-semantic-analyzer">3.4. Semantic Analyzer</a></li>

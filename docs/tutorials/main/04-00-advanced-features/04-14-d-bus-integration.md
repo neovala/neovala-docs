@@ -1,7 +1,7 @@
 # 4.14. D-Bus Integration
 
 [D-Bus](http://freedesktop.org/wiki/Software/dbus) is tightly integrated
-into the language and has never been easier than with Vala.
+into the language and has never been easier than with NeoVala.
 
 To export a custom class as a D-Bus service you just need to annotate it
 with the `DBus` code attribute and register an instance of this class
@@ -74,7 +74,7 @@ valac --pkg gio-2.0 dbus-demo-service.vala
 ./dbus-demo-service
 ```
 
-All member names are automatically mangled from Vala's
+All member names are automatically mangled from NeoVala's
 `lower_case_with_underscores` naming convention to D-Bus **CamelCase**
 names. The exported D-Bus interface of this example will have a property
 `Something`, a signal `Sig1` and a method `SomeMethod`. You can open a

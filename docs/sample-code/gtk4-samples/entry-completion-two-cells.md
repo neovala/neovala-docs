@@ -89,7 +89,7 @@ The same sample, with the UI described in
 being built in code.
 
 `Gtk.ListStore` and the cell renderer can't be described in Blueprint, so the model
-is still filled in Vala. Blueprint declares the window, the entry and the completion.
+is still filled in NeoVala. Blueprint declares the window, the entry and the completion.
 
 ### Source Code
 

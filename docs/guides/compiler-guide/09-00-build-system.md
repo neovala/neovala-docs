@@ -1,6 +1,6 @@
 # 9. Build System
 
-Vala is built using the standard GNU Autotools. The built executables
+NeoVala is built using the standard GNU Autotools. The built executables
 are actually stored in .libs directories and wrapped by scripts.
 Therefore, to debug, follow these instructions:
 
@@ -45,7 +45,7 @@ wrapper instead:
 This lets libtool set up the correct library paths before handing
 control to gdb, so breakpoints and backtraces resolve properly.
 
-This means you don't need to `make install` a debug build of Vala
+This means you don't need to `make install` a debug build of NeoVala
 anywhere on your system to debug it. Configuring with
 `--enable-debug` and running `make` is enough - the debug `valac`
 and its matching `libvala`/`libvalaccodegen` libraries stay in the
@@ -70,7 +70,7 @@ Within `lldb`, use `b main`, `run`, and `bt` in place of gdb's
 
 ## 9.4. Debugging the generated C code
 
-Since Vala compiles to C, some bugs only show up in the generated
+Since NeoVala compiles to C, some bugs only show up in the generated
 code rather than in the compiler itself. Pass `-C` to `valac` to
 keep the intermediate `.c` files instead of deleting them after
 compilation:
@@ -86,7 +86,7 @@ generated program.
 
 `./configure` uses the `AC_PATH_PROG` macro to choose the `valac`
 which is on your path, or one specified in the `VALAC` environment
-variable. Therefore, to build Vala with your own `valac`, type this,
+variable. Therefore, to build NeoVala with your own `valac`, type this,
 for example:
 
 ```shell
@@ -111,7 +111,7 @@ make install
 ```
 
 This installs `valac` and its supporting libraries entirely under
-`$HOME/vala-wip`, leaving any system-installed Vala untouched. To use
+`$HOME/vala-wip`, leaving any system-installed NeoVala untouched. To use
 the isolated install, add its `bin` directory to your `PATH` and, if
 needed, point the dynamic linker at its `lib` directory:
 
@@ -137,7 +137,7 @@ export PKG_CONFIG_PATH=$HOME/vala-wip/lib/pkgconfig:$PKG_CONFIG_PATH
 ```
 
 Otherwise, `pkg-config --cflags --libs vala-X.Y` may still resolve to
-a system-installed Vala instead of your isolated build.
+a system-installed NeoVala instead of your isolated build.
 
 This is especially useful for quickly testing a work-in-progress
 version of the compiler: you can switch between your isolated build
@@ -148,7 +148,7 @@ running `make install` against system directories.
 
 An out-of-tree build does not properly work yet. Out-of-tree builds have
 the advantage that your source tree is not cluttered with built files.
-Suppose you have vala checked out in ~/dev/vala.
+Suppose you have NeoVala checked out in ~/dev/vala.
 
 ::: warning
 The debugging instructions in [9.1](#_9-1-include-debugging-symbols)
@@ -162,8 +162,8 @@ are fixed.
 :::
 
 ```shell
-    rodney@solaria:~/dev % git clone https://gitlab.gnome.org/GNOME/vala.git
-    rodney@solaria:~/dev % ls vala
+    rodney@solaria:~/dev % git clone https://github.com/neovala/neovala.git
+    rodney@solaria:~/dev % ls neovala
 fixme           fixme          fixme                  fixme
 aclocal.m4      config.log     gobject-introspection  README
 AUTHORS         config.status  INSTALL                stamp-h1
@@ -179,7 +179,7 @@ config.h.in     gobject        NEWS
 fixme           fixme          fixme                  fixme
     rodney@solaria:~/dev % mkdir buildvala
     rodney@solaria:~/dev % cd buildvala
-    rodney@solaria:~/dev/buildvala % ../vala/autogen.sh --prefix=$HOME/dev/prefix
+    rodney@solaria:~/dev/buildvala % ../neovala/autogen.sh --prefix=$HOME/dev/prefix
     rodney@solaria:~/dev/buildvala % make
 ```
 

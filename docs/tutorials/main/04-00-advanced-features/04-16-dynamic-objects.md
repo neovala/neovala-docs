@@ -1,6 +1,6 @@
 # 4.16. Dynamic Objects
 
-Vala normally checks every property, method and signal you use against the
+NeoVala normally checks every property, method and signal you use against the
 bindings (VAPI files) of the library at compile time. Sometimes a
 GObject-based library is only partly described by its bindings, so members
 that exist at run time can't be found by the compiler. With the `dynamic`

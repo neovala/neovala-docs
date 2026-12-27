@@ -1,6 +1,6 @@
 # 2.1. Basic Types
 
-In Vala, the sizes of standard types (`int`, `long`, etc.) are
+In NeoVala, the sizes of standard types (`int`, `long`, etc.) are
 architecture-dependent. To get the size of a type in bytes, you can use
 the `sizeof` operator. For example:
 
@@ -8,28 +8,28 @@ the `sizeof` operator. For example:
 int size = sizeof (int);
 ```
 
-Vala provides additional types with architecture-independent guaranteed
+NeoVala provides additional types with architecture-independent guaranteed
 sizes:
 
 - Signed: `int8`, `int16`, `int32`, `int64`
 - Unsigned: `uint8`, `uint16`, `uint32`, `uint64`
 
-Note that there is no `byte` type in Vala. Instead, you can use `uint8`
+Note that there is no `byte` type in NeoVala. Instead, you can use `uint8`
 or `int8`.
 
-Vala uses `bool` instead of `boolean` for boolean values.
+NeoVala uses `bool` instead of `boolean` for boolean values.
 
-Vala also has an additional basic type called `unichar`, which
+NeoVala also has an additional basic type called `unichar`, which
 represents a Unicode character.
 
 ## Constant Modifier
 
-In Vala, the `const` keyword is used to declare constants, similar to
+In NeoVala, the `const` keyword is used to declare constants, similar to
 `final` in Java.
 
 ## Methods on Basic Types
 
-Vala's basic types have methods that can be called directly on the
+NeoVala's basic types have methods that can be called directly on the
 values. For example:
 
 ```vala
@@ -46,5 +46,5 @@ In the above code:
 - `int.max (5, 7)` calls the static `max` method on the `int` type,
   returning the maximum value between `5` and `7`.
 
-These are just a few examples of the methods available on Vala's basic
+These are just a few examples of the methods available on NeoVala's basic
 types.

@@ -1,6 +1,6 @@
 # 2.9. The Version Attribute
 
-Vala symbol's can be annotated with the `[Version]` attribute. This
+NeoVala symbol's can be annotated with the `[Version]` attribute. This
 allows a symbol to be marked as experimental, deprecated and to indicate
 version information. For example:
 

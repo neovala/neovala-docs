@@ -1,6 +1,6 @@
 # 3.6. Inheritance
 
-In Vala, a class may derive from one or zero other classes. In practice
+In NeoVala, a class may derive from one or zero other classes. In practice
 this is always likely to be one, although there is no implicit
 inheritance as there is in languages like Java.
 

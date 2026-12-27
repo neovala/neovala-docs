@@ -2,9 +2,9 @@
 
 While C has support for enums, C programmers often do not use enums,
 opting instead for #defines. Both of these structures can be bound to
-Vala enums.
+NeoVala enums.
 
-This first example is a straight mapping between a C enum and a Vala
+This first example is a straight mapping between a C enum and a NeoVala
 enum. The C:
 
 ```c
@@ -15,7 +15,7 @@ typedef enum {
 } foo_e;
 ```
 
-and the Vala binding:
+and the NeoVala binding:
 
 ```vala
 [CCode (cname = "foo_e", cprefix = "FOO_", has_type_id = false)]
@@ -27,10 +27,10 @@ public enum Foo {
 ```
 
 Note how `cprefix` is used in the above example to prepend `FOO_` to all
-the Vala values when the C is generated.
+the NeoVala values when the C is generated.
 
 The second example shows how a series of definitions of constants in C
-can be mapped to a Vala enum:
+can be mapped to a NeoVala enum:
 
 ```c
 #define BAR_X 1
@@ -51,7 +51,7 @@ Check where the `enum` is used to determine the correct type, though
 `int` and `unsigned int` are the most common.
 
 There is also a common tendency to use combinable bit patterns. These
-are convertible to Vala flags enums.
+are convertible to NeoVala flags enums.
 
 ```c
 #define FOO_READ (1<<0)
@@ -69,7 +69,7 @@ public enum Foo {
 }
 ```
 
-In Vala, enums and flags may have member functions. In particular,
+In NeoVala, enums and flags may have member functions. In particular,
 `strerr`-like functions are best converted to member functions.
 
 ## Supersets
@@ -107,7 +107,7 @@ var foo_enum = (Foo) FooExtended.C;
 
 ## Member functions and constants
 
-In Vala, enums and flags may have member functions and constants.
+In NeoVala, enums and flags may have member functions and constants.
 In particular, `strerr`-like functions are best converted to member functions.
 
 ### Enum aliases and `to_string ()`

@@ -8,7 +8,7 @@ Compile any example with:
 valac sample.vala --pkg gsl
 ```
 
-The Monte Carlo example below uses an explicit `MonteFunction` struct value (instead of the old brace aggregate form) so it matches current Vala rules.
+The Monte Carlo example below uses an explicit `MonteFunction` struct value (instead of the old brace aggregate form) so it matches current NeoVala rules.
 
 ## Statistics sample
 

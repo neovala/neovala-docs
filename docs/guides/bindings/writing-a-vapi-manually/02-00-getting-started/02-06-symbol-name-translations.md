@@ -1,14 +1,14 @@
 # 2.6. Symbol Name Translations
 
-Vala has symbol name translation rules from Vala to C. The default rules
+NeoVala has symbol name translation rules from NeoVala to C. The default rules
 follow the GLib naming conventions, but for a binding the name
 translations can be customised with the `lower_case_cprefix`, `cprefix`
 and `cname` CCode details.
 
 The following example illustrates the default symbol name translation
-rules. Vala's name translation rules apply to both Vala programs and
+rules. NeoVala's name translation rules apply to both NeoVala programs and
 bindings. Compile the following example program with
-`valac --ccode name_conversion_example.vala` then examine how the Vala
+`valac --ccode name_conversion_example.vala` then examine how the NeoVala
 symbol names have been translated:
 
 ```vala
@@ -29,22 +29,22 @@ namespace Foo {
 ```
 
 The use of the `[Compact]` attribute makes the C code simpler and so
-easier to read, but the name translation rules apply to full Vala
+easier to read, but the name translation rules apply to full NeoVala
 classes as well. Here is a table that summarizes the example's
 translations:
 
-| *Vala Identifier*    | *C Identifier*       | *Notes*                                  |
+| *NeoVala Identifier*    | *C Identifier*       | *Notes*                                  |
 |----------------------|----------------------|------------------------------------------|
 | `Foo.Bar`            | `FooBar`             | This is the data type                    |
 | `new Foo.Bar ()`     | `foo_bar_new ()`     | This is the constructor function         |
 | `a.test ()`          | `foo_bar_test (a)`   | This is a function acting on an instance |
 | `Foo.Bar.UNCHANGING` | `FOO_BAR_UNCHANGING` | A constant defined with the type         |
 
-When binding the library the Vala symbol names should follow the
+When binding the library the NeoVala symbol names should follow the
 following conventions and then `lower_case_cprefix`, `cprefix` and
 `cname` can be used to ensure the C symbol name matches the library:
 
-| *Vala Semantics*          | *Vala Convention*                                                                | *Default Translation to C*                     | *Modify with CCode Detail*                                      |
+| *NeoVala Semantics*          | *NeoVala Convention*                                                                | *Default Translation to C*                     | *Modify with CCode Detail*                                      |
 |---------------------------|----------------------------------------------------------------------------------|------------------------------------------------|-----------------------------------------------------------------|
 | Classes                   | !TitleCase                                                                       |                                                |                                                                 |
 | Constants                 | UPPER_SNAKE_CASE                                                                 |                                                |                                                                 |
@@ -57,8 +57,8 @@ following conventions and then `lower_case_cprefix`, `cprefix` and
 | Structs                   | !TitleCase                                                                       |                                                |                                                                 |
 | Type Variables (Generics) | T (A single uppercase letter). For maps, K, V are preferred for keys and values. |                                                |                                                                 |
 
-Where appropriate, expand cryptic C names into more understandable Vala
-ones (e.g., `Tx` into `Transaction`). Vala is usually much more compact
+Where appropriate, expand cryptic C names into more understandable NeoVala
+ones (e.g., `Tx` into `Transaction`). NeoVala is usually much more compact
 than C, so we are willing to make different trade-offs and favor
 readability over being concise a bit more than C programmers generally
 do. In particular, `var` saves a lot of writing long type names and

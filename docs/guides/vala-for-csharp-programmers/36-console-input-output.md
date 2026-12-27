@@ -9,7 +9,7 @@ var name = System.Console.ReadLine();
 System.Console.WriteLine("Welcome, {0}!", name);
 ```
 
-Vala
+NeoVala
 
 ```vala
 stdout.printf ("Hi!\n");

@@ -25,7 +25,7 @@ forward. For sizes and offsets, this is probably desirable; for handles,
 it is probably not. For example, a UNIX file descriptor is stored in an
 integer, but adding or multiplying two file handles has no sense. In
 this case, it is preferable not to inherit from a numeric type and add
-the attribute `IntegerType (rank=X)` so the Vala compiler can
+the attribute `IntegerType (rank=X)` so the NeoVala compiler can
 automatically cast a type into an integer of an appropriate size when
 needed (e.g., initialising from an integral constant).
 

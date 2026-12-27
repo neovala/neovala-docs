@@ -18,12 +18,12 @@ If any errors have been reported, after the flow analyzer has finishing building
 
 `Vala.FlowAnalyzer` (`vala/valaflowanalyzer.vala`) reads a couple of
 attributes directly, the same way described in
-[3.2.5. Attributes](./03-02-parser#3-2-5-attributes):
+[3.2.5. Attributes](./03-02-parser#_3-2-5-attributes):
 
 - `visit_method ()` skips its "Method `%s' never used" warning for an
   internal method on a type with `[DBus]` when
   `get_attribute_bool ("DBus", "visible", true)` is true, since a visible
-  D-Bus method can be called externally even though nothing in the Vala code
+  D-Bus method can be called externally even though nothing in the NeoVala code
   calls it.
 - `NoReturn` is checked when analyzing a method call statement: if the method
   being called has `has_attribute ("NoReturn")`, everything after that call
@@ -41,7 +41,7 @@ their arguments) are recognized - it doesn't interpret what they mean.
 It holds a `marked` map of every attribute name valac knows, along with the
 argument names each one accepts, populated from a `valac_default_attrs` list in
 the same file (see
-[3.2.5.3. Attributes Recognized by Vala](./03-02-parser#3-2-5-3-attributes-recognized-by-vala)
+[3.2.5.3. Attributes Recognized by NeoVala](./03-02-parser#_3-2-5-3-attributes-recognized-by-neovala)
 for what that list contains). `Vala.CodeContext` (`vala/valacodecontext.vala`)
 constructs one as its `used_attr` property, and `Vala.CodeContext.check ()`
 calls `check_unused ()` on it as the final step - after the semantic analyzer

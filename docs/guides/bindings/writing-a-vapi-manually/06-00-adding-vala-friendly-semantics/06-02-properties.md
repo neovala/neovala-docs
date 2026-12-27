@@ -1,6 +1,6 @@
 # 6.2. Properties
 
-Vala allows compact classes to have properties, which are syntactic
+NeoVala allows compact classes to have properties, which are syntactic
 sugar for get and set method pairs. Often C objects with opaque
 implementations will provide a collection of functions to query state
 about the instance. These can be converted to properties given the

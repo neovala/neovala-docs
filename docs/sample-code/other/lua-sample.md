@@ -1,10 +1,10 @@
 # Lua embedding sample
 
-Examples for driving [Lua](https://www.lua.org/) from Vala using the `lua` VAPI, adapted from the archived GNOME Wiki page [Projects/Vala/LuaSample](https://wiki.gnome.org/Projects/Vala/LuaSample).
+Examples for driving [Lua](https://www.lua.org/) from NeoVala using the `lua` VAPI, adapted from the archived GNOME Wiki page [Projects/Vala/LuaSample](https://wiki.gnome.org/Projects/Vala/LuaSample).
 
 Install Lua development files so the compiler can find headers and `pkg-config` data (often `lua-devel` or `liblua5.1-dev`).
 
-## Calling Vala from Lua
+## Calling NeoVala from Lua
 
 ```vala
 using Lua;
@@ -34,7 +34,7 @@ valac --pkg lua luatest.vala -o luatest
 
 Some distributions ship the pkg-config file as `lua5.1.pc` instead of `lua.pc`. Point `--pkg` at the name `pkg-config --list-all | grep -i lua` prints, or add a compatibility symlink only if you understand the implications for other packages.
 
-## Building a Lua table from Vala
+## Building a Lua table from NeoVala
 
 Based on the [Simple Lua API example](https://lua-users.org/wiki/SimpleLuaApiExample) on lua-users.org.
 

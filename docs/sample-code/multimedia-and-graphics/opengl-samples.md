@@ -2,13 +2,13 @@
 
 Adapted from the archived GNOME Wiki page [Projects/Vala/OpenGLSamples](https://wiki.gnome.org/Projects/Vala/OpenGLSamples). That page covered GLFW 2, GtkGLExt (GTK 2), GLX, and GLUT. GLFW 2 and GtkGLExt are obsolete; Gtk.GLExt is unmaintained for modern GTK.
 
-This page highlights GLFW 3 with the community `glfw3.vapi` from [vala-extra-vapis](https://gitlab.gnome.org/GNOME/vala-extra-vapis) for a minimal window and GL context. For libepoxy with Vala, the C library does not ship official vapi files; bindings are described below, and a runnable Meson reference app is [ValaGL](https://github.com/m-shinder/ValaGL). Legacy GtkGLExt / GLUT compile lines are summarized at the end for historians digging through the [wiki archive](https://wiki.gnome.org/Projects/Vala/OpenGLSamples).
+This page highlights GLFW 3 with the community `glfw3.vapi` from [vala-extra-vapis](https://gitlab.gnome.org/GNOME/vala-extra-vapis) for a minimal window and GL context. For libepoxy with NeoVala, the C library does not ship official vapi files; bindings are described below, and a runnable Meson reference app is [ValaGL](https://github.com/m-shinder/ValaGL). Legacy GtkGLExt / GLUT compile lines are summarized at the end for historians digging through the [wiki archive](https://wiki.gnome.org/Projects/Vala/OpenGLSamples).
 
 ## GLFW 3: window and clear color
 
 Modern GLFW uses `glfwInit`, `glfwCreateWindow`, `glfwMakeContextCurrent`, and a core-profile context. The fixed-function `glBegin` / `glEnd` triangle from the old wiki is omitted here; use shaders with GLFW 3, or start from the snippet below and follow any current GLFW + OpenGL tutorial.
 
-Vala does not ship GLFW in the default toolchain. Use `glfw3.vapi` from [vala-extra-vapis](https://gitlab.gnome.org/GNOME/vala-extra-vapis) ([GitHub mirror](https://github.com/GNOME/vala-extra-vapis)): clone the repo or copy `glfw3.vapi`, then pass `--vapidir /path/to/that/directory` with `--pkg glfw3`. That provides the `GLFW` namespace below; `pkg-config` still links the GLFW 3 C library.
+NeoVala does not ship GLFW in the default toolchain. Use `glfw3.vapi` from [vala-extra-vapis](https://gitlab.gnome.org/GNOME/vala-extra-vapis) ([GitHub mirror](https://github.com/GNOME/vala-extra-vapis)): clone the repo or copy `glfw3.vapi`, then pass `--vapidir /path/to/that/directory` with `--pkg glfw3`. That provides the `GLFW` namespace below; `pkg-config` still links the GLFW 3 C library.
 
 ```vala
 using GLib;
@@ -54,8 +54,8 @@ If the C compiler cannot find GLFW headers, add an explicit include path (for ex
 
 ## Epoxy, `gl.vapi`, and ValaGL
 
-[libepoxy](https://github.com/anholt/libepoxy) is a C library for OpenGL function pointer resolution; it does not include Vala `.vapi` files in the upstream project.
+[libepoxy](https://github.com/anholt/libepoxy) is a C library for OpenGL function pointer resolution; it does not include NeoVala `.vapi` files in the upstream project.
 
-The fork [m-shinder/libepoxy](https://github.com/m-shinder/libepoxy) (branch [`vala-vapi`](https://github.com/m-shinder/libepoxy/tree/vala-vapi)) adds generated Vala bindings: in particular `gl.vapi`, tied to `epoxy/gl.h`, with OpenGL entry points exposed under the `GL` namespace (see that repository’s README for details).
+The fork [m-shinder/libepoxy](https://github.com/m-shinder/libepoxy) (branch [`vala-vapi`](https://github.com/m-shinder/libepoxy/tree/vala-vapi)) adds generated NeoVala bindings: in particular `gl.vapi`, tied to `epoxy/gl.h`, with OpenGL entry points exposed under the `GL` namespace (see that repository’s README for details).
 
-Wiring together GLFW, libepoxy, `gl.vapi`, and a working render loop is best demonstrated as a Meson project rather than a one-line `valac` example. For a clear, working reference, see [ValaGL](https://github.com/m-shinder/ValaGL): it is a minimal GLFW-based OpenGL skeleton that integrates the necessary dependencies (including a subproject for the Vala-compatible fork of libepoxy), and provides step-by-step documentation for setup and building.
+Wiring together GLFW, libepoxy, `gl.vapi`, and a working render loop is best demonstrated as a Meson project rather than a one-line `valac` example. For a clear, working reference, see [ValaGL](https://github.com/m-shinder/ValaGL): it is a minimal GLFW-based OpenGL skeleton that integrates the necessary dependencies (including a subproject for the NeoVala-compatible fork of libepoxy), and provides step-by-step documentation for setup and building.

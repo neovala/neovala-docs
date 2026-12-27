@@ -1,9 +1,9 @@
 # Why Distribute Bindings Upstream
 
 While a number of bindings for third-party libraries are maintained as
-part of Vala itself, this is not the recommended method for providing
-Vala bindings. When possible, projects are encouraged to distribute
-their own Vala bindings. Doing so provides a number of advantages to
+part of NeoVala itself, this is not the recommended method for providing
+NeoVala bindings. When possible, projects are encouraged to distribute
+their own NeoVala bindings. Doing so provides a number of advantages to
 both you and your users, including:
 
 ## Catch errors earlier
@@ -18,14 +18,14 @@ bugs before they even make it into your repository.
 
 ## Annotation bugs get fixed quicker
 
-Vala users will often find bugs which aren't actually specific to the
-Vala bindings, but rather exist in any GObject Introspection consumer.
+NeoVala users will often find bugs which aren't actually specific to the
+NeoVala bindings, but rather exist in any GObject Introspection consumer.
 Distributing bindings with your library means you will receive bug
 reports about such issues sooner.
 
 ## Matching the version of the installed software
 
-When bindings are distributed with Vala, or externally, it's unlikely
+When bindings are distributed with NeoVala, or externally, it's unlikely
 the version of your software the bindings are targeted at is the same as
 the version that is actually installed. Bindings which are targeted at
 an older release may not expose features present in the newer version,
@@ -34,7 +34,7 @@ errors.
 
 ## Higher quality bindings
 
-You know your library better than the Vala developers do, and you can
+You know your library better than the NeoVala developers do, and you can
 make sure your APIs look and behave as you intended.
 
 ## API documentation
@@ -49,7 +49,7 @@ We provide documentation for many libraries that ship a VAPI on
 Sometimes it can, but we generally discourage it for several reasons.
 Obviously, you'll no longer receive the benefits mentioned in the
 preceding section, but there are also several problems that occur for
-people attempting to consume your API in Vala.
+people attempting to consume your API in NeoVala.
 
 Using a GIRs directly tends to cause people to use other GIRs directly,
 either on accident or because they believe there is nothing wrong with
@@ -62,50 +62,50 @@ error. These issues can be circumvented by passing the appropriate flags
 to valac, although this can be a bit confusing for users who expect
 valac automatically handle dependencies for them.
 
-GObject Introspection also allows for some things which Vala does not,
+GObject Introspection also allows for some things which NeoVala does not,
 which is where the real problems begin. These issues can cause errors
-from Vala's GIR parser (like the ones mentioned earlier from GIO),
+from NeoVala's GIR parser (like the ones mentioned earlier from GIO),
 resulting in your GIR being useless to valac. The classic example of
 this is duplicate symbols; GObject Introspection allows for methods,
 virtual methods, and signals with the same name but different signatures
-to coexist, whereas Vala does not.
+to coexist, whereas NeoVala does not.
 
-In general, Vala allows for much more API to be exposed than what
+In general, NeoVala allows for much more API to be exposed than what
 GObject Introspection allows for, including generics (other than the
 ones built into glib), variadic arguments, default values, non-GObject
-inheritance, and much more. Not distributing a VAPI can deprive Vala
+inheritance, and much more. Not distributing a VAPI can deprive NeoVala
 consumers of many extremely interesting features.
 
 Those libraries who choose not to distribute a VAPI are likely to end up
-eventually shipping a GIR which causes errors for Vala, breaking working
+eventually shipping a GIR which causes errors for NeoVala, breaking working
 applications.
 
-## I Don't Know Anything About Vala (or Vala Bindings)
+## I Don't Know Anything About NeoVala (or NeoVala Bindings)
 
-Don't worry about it. The people who maintain Vala are happy to help
+Don't worry about it. The people who maintain NeoVala are happy to help
 maintain bindings distributed upstream. After all, it isn't really any
-more effort to fix something in your repository than in Vala's. Just
-drop by the [Vala Matrix Room](https://matrix.to/#/#vala:gnome.org).
+more effort to fix something in your repository than in NeoVala's. Just
+drop by the [NeoVala Discord server](https://discord.gg/jtj4fWNskQ).
 
-## How Vala Bindings Work
+## How NeoVala Bindings Work
 
-Vala bindings tend to be much smaller, and simpler, than those for
+NeoVala bindings tend to be much smaller, and simpler, than those for
 traditional languages such as Python, PHP, and even C++. This is because
 instead of creating functions which will convert between the C API you
 want to use and the data structures used natively by your language of
-choice Vala simply uses the C API directly.
+choice NeoVala simply uses the C API directly.
 
-The names of Vala bindings correspond to
+The names of NeoVala bindings correspond to
 [pkg-config](http://www.freedesktop.org/wiki/Software/pkg-config) files,
 which allows valac to build and link software without any information
 other than the code to compile and a list of packages to use. All (one
 or two) of the files which should be distributed are simply the
 pkg-config name and an extension.
 
-The only required file is a VAPI, which tells valac how to map Vala code
+The only required file is a VAPI, which tells valac how to map NeoVala code
 to C. Sometimes these files are handwritten, but where [GObject Introspection](https://gi.readthedocs.io/en/latest/index.html) support
 is available the bindings can be automatically generated from a GIR. For
-examples of VAPI files, please see [the bindings distributed with Vala](http://git.gnome.org/browse/vala/tree/vapi).
+examples of VAPI files, please see [the bindings distributed with NeoVala](http://git.gnome.org/browse/vala/tree/vapi).
 
 The only other file that should be distributed is a _deps_
 file, which lists _pkg-config_ names of any dependencies
@@ -122,13 +122,13 @@ can always write the VAPI by hand.
 
 If your library is based on GObject, you will probably want to use
 [GObject Introspection](https://gi.readthedocs.io/en/latest/index.html).
-Besides being the easiest way to get Vala bindings, you also get
+Besides being the easiest way to get NeoVala bindings, you also get
 bindings for a growing number of other languages and most of the
 maintenance burden is shared.
 
 ### Generating a GIR
 
-The first step to generating Vala bindings from a GIR is to make sure
+The first step to generating NeoVala bindings from a GIR is to make sure
 you have a GIR. A GIR can be generated from source code using
 _g-ir-scanner_. Documentation for 
 [integration with autotools is available](https://gi.readthedocs.io/en/latest/buildsystems/autotoolsintegration.html)
@@ -161,17 +161,17 @@ vapigen \
 
 The VAPI generation process may require some further tweaking. This is
 done with a _.metadata_ file passed to
-_vapigen_. Sometimes custom Vala code also needs to be
+_vapigen_. Sometimes custom NeoVala code also needs to be
 passed. See
 [Generating a VAPI with GObject Introspection](generating-a-vapi-with-gobject-introspection)` for more details.
 
 ### Autotools Integration
 
-Since version 0.16, Vala has provided autotools integration for vapigen
+Since version 0.16, NeoVala has provided autotools integration for vapigen
 similar to what GI provides for g-ir-scanner in the form of an autoconf
 macro and a Makefile. In order to avoid introducing a hard dependency to
 your project, it is recommended you copy the
-[vapigen.m4](https://gitlab.gnome.org/GNOME/vala/-/blob/master/vapigen/vapigen.m4)
+[vapigen.m4](https://github.com/neovala/neovala/blob/main/vapigen/vapigen.m4)
 file into your macro directory (usually a m4/ folder in the top level
 of your project). The macro has the following signature:
 
@@ -192,7 +192,7 @@ API_VERSION
 >   Limit matches to the specified API version. This will cause the
     version specific vapidir to be used as the default installation
     location. You should not set this argument unless your vapi only
-    works with a specific version of Vala.
+    works with a specific version of NeoVala.
 
 FOUND-INTROSPECTION
 
@@ -221,7 +221,7 @@ VAPIGEN_MAKEFILE
     VAPI
 
 At this point, you can include
-[Makefile.vapigen](https://gitlab.gnome.org/GNOME/vala/-/blob/master/vapigen/Makefile.vapigen)
+[Makefile.vapigen](https://github.com/neovala/neovala/blob/main/vapigen/Makefile.vapigen)
 to help you easily generate your VAPI. This should be done conditionally
 based on the ENABLE_VAPIGEN conditional:
 
@@ -292,10 +292,10 @@ endif
 If GObject Introspection support isn't an option for you, you can still
 write a VAPI by hand. The process isn't as easy as generating one from
 a GIR, but it is surprisingly easy for people who are already familiar
-with Vala. The syntax is the same as for Vala, but values and method
+with NeoVala. The syntax is the same as for NeoVala, but values and method
 bodies are omitted, and annotations (especially CCode annotations) are
 much more common. For a guide on how to convert a non-GLib C API to a
-Vala binding, see
+NeoVala binding, see
 [Writing a VAPI Manually](writing-a-vapi-manually).
 
 ### Namespaces
@@ -307,6 +307,6 @@ similar functionality if desired.
 ### Data Types
 
 The first step in writing a VAPI by hand is figuring out to represent
-your types in Vala. There is a graphic in the FAQ (under the
+your types in NeoVala. There is a graphic in the FAQ (under the
 [What does \[SimpleType\] and \[Compact\] in bindings mean?](../../faq#what-does-simpletype-and-compact-in-bindings-mean) question) which provides a good idea of when you should use
 which types.

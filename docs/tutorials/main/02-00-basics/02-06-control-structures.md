@@ -79,7 +79,7 @@ default:
 ```
 
 A `switch` statement runs exactly one or zero sections of code based on
-the value passed to it. In Vala there is no fall through between cases,
+the value passed to it. In NeoVala there is no fall through between cases,
 except for empty cases. In order to ensure this, each non-empty case
 must end with a `break`, `return` or `throw` statement. It is possible
 to use switch statements with strings.

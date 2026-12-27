@@ -1,6 +1,6 @@
 # 8.5. Unions
 
-Vala doesn't understand unions, but the names within the union can be
+NeoVala doesn't understand unions, but the names within the union can be
 held as part of the cname.
 
 ```c

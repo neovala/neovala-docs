@@ -4,13 +4,13 @@
 
 Java: `obj instanceof Foo`
 
-Vala: `obj is Foo`
+NeoVala: `obj is Foo`
 
 ## Dynamic Type Casting
 
 Java: `Foo foo = (obj instanceof Foo) ? (Foo) obj : null`
 
-Vala: `Foo foo = obj as Foo`
+NeoVala: `Foo foo = obj as Foo`
 
 Of course, `(obj is Foo) ? (Foo) obj : null` would do as well.
 
@@ -24,7 +24,7 @@ System.out.println(c.getName());
 Foo o = (Foo) c.newInstance();
 ```
 
-Vala: `typeof ()` operator
+NeoVala: `typeof ()` operator
 
 ```vala
 Type t = typeof (Foo);

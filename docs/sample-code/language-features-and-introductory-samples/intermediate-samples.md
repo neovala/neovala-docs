@@ -3,7 +3,7 @@
 Slightly larger examples: a class with a property, signal, and lambda handler,
 plus a number-guessing game.
 
-Adapted from the archived [Vala Advanced Example](https://wiki.gnome.org/Projects/Vala/AdvancedSample) page.
+Adapted from the archived [NeoVala Advanced Example](https://wiki.gnome.org/Projects/Vala/AdvancedSample) page.
 
 See [Language Features and Introductory Samples](../language-features-and-introductory-samples) for the full set.
 

@@ -1,7 +1,7 @@
 # Type Modules
 
 This example shows you how to implement a GLib.TypeModule based plugin
-in Vala. It also shows the usage of static construct/destruct block.
+in NeoVala. It also shows the usage of static construct/destruct block.
 
 ```vala
 // plugin.vala

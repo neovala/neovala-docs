@@ -1,10 +1,10 @@
 # IO Channels Sample
 
-Vala port of the pipe example described in [this Linux Journal article](https://www.linuxjournal.com/article/8545).
+NeoVala port of the pipe example described in [this Linux Journal article](https://www.linuxjournal.com/article/8545).
 It uses [`GLib.IOChannel`](https://valadoc.org/glib-2.0/GLib.IOChannel.html) with a
 [`GLib.MainLoop`](https://valadoc.org/glib-2.0/GLib.MainLoop.html) so reads and writes on a pipe are
 driven by event sources. The program runs until you stop it (for example with Ctrl+C). It adapts
-the archived [Vala IoChannelsSample](https://wiki.gnome.org/Projects/Vala/IoChannelsSample) page on
+the archived [NeoVala IoChannelsSample](https://wiki.gnome.org/Projects/Vala/IoChannelsSample) page on
 the GNOME Wiki.
 
 ## Program

@@ -16,7 +16,7 @@ class Person
 }
 ```
 
-Vala
+NeoVala
 
 ```vala
 class Person : Object {
@@ -69,7 +69,7 @@ class Person : INotifyPropertyChanged
 }
 ```
 
-Vala: connect to `notify` signal
+NeoVala: connect to `notify` signal
 
 Every instance of a class derived from `Object` has a signal called
 notify. This signal gets emitted every time a property of its object

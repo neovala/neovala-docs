@@ -1,6 +1,6 @@
-# Vala Collections: libgee
+# NeoVala Collections: libgee
 
-You should install the Vala collection library, libgee, from your
+You should install the NeoVala collection library, libgee, from your
 distribution. More information about libgee is available from
 [https://gitlab.gnome.org/GNOME/libgee](https://gitlab.gnome.org/GNOME/libgee)
 

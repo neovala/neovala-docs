@@ -10,7 +10,7 @@ return value.
 <li><a href="05-00-fundamentals-of-binding-a-c-function/05-04-static-methods">5.4. Static Methods</a></li>
 <li><a href="05-00-fundamentals-of-binding-a-c-function/05-05-changing-the-position-of-generated-arguments">5.5. Changing the Position of Generated Arguments</a></li>
 <li><a href="05-00-fundamentals-of-binding-a-c-function/05-06-default-values-and-changing-an-argument-s-position">5.6. Default Values and Changing an Argument's Position</a></li>
-<li><a href="05-00-fundamentals-of-binding-a-c-function/05-07-adapting-a-signature-with-a-vala-wrapper">5.7. Adapting a Signature with a Vala Wrapper</a></li>
+<li><a href="05-00-fundamentals-of-binding-a-c-function/05-07-adapting-a-signature-with-a-vala-wrapper">5.7. Adapting a Signature with a NeoVala Wrapper</a></li>
 <li><a href="05-00-fundamentals-of-binding-a-c-function/05-08-variadic-arguments">5.8. Variadic Arguments (a.k.a. &quot;...&quot;)</a></li>
 <li><a href="05-00-fundamentals-of-binding-a-c-function/05-09-functions-that-do-not-return">5.9. Functions that Do Not Return</a></li>
 <li><a href="05-00-fundamentals-of-binding-a-c-function/05-10-methods-that-change-the-instance-reference">5.10. Methods that Change the Instance Reference</a></li>

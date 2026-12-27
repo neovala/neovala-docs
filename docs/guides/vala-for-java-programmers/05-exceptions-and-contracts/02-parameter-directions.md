@@ -1,6 +1,6 @@
 # 5.2. Parameter Directions
 
-Vala methods can have so-called `out` or `ref` arguments. If a method argument is marked as `out` or `ref` argument in the method signature it means that the method can change the value of the passed variable (only variables can be passed as `out` or `ref` arguments) and the change is still in effect after the method returns. If the passed variable is of a reference type the method can change the reference itself (assign a whole new object to the variable instead of just changing the state of the passed object).
+NeoVala methods can have so-called `out` or `ref` arguments. If a method argument is marked as `out` or `ref` argument in the method signature it means that the method can change the value of the passed variable (only variables can be passed as `out` or `ref` arguments) and the change is still in effect after the method returns. If the passed variable is of a reference type the method can change the reference itself (assign a whole new object to the variable instead of just changing the state of the passed object).
 
 The difference between `out` and `ref` is that a variable passed as `ref` argument must be initialized before it is passed to the method, while a variable passed as `out` argument can be uninitialized and is expected to be initialized by the method.
 

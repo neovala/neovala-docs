@@ -11,7 +11,7 @@
 -   No generic delegates
 -   No conversion operators (i.e. no `explicit` and `implicit`)
 -   No `partial` methods
--   No static classes (use nested namespaces instead. Vala supports
+-   No static classes (use nested namespaces instead. NeoVala supports
     namespace methods, they are implicitly static)
 -   No `goto`, no labeled statements
 -   No constructor initializers

@@ -27,7 +27,7 @@ int main (string[] args) {
 
 ## Compile and run
 
-Install ncurses development headers and ensure the Curses VAPI from your Vala installation is available.
+Install ncurses development headers and ensure the Curses VAPI from your NeoVala installation is available.
 
 ```shell
 valac --pkg curses -X -lncurses cursesdemo.vala

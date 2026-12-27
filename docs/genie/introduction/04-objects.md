@@ -141,7 +141,7 @@ method name:
 - **private** - indicates that this method/property/event is not accessible
   from outside the defining class. It is not necessary to include this
   modifier if its name starts with an underscore.
-- **extern** - indicates that this method is defined outside of Genie/Vala
+- **extern** - indicates that this method is defined outside of Genie/NeoVala
   sources and is often implemented in C.
 - **inline** - hints to the compiler that it should inline this method to
   improve performance. This is useful for very small methods.
@@ -180,7 +180,7 @@ def second_handler()
 
 We emit the event by calling it like a method on the class.
 
-Events in Genie are the same as signals in Vala and are commonly used in the
+Events in Genie are the same as signals in NeoVala and are commonly used in the
 GTK graphical toolkit.
 
 ## Sub-Typing

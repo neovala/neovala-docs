@@ -3,13 +3,13 @@
 Text editors with additional features for handling computer code can be
 called "code editors". The most fully featured ones are often called
 "integrated development environments". There are a number of editors
-that can handle Vala code. Many are listed below along with a list of
+that can handle NeoVala code. Many are listed below along with a list of
 features they implement.
 
 ::: info Note
 
-This is a list of known code editors with some form of Vala support.
-There may be other editors not listed here that support Vala.
+This is a list of known code editors with some form of NeoVala support.
+There may be other editors not listed here that support NeoVala.
 :::
 
 <table>

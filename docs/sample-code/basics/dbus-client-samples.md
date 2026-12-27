@@ -2,10 +2,10 @@
 
 These examples require Vala ≥ 0.9.2 and GLib/GIO ≥ 2.26.
 
-Rules for writing Vala D-Bus client interfaces:
+Rules for writing NeoVala D-Bus client interfaces:
 
 - Annotate the interface with `[DBus (name = "…")]`.
-- Map D-Bus `CamelCase` names to Vala `lower_case` names.
+- Map D-Bus `CamelCase` names to NeoVala `lower_case` names.
 - Add `throws GLib.Error` (or `throws GLib.DBusError`, `throws GLib.IOError`) to
   methods that can fail over the bus.
 
@@ -187,9 +187,9 @@ https://wiki.gnome.org/Projects(2f)Vala(2f)DBusClientSamples(2f)Waiting.html
 
 For new code, it is recommended to use current GLib APIs, such as [`Bus.watch_name`](https://valadoc.org/gio-2.0/GLib.Bus.watch_name.html), to wait until a name appears on the bus.
 
-## Generating a Vala Interface from XML
+## Generating a NeoVala Interface from XML
 
-To implement a client for an existing D-Bus service, you can generate a Vala
+To implement a client for an existing D-Bus service, you can generate a NeoVala
 interface from an XML introspection document using
 [vala-dbus-binding-tool](https://github.com/freesmartphone/vala-dbus-binding-tool).
 
@@ -213,4 +213,4 @@ like this:
 vala-dbus-binding-tool --api-path=path_to_xml_file
 ```
 
-This will create a vala file for all interfaces provided by the object.
+This will create a NeoVala file for all interfaces provided by the object.

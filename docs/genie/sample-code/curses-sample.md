@@ -27,7 +27,7 @@ init
 
 ## Compile and run
 
-You need the ncurses development headers and the Curses VAPI from your Vala
+You need the ncurses development headers and the Curses VAPI from your NeoVala
 installation.
 
 ```shell

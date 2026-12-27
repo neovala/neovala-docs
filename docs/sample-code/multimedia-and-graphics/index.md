@@ -1,6 +1,6 @@
 # Multimedia and graphics samples
 
-These pages contain Vala Multimedia and graphics examples
+These pages contain NeoVala Multimedia and graphics examples
 
 <ul class="section-toc">
 <li><a href="./gstreamer-sample">GStreamer (audio and video pipelines)</a></li>

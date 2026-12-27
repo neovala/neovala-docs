@@ -13,7 +13,7 @@ class Foo
 }
 ```
 
-Vala: `static construct { }` block. The first time that a class, or any
+NeoVala: `static construct { }` block. The first time that a class, or any
 subclass of it, is instantiated, this code is run. It is guaranteed that
 this code will run exactly once in a program where such a class is used.
 
@@ -25,6 +25,6 @@ class Foo : Object {
 }
 ```
 
-Additionally, a Vala class can have a class construct { } block. This
+Additionally, a NeoVala class can have a class construct { } block. This
 block will be executed once at the first use of its class, and once at
 the first use of each subclass of this class.

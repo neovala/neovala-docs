@@ -5,7 +5,7 @@ arguments, simple files, process spawning, and a minimal `GObject` class.
 Adapted from the archived GNOME Wiki page
 [Projects/Genie/BasicSamples](https://wiki.gnome.org/Projects/Genie/BasicSamples).
 
-For richer file and network I/O, prefer GIO-based patterns (see the Vala docs
+For richer file and network I/O, prefer GIO-based patterns (see the NeoVala docs
 [sample code](/sample-code/language-features-and-introductory-samples) and [GIO samples](/sample-code/basics/gio-samples)).
 
 ## Hello world

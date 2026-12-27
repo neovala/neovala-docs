@@ -1,12 +1,12 @@
 # 4.15. Profiles
 
 The generated C code can target a different minimum runtime by using
-`valac`'s `--profile` option. Vala supports two different profiles:
+`valac`'s `--profile` option. NeoVala supports two different profiles:
 
 -   `gobject` (default)
 -   `libc`
 
-A profile determines which Vala language features are available to match
+A profile determines which NeoVala language features are available to match
 the minimum runtime environment. The `gobject` profile enables code
 generation that requires GLib's GType runtime type system and so the
 runtime environment will usually require libgobject and its small number
@@ -14,7 +14,7 @@ of dependencies.
 
 The `libc` profile removes the dependency on GLib and disables the
 runtime type system. The profile either generates alternative code or
-errors at compile time if a Vala language feature is used that requires
+errors at compile time if a NeoVala language feature is used that requires
 the runtime type system. This is useful for writing code that targets
 microcontrollers or for generating binaries for system utilities or
 extremely small container images. The runtime environment will usually

@@ -78,7 +78,7 @@ init
 ### Classes
 
 Classes allow new data types to be defined. When a class is instantiated it
-is called an object. Classes are covered in detail in the [Objects](#objects)
+is called an object. Classes are covered in detail in the [Objects](04-objects)
 section below.
 
 ### Interfaces

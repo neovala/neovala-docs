@@ -22,7 +22,7 @@ System.out.println("float  : " + f);
 System.out.println("int    : " + i);
 ```
 
-Vala
+NeoVala
 
 ```vala
 stdout.printf ("Hi!\n");

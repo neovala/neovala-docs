@@ -17,7 +17,7 @@ public class Sub extends Super {
 }
 ```
 
-Vala: all methods are non-virtual (not overridable) by default, overriding must be explicitly allowed with `virtual`. So it's the other way round. Vala has `override` keyword instead of `@Override` annotation, and it's not optional
+NeoVala: all methods are non-virtual (not overridable) by default, overriding must be explicitly allowed with `virtual`. So it's the other way round. NeoVala has `override` keyword instead of `@Override` annotation, and it's not optional
 
 ```vala
 public class Super : Object {

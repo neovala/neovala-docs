@@ -8,7 +8,7 @@ an encapsulation of code and state. C programmers sometimes emulate this
 behaviour by passing a void pointer of "user data" or "context" that
 acts as the state portion of the closure.
 
-Vala supports both of these modes: a delegate may be targeted (i.e., a
+NeoVala supports both of these modes: a delegate may be targeted (i.e., a
 closure) or targetless (i.e., a function pointer). This is controlled by
 the has_target value, which defaults to true. The position of the target
 is assumed to be the last value in the argument list, which is typically

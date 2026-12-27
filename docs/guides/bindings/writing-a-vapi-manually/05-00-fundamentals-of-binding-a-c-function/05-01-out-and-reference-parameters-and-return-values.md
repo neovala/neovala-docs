@@ -7,7 +7,7 @@ return system, it is rather confusing.
 For all types except structs, when returned, the instance is returned,
 per usual. Any supplementary information (delegate targets, array
 lengths) are quietly appended as out parameters. To return another
-value, a parameter may be declared as `out`. Vala will assume the
+value, a parameter may be declared as `out`. NeoVala will assume the
 function will accept a pointer to this value, which it will populate
 upon return. A `ref` parameter is similar, but the parameter must be
 initialised before the function is called and the function may

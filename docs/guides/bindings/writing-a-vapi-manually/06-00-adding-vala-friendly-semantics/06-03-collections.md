@@ -1,9 +1,9 @@
 # 6.3. Collections
 
-Vala has several standard method names that are designed to work with
-Vala syntaxes like `foreach`.
+NeoVala has several standard method names that are designed to work with
+NeoVala syntaxes like `foreach`.
 
-The `get ()` method is used by Vala to implement the square bracket
+The `get ()` method is used by NeoVala to implement the square bracket
 indexing syntax. For example a `list` instance with a `get` method that
 returns a list item, `list.get (index)`, can also be written
 `list [index]`.
@@ -29,22 +29,22 @@ public class ListOfPartitions {
 ```
 
 Note that `[CCode (cname = "blkid_partlist_get_partition")]` is used to
-change the Vala method name `get` to the name required in C. The binding
-can then be used in Vala code to get an item in the collection:
+change the NeoVala method name `get` to the name required in C. The binding
+can then be used in NeoVala code to get an item in the collection:
 
 ```vala
 var partition = partitions [count];
 ```
 
-`set` is the Vala method to replace an item in the collection. `set`
+`set` is the NeoVala method to replace an item in the collection. `set`
 must return `void`.
 
 Both the index methods, `get` and `set`, can take as many parameters as
 the C function allowing for multidimensional indexes to be bound. With
-`set` in Vala the final parameter must be the new value.
+`set` in NeoVala the final parameter must be the new value.
 
-By binding a `size` property in Vala to a function that returns the size
-of the collection in C, then Vala's `foreach` keyword can be used with
+By binding a `size` property in NeoVala to a function that returns the size
+of the collection in C, then NeoVala's `foreach` keyword can be used with
 the collection. The `get` index method is also required. The following
 example continues with the !PartitionList example above. The C function
 signature to get the size of the list is:
@@ -69,13 +69,13 @@ public class ListOfPartitions {
 Note that the CCode `cname` translation is inside the body of the
 property.
 
-The binding can now be used in Vala code with `foreach`:
+The binding can now be used in NeoVala code with `foreach`:
 
 ```vala
 foreach (var partition in partitions) { /* do something with the partition */ }
 ```
 
-If the collection is unowned then Vala will give an error:
+If the collection is unowned then NeoVala will give an error:
 `duplicating ListOfPartitions instance, use unowned variable or explicitly invoke copy method`.
 See [Bug 661876](https://bugzilla.gnome.org/show_bug.cgi?id=661876).
 
@@ -88,7 +88,7 @@ for (int count = 0; count < partitions.size; count++) {
 }
 ```
 
-For container-like instances, Vala provides syntactic sugar to convert
+For container-like instances, NeoVala provides syntactic sugar to convert
 certain operations into method calls:
 
 ```vala

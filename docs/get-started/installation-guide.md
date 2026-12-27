@@ -3,10 +3,18 @@
 Vala is available on multiple operating systems. Follow the installation
 instructions below for your operating system.
 
+::: warning
+
+NeoVala isn't available from package managers yet. The packages below install
+upstream Vala, which NeoVala is forked from. To use NeoVala itself,
+[build it from source](https://github.com/neovala/neovala/blob/main/README.md).
+
+:::
+
 ## Linux
 
 Vala is available on a large variety of Linux distributions. You can
-also install other development files for libraries to use with vala.
+also install other development files for libraries to use with Vala.
 
 ### Fedora
 
@@ -60,7 +68,7 @@ pkg install vala
 ### MSYS2
 
 MSYS2 provides a Linux-like environment for Windows. First install
-[MSYS2](https://www.msys2.org), then install vala with the following
+[MSYS2](https://www.msys2.org), then install Vala with the following
 commands:
 
 ```shell
@@ -89,7 +97,7 @@ brew install vala
 
 Make sure that you have updated your shell's config for Homebrew.
 Otherwise, packages that you've installed using Homebrew may not be
-detected by the Vala compiler (`valac`) when you reference them.
+detected by the NeoVala compiler (`valac`) when you reference them.
 
 Add this to your shell's config file (~/.zshrc, ~/.bashrc etc.):
 
@@ -118,14 +126,14 @@ Vala x.xx.x
 
 If you don't see any version number and instead see something like
 along the lines of `The command 'valac' is not recognised` or any other
-error, this means that Vala has not been installed correctly.
+error, this means that NeoVala has not been installed correctly.
 
 Please ensure that you've followed the installation instructions above
 and try again.
 
 If you are struggling to either:
 
--   Install Vala
--   Install the version of Vala that you require
+-   Install NeoVala
+-   Install the version of NeoVala that you require
 
-[Try asking the community for help](https://vala.dev/#community).
+[Try asking the community for help](https://neovala.dev/#community).

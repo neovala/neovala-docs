@@ -19,7 +19,7 @@ public class MyClass {
 }
 ```
 
-## Vala
+## NeoVala
 
 - classes, interfaces, structs, enums, delegate types, namespaces:
   `CamelCase`
@@ -39,6 +39,6 @@ public class MyClass {
 }
 ```
 
-No non-ASCII letters for identifiers allowed. You can use Vala keywords
+No non-ASCII letters for identifiers allowed. You can use NeoVala keywords
 as identifiers if you prefix them with `@`. The at sign is not
 considered as part of the name.

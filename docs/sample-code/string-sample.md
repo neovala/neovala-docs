@@ -1,6 +1,6 @@
 # String Sample
 
-Adapted from the archived [Vala String Sample](https://wiki.gnome.org/Projects/Vala/StringSample) page.
+Adapted from the archived [NeoVala String Sample](https://wiki.gnome.org/Projects/Vala/StringSample) page.
 
 See [Language Features and Introductory Samples](language-features-and-introductory-samples) for the full set.
 
@@ -26,7 +26,7 @@ assert (a_byte == 0xA8);
 
 ::: tip C# and Java
 
-Java's `String.length` and .NET's `String.Length` count UTF-16 code units (often two bytes per unit). Vala counts UTF-8 code units (bytes). A string can therefore have different numeric “lengths” across these platforms for the same text.
+Java's `String.length` and .NET's `String.Length` count UTF-16 code units (often two bytes per unit). NeoVala counts UTF-8 code units (bytes). A string can therefore have different numeric “lengths” across these platforms for the same text.
 
 :::
 

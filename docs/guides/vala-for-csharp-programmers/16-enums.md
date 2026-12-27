@@ -1,6 +1,6 @@
 # Enums
 
-Vala enums may have methods:
+NeoVala enums may have methods:
 
 ```vala
 enum Season {

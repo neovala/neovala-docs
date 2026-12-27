@@ -1,9 +1,9 @@
 # 4.4. Structs
 
-Note that a struct on the C side can contain the Vala equivalent of
-instance data of an object and so be bound to a compact class in Vala.
+Note that a struct on the C side can contain the NeoVala equivalent of
+instance data of an object and so be bound to a compact class in NeoVala.
 This is covered in a later section. This section covers binding C
-structs and C primitives to Vala structs.
+structs and C primitives to NeoVala structs.
 
 A common pattern in C is a parented structure, like this:
 
@@ -55,8 +55,8 @@ public struct Bar {
 ```
 
 It's important to note that if a struct doesn't have a destroy
-function specified, Vala will generate one given there are any fields in
+function specified, NeoVala will generate one given there are any fields in
 the struct which look like they need to be deallocated, which may or may
 not behave correctly depending on the context. An empty
-`destroy_function` will keep the generated code correct and prevent Vala
+`destroy_function` will keep the generated code correct and prevent NeoVala
 from generating a destructor.

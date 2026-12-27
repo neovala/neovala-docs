@@ -34,7 +34,7 @@ class AsyncDemo
 }
 ```
 
-Vala: built-in support for asynchronous methods (`async`, `yield`), must
+NeoVala: built-in support for asynchronous methods (`async`, `yield`), must
 be compiled with `--pkg gio-2.0`
 
 ```vala

@@ -1,6 +1,6 @@
 # 2.2. Strings
 
-| Java                             | Vala                           |
+| Java                             | NeoVala                           |
 | -------------------------------- | ------------------------------ |
 | Data type: `String`              | Data type: `string` (lower case) |
 | Equality test: `str1.equals (str2)` | Equality test: `str1 == str2` |
@@ -9,11 +9,11 @@ String comparisons compare content, not reference. You can compare
 strings lexicographically with `<`, `>`, `<=`, `>=` etc. Strings can be
 used with `switch`.
 
-Vala strings are UTF-8 encoded.
+NeoVala strings are UTF-8 encoded.
 
-## Additional Vala String Features
+## Additional NeoVala String Features
 
-Vala supports verbatim strings: `"""..."""`
+NeoVala supports verbatim strings: `"""..."""`
 
 ```vala
 string verbatim = """Verbatim strings don't evaluate escape sequences
@@ -23,7 +23,7 @@ You can use quotation marks (") and backslashes (\)
 inside a verbatim string without escaping them.""";
 ```
 
-Vala supports string templates: `@"..."`. String templates may contain
+NeoVala supports string templates: `@"..."`. String templates may contain
 expressions, prefixed by a `$` sign.
 
 ```vala

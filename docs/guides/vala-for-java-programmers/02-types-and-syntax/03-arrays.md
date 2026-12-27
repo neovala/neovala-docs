@@ -14,14 +14,14 @@ for (int i = 0; i < 100; i++) {
 
 ## No Boundary Checking
 
-However, there is no runtime boundary checking for arrays in Vala:
+However, there is no runtime boundary checking for arrays in NeoVala:
 
 ```vala
 int[] a = new int[10];
 a[20] = 1;  // not safe!
 ```
 
-(Optional boundary checking is planned for a future version of Vala.)
+(Optional boundary checking is planned for a future version of NeoVala.)
 
 ## Multi-Dimensional Arrays
 
@@ -34,7 +34,7 @@ for (int[] row : matrix) {
 }
 ```
 
-Vala: rectangular multi-dimensional arrays `[,]`, `[,,]`, etc.
+NeoVala: rectangular multi-dimensional arrays `[,]`, `[,,]`, etc.
 (allocated as one contiguous memory block), jagged array support planned
 
 ```vala

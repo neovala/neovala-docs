@@ -1,6 +1,6 @@
 # 4.2. Error Handling
 
-GLib has a system for managing runtime exceptions called GError. Vala
+GLib has a system for managing runtime exceptions called GError. NeoVala
 translates this into a form familiar to modern programming languages,
 but its implementation means it is not quite the same as in Java or C#.
 It is important to consider when to use this type of error handling -
@@ -13,12 +13,12 @@ requires a number greater than 0 as a parameter, it should fail on
 negative values using contract programming techniques such as
 preconditions or assertions described in the previous section.
 
-Vala errors are so-called **checked exceptions**, which means that errors
+NeoVala errors are so-called **checked exceptions**, which means that errors
 must get handled at some point. However, if you don't catch an error
-the Vala compiler will only issue a warning without stopping the
+the NeoVala compiler will only issue a warning without stopping the
 compilation process.
 
-Using exceptions (or **errors** in Vala terminology) is a matter of:
+Using exceptions (or **errors** in NeoVala terminology) is a matter of:
 
 1)  Declaring that a method may raise an error:
 

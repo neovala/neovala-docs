@@ -2,7 +2,7 @@
 
 ::: tip Important
 
-GTK 4 is required to compile and run the Vala code samples. Depending on
+GTK 4 is required to compile and run the NeoVala code samples. Depending on
 your environment, you may need to install a gtk4 development package.
 
 You can learn more about GTK and how to install GTK 4 at
@@ -11,14 +11,14 @@ You can learn more about GTK and how to install GTK 4 at
 
 ## Introduction
 
-This tutorial is a subset of GTK4 Samples written in Vala.
+This tutorial is a subset of GTK4 Samples written in NeoVala.
 
-This serves as an introduction to developing GTK4 Applications in Vala.
+This serves as an introduction to developing GTK4 Applications in NeoVala.
 
 ## Source Code
 
-You can view the full set of Vala GTK4 Samples in the 
-[Vala GTK4 Samples source code repository](https://github.com/vala-lang/gtk4-samples)
+You can view the full set of NeoVala GTK4 Samples in the 
+[NeoVala GTK4 Samples source code repository](https://github.com/vala-lang/gtk4-samples)
 
 The repository includes the sample code featured on this website.
 

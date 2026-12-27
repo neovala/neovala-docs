@@ -22,7 +22,7 @@ public class HelloWorldFrame extends JFrame {
 }
 ```
 
-Vala
+NeoVala
 
 ```vala
 using Gtk;

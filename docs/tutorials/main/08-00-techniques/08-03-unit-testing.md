@@ -1,8 +1,8 @@
 # 8.3. Unit Testing
 
-Vala programs use the same unit-test harness as GLib and GTK: the
+NeoVala programs use the same unit-test harness as GLib and GTK: the
 [`GLib.Test`](https://valadoc.org/glib-2.0/GLib.Test.html) API. Tests are ordinary
-Vala functions registered with the harness; when you run the compiled binary, GLib
+NeoVala functions registered with the harness; when you run the compiled binary, GLib
 prints [TAP](https://testanything.org/)-style output and sets the process exit code
 so CI systems (and [`meson test`](https://mesonbuild.com/Unit-tests.html)) can tell
 pass from fail.
@@ -41,7 +41,7 @@ GLib’s test tree.
 
 ## Assertions and messages
 
-Plain `assert (condition)` is the usual choice in Vala tests. When you need a
+Plain `assert (condition)` is the usual choice in NeoVala tests. When you need a
 custom failure explanation, record context with `Test.message` and stop the case
 with `Test.fail`, or skip unsupported platforms with `Test.skip`:
 
@@ -56,7 +56,7 @@ Test.add_func ("/example/strings/concat", () => {
 ```
 
 The C GLib headers also expose `g_assert_cmpstr`-style macros for richer logs;
-those are not always wrapped in Vala’s `glib-2.0` vapi, so many projects stick to
+those are not always wrapped in NeoVala’s `glib-2.0` vapi, so many projects stick to
 `assert` or explicit `Test.message` blocks.
 
 ## Suites and shared setup
@@ -66,7 +66,7 @@ For several cases that share expensive setup, register a
 helpers called from each `Test.add_func` callback. GLib also provides
 `Test.add_data_func` / `Test.add_data_func_full` for table-driven cases where the
 same function runs with different user data (see the GLib documentation for the
-exact C→Vala naming you need in your Vala version).
+exact C→NeoVala naming you need in your NeoVala version).
 
 ## Subprocess and timing helpers
 

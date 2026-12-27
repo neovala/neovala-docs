@@ -74,7 +74,7 @@ valac --pkg libsoup-3.0 --pkg json-glib-1.0 mastodon-status-sample.vala
 // synchronous-http-request-sample.vala
 void main () {
 	var session = new Soup.Session ();
-	var fetch_message = new Soup.Message ("GET", "http://vala.dev");
+	var fetch_message = new Soup.Message ("GET", "https://neovala.dev/");
 
 	// Send a synchronous request
 	GLib.Bytes raw_fetch_response_data = session.send_and_read (fetch_message);
@@ -111,7 +111,7 @@ valac --pkg libsoup-3.0 synchronous-http-request-sample.vala
 // asynchronous-http-request-sample.vala
 async void main () {
 	var session = new Soup.Session ();
-	var fetch_message = new Soup.Message ("GET", "http://vala.dev");
+	var fetch_message = new Soup.Message ("GET", "https://neovala.dev/");
 
 	// Send an asynchronous request (great for programs like GUI Applications where you don't want to block the main thread)
 	GLib.Bytes raw_fetch_response_data = yield session.send_and_read_async (fetch_message, GLib.Priority.DEFAULT, null);

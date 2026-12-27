@@ -21,7 +21,7 @@ public class Demo {
 }
 ```
 
-Vala: language support for delegates and closures
+NeoVala: language support for delegates and closures
 
 ```vala
 delegate void MyDelegateType (int a, double b);
@@ -41,7 +41,7 @@ void main () {
 
 Closures are anonymous methods that capture the variables of the outer scope. They can be assigned to delegate variables or be passed as delegate parameters to methods.
 
-In Java closures can be simulated with anonymous inner classes or with Java 8+ lambdas can be used. However, anonymous inner classes can only capture `final` variables of the outer scope, whereas Vala closures can capture any variable.
+In Java closures can be simulated with anonymous inner classes or with Java 8+ lambdas can be used. However, anonymous inner classes can only capture `final` variables of the outer scope, whereas NeoVala closures can capture any variable.
 
 You can assign methods directly to delegate variables:
 

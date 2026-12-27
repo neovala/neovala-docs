@@ -2,4 +2,4 @@
 
 C#: `Main`, must be inside a class
 
-Vala: `main`, may be outside a class
+NeoVala: `main`, may be outside a class

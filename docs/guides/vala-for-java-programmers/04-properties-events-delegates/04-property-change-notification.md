@@ -42,7 +42,7 @@ public class DemoBean {
 }
 ```
 
-Vala: Subclasses of `Object` have a `notify` signal
+NeoVala: Subclasses of `Object` have a `notify` signal
 
 ```vala
 public class Demo : Object {

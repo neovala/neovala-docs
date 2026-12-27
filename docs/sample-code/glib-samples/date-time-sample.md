@@ -3,7 +3,7 @@
 This sample shows [`GLib.DateTime`](https://valadoc.org/glib-2.0/GLib.DateTime.html): construction
 from a Unix timestamp, from calendar fields, formatting, locale-aware display, and arithmetic.
 
-You need GLib 2.26 or newer (for `DateTime`) and a recent Vala compiler.
+You need GLib 2.26 or newer (for `DateTime`) and a recent NeoVala compiler.
 
 ## Program
 

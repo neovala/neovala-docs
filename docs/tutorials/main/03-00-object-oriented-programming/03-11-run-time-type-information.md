@@ -1,6 +1,6 @@
 # 3.11. Run-Time Type Information
 
-Since Vala classes are registered at runtime and each instance carries
+Since NeoVala classes are registered at runtime and each instance carries
 its type information you can dynamically check the type of an object
 with the `is` operator:
 

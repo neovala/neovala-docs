@@ -23,7 +23,7 @@ class Person : Object {
 }
 ```
 
-This works, but Vala can do better. The problem is that these methods
+This works, but NeoVala can do better. The problem is that these methods
 are cumbersome to work with. Let's suppose that you want to increase
 the age of a person by one year:
 

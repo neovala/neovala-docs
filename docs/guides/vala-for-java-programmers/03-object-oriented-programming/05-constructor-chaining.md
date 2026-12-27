@@ -13,7 +13,7 @@ class Foo {
 }
 ```
 
-Vala: `this ()` or `this.name_addition ()`
+NeoVala: `this ()` or `this.name_addition ()`
 
 ```vala
 class Foo : Object {

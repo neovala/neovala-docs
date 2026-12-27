@@ -68,7 +68,7 @@ The same sample, with the UI described in
 being built in code.
 
 The `bind ... bidirectional` expression keeps both widgets in sync, so no
-Vala signal handlers are needed.
+NeoVala signal handlers are needed.
 
 ### Source Code
 

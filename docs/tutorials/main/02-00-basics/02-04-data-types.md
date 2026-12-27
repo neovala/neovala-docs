@@ -1,6 +1,6 @@
 # 2.4. Data Types
 
-Broadly speaking there are two types of data in Vala: **reference types**
+Broadly speaking there are two types of data in NeoVala: **reference types**
 and **value types**. These names describe how instances of the types are
 passed around the system - a value type is copied whenever it is
 assigned to a new identifier, a reference type is not copied, instead
@@ -11,7 +11,7 @@ convention for constants is `ALL_UPPER_CASE`.
 
 ## 2.4.1. Value Types
 
-Vala supports a set of the simple types as most other languages do. 
+NeoVala supports a set of the simple types as most other languages do. 
 
 The following ranges may differ based on a variety of factors, such as
 the platform, the compiler, the CPU architecture, etc.
@@ -146,13 +146,13 @@ with `.MIN` and `.MAX`, e.g. `int.MIN` and `int.MAX`.
 | `string16` (UTF-16) | 1 to 2 bytes       | 0 - 2,147,483,647 characters |
 | `string32` (UTF-32) | 4 bytes            | 0 - 2,147,483,647 characters |
 
-Strings in Vala are immutable.
+Strings in NeoVala are immutable.
 
 ```vala
 string text = "A string literal";
 ```
 
-Vala offers a feature called **verbatim strings**. These are strings in
+NeoVala offers a feature called **verbatim strings**. These are strings in
 which escape sequences (such as `\n`) won't be interpreted, line breaks
 will be preserved and quotation marks don't have to be masked. They are
 enclosed with triple double quotation marks. Possible indentations after
@@ -187,7 +187,7 @@ string s2 = greeting[-4:-2];       // => "or"
 
 ::: info
 
-Note that indices in Vala start with 0 as in most other programming languages
+Note that indices in NeoVala start with 0 as in most other programming languages
 
 :::
 
@@ -197,7 +197,7 @@ You can access a single byte of a string with `[index]`:
 uint8 b = greeting[7];            // => 119, the ASCII value of 'w'
 ```
 
-However, you cannot assign a new byte value to this position, since Vala
+However, you cannot assign a new byte value to this position, since NeoVala
 strings are immutable.
 
 Many of the basic types have reasonable methods for parsing from and
@@ -213,7 +213,7 @@ string s2 = 21.to_string ();             // => "21"
 
 To learn how to print strings to the console, see [2.9. Input / Output](02-09-input-output).
 Two useful methods for writing and reading strings to/from the console
-(and for your first explorations with Vala) are `stdout.printf ()` and
+(and for your first explorations with NeoVala) are `stdout.printf ()` and
 `stdin.read_line ()`:
 
 ```vala
@@ -353,7 +353,7 @@ allocated (if used as fields) and you can't reallocate them later.
 int f[10];     // no 'new ...'
 ```
 
-Vala does not do any bounds checking for array access at runtime. If you
+NeoVala does not do any bounds checking for array access at runtime. If you
 need more safety, you should use a more sophisticated data structure like
 an `ArrayList`. You will learn more about that later in the section
 about **collections**.
@@ -361,7 +361,7 @@ about **collections**.
 ## 2.4.4. Reference Types
 
 The reference types are all types declared as a class, regardless of
-whether they are descended from GLib's `Object` or not. Vala will
+whether they are descended from GLib's `Object` or not. NeoVala will
 ensure that when you pass an object by reference, the system will keep
 track of the number of references currently alive in order to manage the
 memory for you. The value of a reference that does not point anywhere is
@@ -381,23 +381,23 @@ class Track : GLib.Object {             /* subclassing 'GLib.Object' */
 
 ## 2.4.5. Static Type Casting
 
-In Vala, you can cast a variable from one type to another. For a static
+In NeoVala, you can cast a variable from one type to another. For a static
 type cast, a variable is cast by the desired type name with
 parenthesis. A static cast doesn't impose any runtime type safety
-checking. It works for all Vala types. For example,
+checking. It works for all NeoVala types. For example,
 
 ```vala
 int i = 10;
 float j = (float) i;
 ```
 
-Vala supports another casting mechanism called **dynamic cast** which
+NeoVala supports another casting mechanism called **dynamic cast** which
 performs runtime type checking and is described in the section about
 object-oriented programming.
 
 ## 2.4.6. Type Inference
 
-Vala has a mechanism called **type inference**, whereby a local variable
+NeoVala has a mechanism called **type inference**, whereby a local variable
 may be defined using `var` instead of giving a type, so long as it is
 unambiguous what type is meant. The type is inferred from the right-hand 
 side of the assignment. It helps reduce unnecessary redundancy in your
@@ -446,7 +446,7 @@ public class ValueList : GLib.List<GLib.Value> {
 
 ## 2.4.8. Numeric Type Suffixes
 
-Like many other languages, Vala supports numeric type suffixes. 
+Like many other languages, NeoVala supports numeric type suffixes. 
 
 The following sections list the supported suffixes, which are case-insensitive:
 

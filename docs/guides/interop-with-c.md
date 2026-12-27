@@ -1,13 +1,13 @@
 # Interop with C
 
-Vala compiles to C, so calling C code from Vala doesn't need a runtime bridge. A call to a C function in Vala becomes a regular C function call in the generated code.
+NeoVala compiles to C, so calling C code from NeoVala doesn't need a runtime bridge. A call to a C function in NeoVala becomes a regular C function call in the generated code.
 
-All you need to do is tell the Vala compiler (`valac`) what the C function looks like. You can do this by declaring it as an **external method** using the `extern` modifier.
+All you need to do is tell the NeoVala compiler (`valac`) what the C function looks like. You can do this by declaring it as an **external method** using the `extern` modifier.
 
-This guide starts with the simplest possible external method and then shows how the `CCode` attribute lets you change how `valac` calls C code, so that it feels natural to use from Vala.
+This guide starts with the simplest possible external method and then shows how the `CCode` attribute lets you change how `valac` calls C code, so that it feels natural to use from NeoVala.
 
 ::: tip
-Declaring external methods directly in your Vala source code is a quick way to use C code in a single program. If you want to share the declarations for a whole library, write a [VAPI file](bindings/writing-a-vapi-manually) instead.
+Declaring external methods directly in your NeoVala source code is a quick way to use C code in a single program. If you want to share the declarations for a whole library, write a [VAPI file](bindings/writing-a-vapi-manually) instead.
 :::
 
 ## The Greeter Library
@@ -98,7 +98,7 @@ greeter_join_names (const char** names, int n_names)
 
 ## Calling C Without Any Attributes
 
-The simplest way to call a C function is to declare a method with the same name and parameters in Vala and add the `extern` modifier. An `extern` method has no body, because its implementation is somewhere else.
+The simplest way to call a C function is to declare a method with the same name and parameters in NeoVala and add the `extern` modifier. An `extern` method has no body, because its implementation is somewhere else.
 
 ```vala
 extern int greeter_add (int a, int b);
@@ -110,7 +110,7 @@ void main () {
 }
 ```
 
-Pass the C source file to `valac` along with your Vala source file:
+Pass the C source file to `valac` along with your NeoVala source file:
 
 ```sh
 valac main.vala greeter.c
@@ -123,9 +123,9 @@ Output:
 Hello, Vala!
 ```
 
-`valac` assumes that the C function has the same name as your Vala method, and it uses the Vala types you wrote to work out the C types (`int` becomes `gint`, `string` becomes `gchar*`).
+`valac` assumes that the C function has the same name as your NeoVala method, and it uses the NeoVala types you wrote to work out the C types (`int` becomes `gint`, `string` becomes `gchar*`).
 
-Vala's memory management also applies to external methods. By default, the value returned from a method is **owned**. This is why the program above doesn't need to free the string returned by `greeter_make_greeting`: `valac` frees it for you, with `g_free`. This is safe for memory that C code allocated with `malloc`, because GLib uses the system allocator.
+NeoVala's memory management also applies to external methods. By default, the value returned from a method is **owned**. This is why the program above doesn't need to free the string returned by `greeter_make_greeting`: `valac` frees it for you, with `g_free`. This is safe for memory that C code allocated with `malloc`, because GLib uses the system allocator.
 
 ### Linking Against a Library
 
@@ -165,7 +165,7 @@ If nothing asks for the library, `-X -L` doesn't help. The build fails with erro
 
 ## Telling valac Where the Header Is
 
-In the first example, `valac` wrote its own declaration of each C function in the generated C code. This works for simple cases, but it means that the C compiler never sees the real declarations in `greeter.h`, so it can't check that your Vala declarations match them.
+In the first example, `valac` wrote its own declaration of each C function in the generated C code. This works for simple cases, but it means that the C compiler never sees the real declarations in `greeter.h`, so it can't check that your NeoVala declarations match them.
 
 Use the `cheader_filename` argument of the `CCode` attribute to make `valac` include the header in the generated C code:
 
@@ -188,9 +188,9 @@ The generated C code now contains `#include <greeter.h>`. The C compiler needs t
 valac main.vala greeter.c -X -I.
 ```
 
-## Using Vala-style Names
+## Using NeoVala-style Names
 
-`greeter_add` is a perfectly good C name, but Vala code usually looks like `add`. The `cname` argument lets you give the method any name you want in Vala, while telling `valac` the name of the real C function:
+`greeter_add` is a perfectly good C name, but NeoVala code usually looks like `add`. The `cname` argument lets you give the method any name you want in NeoVala, while telling `valac` the name of the real C function:
 
 ```vala
 [CCode (cname = "greeter_add", cheader_filename = "greeter.h")]
@@ -205,13 +205,13 @@ void main () {
 }
 ```
 
-This matters even more when the C function doesn't follow Vala's naming conventions. Vala methods are written in `lower_case_with_underscores`, but C libraries use all kinds of styles. The greeter library has a function called `GreeterMakeFarewell`, which is in `PascalCase`. If you declare it as it is, it stands out in your Vala code:
+This matters even more when the C function doesn't follow NeoVala's naming conventions. NeoVala methods are written in `lower_case_with_underscores`, but C libraries use all kinds of styles. The greeter library has a function called `GreeterMakeFarewell`, which is in `PascalCase`. If you declare it as it is, it stands out in your NeoVala code:
 
 ```vala
 extern string GreeterMakeFarewell (string name);
 ```
 
-Use `cname` to call it by a name that looks like the rest of your Vala code:
+Use `cname` to call it by a name that looks like the rest of your NeoVala code:
 
 ```vala
 [CCode (cname = "GreeterMakeFarewell", cheader_filename = "greeter.h")]
@@ -228,11 +228,11 @@ Output:
 Goodbye, Vala!
 ```
 
-The C function is still called `GreeterMakeFarewell` in the generated C code. Only the name you use in Vala changed.
+The C function is still called `GreeterMakeFarewell` in the generated C code. Only the name you use in NeoVala changed.
 
 ## Grouping Methods in a Namespace
 
-Repeating `cname` and `cheader_filename` for every method gets tedious. Most C libraries use a prefix for the names of their functions, such as `greeter_`. In Vala, you can group the methods in a namespace that matches the prefix.
+Repeating `cname` and `cheader_filename` for every method gets tedious. Most C libraries use a prefix for the names of their functions, such as `greeter_`. In NeoVala, you can group the methods in a namespace that matches the prefix.
 
 When you put `CCode` on a namespace, `cheader_filename` applies to everything inside it. `valac` also works out the C name of each method by adding a prefix that comes from the name of the namespace, converted from `CamelCase` to `lower_case_with_underscores`, followed by an underscore. For a namespace called `Greeter`, the prefix is `greeter_`:
 
@@ -256,7 +256,7 @@ void main () {
 - `Greeter.add` is the C function `greeter_add`, and `Greeter.make_greeting` is `greeter_make_greeting`.
 - A method can still have its own `CCode` attribute. `GreeterMakeFarewell` doesn't start with `greeter_`, so `make_farewell` uses `cname` to name the C function in full. A method's `cname` is never given the namespace's prefix.
 
-Now that the C functions live in a `Greeter` namespace, they look like ordinary Vala code.
+Now that the C functions live in a `Greeter` namespace, they look like ordinary NeoVala code.
 
 ### When the Namespace Name Doesn't Match the C Prefix
 
@@ -304,7 +304,7 @@ When you write declarations for C code, you are responsible for getting ownershi
 
 ## Passing Arrays
 
-In C, an array is usually passed as a pointer plus a separate length parameter. Vala arrays carry their length around with them, so `valac` adds the length argument for you.
+In C, an array is usually passed as a pointer plus a separate length parameter. NeoVala arrays carry their length around with them, so `valac` adds the length argument for you.
 
 `greeter_join_names` takes an array of names followed by the number of names. By default, `valac` passes the length of an array as the parameter right after it, so you only need to declare the array:
 
@@ -334,7 +334,7 @@ Output:
 Ada, Grace, Linus
 ```
 
-The Vala method only has one parameter, `names`. `valac` passes `names` and its length to `greeter_join_names`.
+The NeoVala method only has one parameter, `names`. `valac` passes `names` and its length to `greeter_join_names`.
 
 If a C function expects the length somewhere else, use the `array_length_pos` argument on the array parameter. Parameter positions start at `1` for the first parameter, and the length of an array is placed at the position of the array plus `0.1` unless you say otherwise. For example, a C function that takes the length *before* the array would use `[CCode (array_length_pos = 0.9)] string[] names`.
 

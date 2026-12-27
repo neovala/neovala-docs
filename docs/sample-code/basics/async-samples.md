@@ -1,6 +1,6 @@
 # Async Method Samples
 
-These examples show different ways to use asynchronous methods in Vala. The
+These examples show different ways to use asynchronous methods in NeoVala. The
 [Asynchronous Methods](../../tutorials/main/04-00-advanced-features/04-08-asynchronous-methods)
 chapter in the main tutorial explains how `async`, `yield`, `.begin`, and `.end`
 work. For more file and I/O oriented examples, see [GIO Samples](gio-samples).
@@ -56,7 +56,7 @@ This sample runs work on a background thread and resumes the `async` method
 when the thread schedules the callback on the main context. It also shows how
 exceptions from an `async` method surface at `.end ()`.
 
-On older Vala releases you may need `--target-glib` to match your GLib version
+On older NeoVala releases you may need `--target-glib` to match your GLib version
 (for example `--target-glib 2.44`) to silence deprecation or binding warnings.
 
 ```vala

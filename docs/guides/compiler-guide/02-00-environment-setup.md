@@ -2,30 +2,30 @@
 
 ## 2.1. Compiling from the Source Repository
 
-The [Vala README.md](https://gitlab.gnome.org/GNOME/vala/blob/master/README.md)
+The [NeoVala README.md](https://github.com/neovala/neovala/blob/main/README.md)
 file contains full and up to date instructions on how to download and
-compile Vala from the git repository.
+compile NeoVala from the git repository.
 
 ## 2.2. Setting up your editor
 
-A [list of IDE(s)](../../tooling/code-editors-and-ides) with Vala support is available.
+A [list of IDE(s)](../../tooling/code-editors-and-ides) with NeoVala support is available.
 
-Vala support is available also for [build tools and editors](../../tooling/build-systems).
+NeoVala support is available also for [build tools and editors](../../tooling/build-systems).
 
 ## 2.3. Files
 
-Vala source files are named in the GTK+ style, i.e. all lowercase, with
+NeoVala source files are named in the GTK+ style, i.e. all lowercase, with
 no separators between words, in the format `namespaceclassname.vala`. For
 example, the filename for `Vala.FormalParameter` is
 `valaformalparameter.vala`.
 
-For the Vala compiler and library there is only one namespace, and it is
+For the NeoVala compiler and library there is only one namespace, and it is
 called `Vala`. Don't put `using Vala;`; instead qualify the name of
 types you declare. For example `class Vala.FormalParameter : Symbol`.
 
 ## 2.4. Coding Style
 
-The coding style used in Vala itself seems to be a variation of the GTK+
+The coding style used in NeoVala itself seems to be a variation of the GTK+
 coding style.
 
 -   Tabs rather than spaces.

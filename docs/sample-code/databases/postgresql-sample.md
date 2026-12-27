@@ -2,7 +2,7 @@
 
 Connect to a PostgreSQL server, run commands inside a transaction, and print rows from `pg_database` using a cursor, similar to the libpq C tutorial flow. Adapted from the archived GNOME Wiki page [Projects/Vala/PostgreSQL](https://wiki.gnome.org/Projects/Vala/PostgreSQL).
 
-You need the Vala `libpq` binding, PostgreSQL client libraries, and a reachable server (local or remote). The default connection string is `dbname = postgres` if you do not pass one on the command line.
+You need the NeoVala `libpq` binding, PostgreSQL client libraries, and a reachable server (local or remote). The default connection string is `dbname = postgres` if you do not pass one on the command line.
 
 ```vala
 /**

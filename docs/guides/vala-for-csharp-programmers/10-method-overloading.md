@@ -26,7 +26,7 @@ class Demo
 }
 ```
 
-Vala: no method overloading, use different names instead or default
+NeoVala: no method overloading, use different names instead or default
 values for arguments
 
 ```vala

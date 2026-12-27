@@ -1,6 +1,6 @@
 # Windows cross-build sample
 
-Cross-compiling a Vala (or C/GTK) project for Windows from Linux, based on the archived GNOME Wiki page [Projects/Vala/Win32CrossBuildSample](https://wiki.gnome.org/Projects/Vala/Win32CrossBuildSample).
+Cross-compiling a NeoVala (or C/GTK) project for Windows from Linux, based on the archived GNOME Wiki page [Projects/Vala/Win32CrossBuildSample](https://wiki.gnome.org/Projects/Vala/Win32CrossBuildSample).
 
 The wiki walked through **CMake**, an old MinGW toolchain (`i586-mingw32msvc`), GTK+ 2 bundles, and **NSIS** packaging. Those pieces are mostly historical: current developers typically use **Meson** with a **MinGW-w64** toolchain and GTK 3 or GTK 4 Windows runtimes from [gvsbuild](https://github.com/wingtk/gvsbuild) or similar distributors.
 
@@ -17,7 +17,7 @@ That flow is useful as background reading, but the exact package names, URLs, an
 
 ## Meson cross-compilation for Windows
 
-Meson is the build system most Vala and GTK projects use today. A typical approach:
+Meson is the build system most NeoVala and GTK projects use today. A typical approach:
 
 1. Install a MinGW-w64 cross compiler (for example `x86_64-w64-mingw32-gcc` on Debian/Ubuntu via `gcc-mingw-w64-x86-64`).
 2. Install or build Windows copies of GLib/GTK and produce a **pkg-config** tree (gvsbuild output is common).

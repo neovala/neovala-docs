@@ -2,7 +2,7 @@
 
 These examples use [`GLib.List`](https://valadoc.org/glib-2.0/GLib.List.html) and
 [`GLib.HashTable`](https://valadoc.org/glib-2.0/GLib.HashTable.html). For richer generic containers
-(sets, multimaps, orderings), see [Vala collections: libgee](../basics/gee-samples).
+(sets, multimaps, orderings), see [NeoVala collections: libgee](../basics/gee-samples).
 
 ## List example
 

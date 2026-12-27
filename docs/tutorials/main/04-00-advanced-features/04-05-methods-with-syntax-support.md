@@ -1,6 +1,6 @@
 # 4.5. Methods With Syntax Support
 
-Vala recognizes some methods with certain names and signatures and
+NeoVala recognizes some methods with certain names and signatures and
 provides syntax support for them. For example, if a type has a
 `contains ()` method objects of this type can be used with the `in`
 operator. The following table lists these special methods. `T` and `Tn`

@@ -1,6 +1,6 @@
 # 2.3. Comments
 
-Vala allows comments in code in different ways.
+NeoVala allows comments in code in different ways.
 
 ```vala
 // Comment continues until end of line
@@ -15,6 +15,6 @@ Vala allows comments in code in different ways.
 These are handled in the same way as in most other languages and so need
 little explanation.
 
-Documentation comments are not special to the Vala compiler, but a
+Documentation comments are not special to the NeoVala compiler, but a
 documentation generation tool like
 [Valadoc](../../../guides/valadoc-guide) will recognize them.

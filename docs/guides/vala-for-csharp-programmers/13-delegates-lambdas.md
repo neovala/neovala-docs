@@ -26,7 +26,7 @@ DelegateType d4 = (string s) => { Console.WriteLine(s); };
 DelegateType d5 = (s) => { Console.WriteLine(s); };
 ```
 
-Vala: either lambda expression without types or direct method assignment
+NeoVala: either lambda expression without types or direct method assignment
 (without `new ...`), no C# 2.0 style
 
 ```vala

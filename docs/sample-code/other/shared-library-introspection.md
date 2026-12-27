@@ -1,6 +1,6 @@
 # Shared library and GObject introspection
 
-Build a tiny shared library in Vala, call it from another Vala program, then expose it to **GObject introspection** so runtimes such as GJS can call into it. Adapted from the archived GNOME Wiki page [Projects/Vala/SharedLibSample](https://wiki.gnome.org/Projects/Vala/SharedLibSample).
+Build a tiny shared library in NeoVala, call it from another NeoVala program, then expose it to **GObject introspection** so runtimes such as GJS can call into it. Adapted from the archived GNOME Wiki page [Projects/Vala/SharedLibSample](https://wiki.gnome.org/Projects/Vala/SharedLibSample).
 
 ## Library source (`test_shared.vala`)
 
@@ -16,7 +16,7 @@ namespace MyMath {
 }
 ```
 
-### Build the `.so` and VAPI for direct Vala reuse
+### Build the `.so` and VAPI for direct NeoVala reuse
 
 ```shell
 valac --library=test_shared -H test_shared.h test_shared.vala -X -fPIC -X -shared -o test_shared.so
@@ -24,7 +24,7 @@ valac --library=test_shared -H test_shared.h test_shared.vala -X -fPIC -X -share
 
 `--library` tells the compiler you are building a library. Add `--vapi=name.vapi` if you need a specific VAPI file name. `-H` emits a C header for consumers that include C code. `-fPIC` and `-shared` are forwarded to the C compiler so the result is a position-independent shared object.
 
-## Vala client (`main.vala`)
+## NeoVala client (`main.vala`)
 
 ```vala
 using MyMath;

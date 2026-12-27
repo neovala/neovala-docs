@@ -37,7 +37,7 @@ valac -o advancedsample AdvancedSample.gs
 
 ## Number guessing
 
-Requires a Vala/Genie toolchain with `stdin.read_line ()` support (the wiki
+Requires a NeoVala/Genie toolchain with `stdin.read_line ()` support (the wiki
 originally noted Vala 0.7.5 or newer).
 
 ```genie

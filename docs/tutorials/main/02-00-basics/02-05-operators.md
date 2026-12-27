@@ -173,6 +173,6 @@ search.
 
 ## Operator overloading
 
-Operators cannot be overloaded in Vala. There are extra operators that
+Operators cannot be overloaded in NeoVala. There are extra operators that
 are valid in the context of lambda declarations and other specific
 tasks - these are explained in the context they are applicable.

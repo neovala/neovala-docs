@@ -1,6 +1,6 @@
 # 4.9. Weak References
 
-Vala's memory management is based on automatic reference counting. Each
+NeoVala's memory management is based on automatic reference counting. Each
 time an object is assigned to a variable its internal reference count is
 increased by 1, each time a variable referencing an object goes out of
 scope its internal reference count is decreased by 1. If the reference

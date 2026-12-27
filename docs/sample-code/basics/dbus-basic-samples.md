@@ -1,6 +1,6 @@
 # D-Bus Basic (GDBus) Samples
 
-Vala supports D-Bus through the GDBus API in GLib/GIO (≥ 2.26). Vala maps
+NeoVala supports D-Bus through the GDBus API in GLib/GIO (≥ 2.26). NeoVala maps
 `lower_case` names to D-Bus `CamelCase` names for methods, signals, and
 properties.
 
@@ -125,7 +125,7 @@ Run the server in one terminal, then the client in another (same session bus).
 
 ## Type Table
 
-| D-Bus | Vala | Description | Example |
+| D-Bus | NeoVala | Description | Example |
 | --- | --- | --- | --- |
 | b | bool | Boolean | |
 | y | uint8 | Byte | |

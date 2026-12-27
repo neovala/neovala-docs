@@ -7,7 +7,7 @@ chapters so you can read or link to smaller sections.
 
 ## What is Genie?
 
-Genie is a programming language, in the same vein as [Vala](https://vala.dev).
+Genie is a programming language, in the same vein as [NeoVala](https://neovala.dev/).
 Genie allows for a more modern programming style while being able to
 effortlessly create and use [GObjects](https://docs.gtk.org/gobject/) natively
 on Linux, \*BSD, Windows or macOS.
@@ -16,13 +16,13 @@ The syntax is designed to be clean, clear and concise, and is derived from
 numerous modern languages like [Python](https://www.python.org/), Boo,
 [D](https://dlang.org/) and [Object Pascal](https://en.wikipedia.org/wiki/Object_Pascal).
 
-Genie is very similar to Vala in functionality but differs in syntax, allowing
+Genie is very similar to NeoVala in functionality but differs in syntax, allowing
 the developer to use cleaner and less code to accomplish the same task.
 
-Like Vala, Genie has the following advantages:
+Like NeoVala, Genie has the following advantages:
 
 - Programs written in Genie have similar performance and resource usage to
-  those written directly in Vala and C.
+  those written directly in NeoVala and C.
 - Genie produces C code that compiles to an executable binary. This means
   Genie has none of the bloat and overhead that comes with many other
   high-level languages which utilize a VM (e.g. Python, Mono, Java).
@@ -41,7 +41,7 @@ init
     print "Hello World"
 ```
 
-Provided you have [Vala installed](../get-started/installation-guide), copy and paste the
+Provided you have [NeoVala installed](../get-started/installation-guide), copy and paste the
 code above and save it in a file called `hello.gs`. Genie code must be
 written in files with the `*.gs` extension.
 
@@ -54,7 +54,7 @@ $ ./hello
 ```
 
 When you want to compile Genie code, you give the compiler a list of the files
-required, and the Genie/Vala compiler will work out how they fit together.
+required, and the Genie/NeoVala compiler will work out how they fit together.
 
 If you give `valac` the `-C` switch, it will create a C source code file
 called `hello.c` instead of an executable binary file.
@@ -140,4 +140,4 @@ Chinese version of Hello World will be displayed.
 4. [Objects](introduction/04-objects) — fields, constructors, properties, methods, signals, inheritance
 5. [Collections and C interoperability](introduction/05-collections-and-interop) — operators, collections, C bindings
 6. [Concurrency, IPC, and system interfaces](introduction/06-concurrency-and-systems) — async, D-Bus, pipes, signals, UIs
-7. [Advanced topics](introduction/07-advanced) — attributes, memory, mixing Genie and Vala, further reading
+7. [Advanced topics](introduction/07-advanced) — attributes, memory, mixing Genie and NeoVala, further reading

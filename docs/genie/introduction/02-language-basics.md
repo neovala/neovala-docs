@@ -410,7 +410,7 @@ whilst incrementing `i` until it reaches a value of 10.
 Genie uses meaningful whitespace to show blocks of code. This makes it easy
 to identify a block of code. When an identifier is declared it can only be
 accessed in the block of code it is declared in. Attempting to access the
-identifier outside of that block will result in an error from the Vala
+identifier outside of that block will result in an error from the NeoVala
 compiler.
 
 A variable is an identifier that identifies an instance of a data type. A

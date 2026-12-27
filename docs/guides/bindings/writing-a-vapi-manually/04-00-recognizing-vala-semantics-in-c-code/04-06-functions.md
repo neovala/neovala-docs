@@ -11,5 +11,5 @@ void sync ();
 
 The ccode attribute, `cname`, specifies the C name to use. This avoids
 `valac` appending the current namespace to the function name, ensuring
-that a call to `Posix.sync ()` in vala will map to a call to `sync ()` in
+that a call to `Posix.sync ()` in NeoVala will map to a call to `sync ()` in
 C, and not to `posix_sync ()`.

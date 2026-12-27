@@ -1,10 +1,10 @@
 # 4.6. Multi-Threading
 
-## 4.6.1. Threads in Vala
+## 4.6.1. Threads in NeoVala
 
-A program written in Vala may have more than one thread of execution,
+A program written in NeoVala may have more than one thread of execution,
 allowing it to do more than one thing at a time. Exactly how this is
-managed is outside of Vala's scope - threads may be sharing a single
+managed is outside of NeoVala's scope - threads may be sharing a single
 processor core or not, depending on the environment.
 
 A very simplified example:
@@ -47,7 +47,7 @@ is its name,the second one is the content of the new thread. The generic
 parameter is the type of value which a thread returns.
 
 The program will still not act as we expected, because without
-any sort of event loop, a Vala program will terminate when its
+any sort of event loop, a NeoVala program will terminate when its
 primary/root/parent thread (the one created to run "main") ends. In
 order to control this behavior, you can allow threads to cooperate.
 This can be done powerfully using event loops and asynchronous queues,
@@ -84,7 +84,7 @@ program ends.
 
 All these examples have a potential problem, in that the newly created
 thread doesn't know the context in which it should run. In C you would
-supply the thread creation method with some data, in Vala instead you
+supply the thread creation method with some data, in NeoVala instead you
 would normally pass an instance method, instead of a static method.
 
 More samples in [Threading samples](../../../sample-code/glib-samples/threading-samples).
@@ -128,7 +128,7 @@ This class defines two methods, where both need to change the value of
 "a". If there were no lock statements here, it would be possible for
 the instructions in these methods to be interweaved, and the resulting
 change to "a" would be effectively random. As there are the `lock`
-statements here, Vala will guarantee that if one thread has locked
+statements here, NeoVala will guarantee that if one thread has locked
 "a", another thread that needs the same lock will have to wait its
 turn.
 
@@ -168,7 +168,7 @@ Some things to keep in mind:
 - Static members can be locked too. Their lock is shared by all instances
   of the class, rather than being per-instance.
 
-In Vala, it is only possible to lock members of the object that is
+In NeoVala, it is only possible to lock members of the object that is
 executing the code. Trying to lock anything else, such as a local variable,
 results in a compile error:
 

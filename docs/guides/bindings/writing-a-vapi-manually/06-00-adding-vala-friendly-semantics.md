@@ -1,12 +1,12 @@
-# 6. Adding Vala Friendly Semantics
+# 6. Adding NeoVala Friendly Semantics
 
 All bound methods should be public unless working around some awkward
-situation. The Vala compiler does not respect visibility in VAPI files,
+situation. The NeoVala compiler does not respect visibility in VAPI files,
 so defining private methods simply prevents them from appearing in
 Valadoc, not from being accessible.
 
-Vala has some special method names that allow the method to be used with
-Vala syntax. Differences between C and Vala can be captured using the
+NeoVala has some special method names that allow the method to be used with
+NeoVala syntax. Differences between C and NeoVala can be captured using the
 `CCode` attribute.
 
 <ul class="section-toc">

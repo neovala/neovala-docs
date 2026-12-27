@@ -2,5 +2,5 @@
 
 C#: both rectangular `[,]` and jagged `[][]` multidimensional arrays
 
-Vala: only rectangular `[,]` multidimensional arrays, jagged array
+NeoVala: only rectangular `[,]` multidimensional arrays, jagged array
 support planned

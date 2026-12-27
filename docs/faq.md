@@ -2,48 +2,48 @@
 sidebar: false
 ---
 
-# Vala FAQ
+# NeoVala FAQ
 
 ## Why have you created a whole new programming language? Why didn't you just use C++, C#, D, Java, Python,...?
 
 The type system of GObject doesn't fit perfectly well with the type
-system of any existing programming language. Vala is designed for
-GObject, this makes it easy to develop GObject-based libraries with Vala
+system of any existing programming language. NeoVala is designed for
+GObject, this makes it easy to develop GObject-based libraries with NeoVala
 that can be used from a variety of other languages and runtime
 environments just like all the other GObject-based libraries out there.
 Just like Qt's Meta Object is an extension to C++ to provide signals,
-slots, and object properties, Vala is a modification of C# to better
+slots, and object properties, NeoVala is a modification of C# to better
 match the GObject type system. We want to use the same syntax as C#
 wherever it makes sense to keep the entry barrier low.
 
-## How can I use Vala libraries from C, C++, C#, D, Java, Python,...?
+## How can I use NeoVala libraries from C, C++, C#, D, Java, Python,...?
 
-You can always use Vala libraries just like they were GObject/C
+You can always use NeoVala libraries just like they were GObject/C
 libraries, they provide C header files and use GObject for all classes.
-In contrast to C, Vala generates [GObjectIntrospection](https://gi.readthedocs.io/en/latest/index.html)
+In contrast to C, NeoVala generates [GObjectIntrospection](https://gi.readthedocs.io/en/latest/index.html)
 metadata for you so you do not need to care about binding your libraries
 to any language for which gobject-introspection 
 [support exists](https://wiki.gnome.org/action/show/Projects/GObjectIntrospection/Users).
 
-## How does the performance of Vala applications compare to other applications?
+## How does the performance of NeoVala applications compare to other applications?
 
 The performance should be pretty similar to GObject/C-based code as
-there is no Vala-specific runtime library/environment that needs to be
+there is no NeoVala-specific runtime library/environment that needs to be
 loaded. The C compiler can also apply the same optimizations on
-Vala-generated C code and plain GObject/C code. The Vala compiler uses
+NeoVala-generated C code and plain GObject/C code. The NeoVala compiler uses
 reference counting in more places than most GObject/C-based applications
-do. However, Vala allows to fine-tune that easily in
+do. However, NeoVala allows to fine-tune that easily in
 performance-critical sections with the `weak` modifier.
 
-## Vala is quite similar to C#. Do you plan to replace Mono?
+## NeoVala is quite similar to C#. Do you plan to replace Mono?
 
-Vala wants to be a convenient tool for creating libraries which can be
+NeoVala wants to be a convenient tool for creating libraries which can be
 consumed by any programming language supported by the GNOME platform -
-including Mono. Vala tries to integrate, not to separate.
+including Mono. NeoVala tries to integrate, not to separate.
 
 ## What does "string? foo" mean?
 
-The ?-modifier tells the vala compiler that a passed or returned value
+The ?-modifier tells the NeoVala compiler that a passed or returned value
 may be `null`.
 
 ## Can I use keywords as identifiers?
@@ -52,7 +52,7 @@ Yes, if you prepend the identifier with an `@`.
 
 ## Why do I have to inherit from GObject?
 
-Since Vala is based on GObject, it's necessary to inherit almost every
+Since NeoVala is based on GObject, it's necessary to inherit almost every
 class from GObject. However, it's not mandatory, but if you don't
 inherit, you will only get a very restricted class. Unless you know what
 you're doing, you want to inherit from GObject. The [Basic Samples](sample-code/language-features-and-introductory-samples/basic-samples) page shows
@@ -68,15 +68,15 @@ a[1] = 'e';
 stdout.printf ("%sn", a);
 ```
 
-A vala string is a `char*` if I look at the C version. Why isn't it
+A NeoVala string is a `char*` if I look at the C version. Why isn't it
 allowed, and what is the solution?
 
-One reason why it's not allowed is that Vala strings are encoded in
+One reason why it's not allowed is that NeoVala strings are encoded in
 UTF-8, which uses a variable number of bytes per character. This means
 that replacing a single character as in your example might require
 resizing the string, which we don't want to happen implicitly.
 
-There are two possibilities how to modify strings in Vala. The
+There are two possibilities how to modify strings in NeoVala. The
 recommended way is to use the GLib.!StringBuilder class, which is a
 binding for GString. The other possibility is to use raw pointers just
 like in C, however, you have to care about encoding and memory
@@ -113,9 +113,9 @@ Use "`(Klass) object`".
 Gtk.Button btn1 = (Gtk.Button) awidget;
 ```
 
-## Does Vala have a preprocessor?
+## Does NeoVala have a preprocessor?
 
-Starting with version 0.7.0, Vala supports the preprocessing directives
+Starting with version 0.7.0, NeoVala supports the preprocessing directives
 `#if`, `#elif`, `#else`, and `#endif`. The supported operators for
 conditionals are `==`, `!`, `&&` and `||`. There is no intention to ever
 support macros as found in the C preprocessor.
@@ -134,7 +134,7 @@ int main (string[] args) {
 You must add `-D COND` to the valac command line to enable conditional
 compilation for the above example.
 
-For more details see [Preprocessor - Vala Reference
+For more details see [Preprocessor - NeoVala Reference
 Manual](https://gnome.pages.gitlab.gnome.org/vala/manual/preprocessor.html).
 Examples: [Conditional Compilation Sample](sample-code/language-features-and-introductory-samples/conditional-compilation-sample).
 
@@ -142,12 +142,12 @@ Examples: [Conditional Compilation Sample](sample-code/language-features-and-int
 
 Have a look at this graphic:
 
-![Vala SimpleType and Compact explanation diagram](assets/vala-structs-classes.png)
+![NeoVala SimpleType and Compact explanation diagram](assets/vala-structs-classes.png)
 
 > [!NOTE]
 > Structs are always shallow copied before they are passed to C
 functions. The difference with `[SimpleType]` is only at the C
-implementation, semantics in Vala don't change. This might not be very
+implementation, semantics in NeoVala don't change. This might not be very
 clear in the image above.
 
 > [!NOTE]
@@ -256,7 +256,7 @@ YourStruct[] s = { YourStruct (field1, field2, ...), ...};
 
 ## How do I pass user data for a callback?
 
-Vala automatically passes user data to callbacks depending on the
+NeoVala automatically passes user data to callbacks depending on the
 context. There are mainly two techniques for passing a callback. The
 first is by passing an instance method:
 
@@ -264,7 +264,7 @@ first is by passing an instance method:
 the_method (some_instance.some_method);
 ```
 
-In this case Vala will automatically pass some_instance as user data, so
+In this case NeoVala will automatically pass some_instance as user data, so
 that when some_method is called "this" exists in the method scope.
 
 The other way to provide custom user data is to use closures:
@@ -274,21 +274,21 @@ var some_var = ...;
 the_method (() => { use some_var });
 ```
 
-Vala automatically creates the user data with all the variables captured
+NeoVala automatically creates the user data with all the variables captured
 by the closure, so that they exist at the time when the callback is
 called.
 
 ## I have a config.vapi binding for config.h, but it is not the first file included
 
-Vala doesn't know that your binding should be included first. However,
+NeoVala doesn't know that your binding should be included first. However,
 you can tell your C compiler to include arbitrary files first by using
-`-include config.h` argument. With vala, you could use `vala -X
+`-include config.h` argument. With NeoVala, you could use `NeoVala -X
 -include config.h` to pass this argument to the C compiler.
 
 ## How can I fix CC warnings?
 
 Unfortunately you can't usually, and you can ignore CC warnings safely
-most of the time. You only want to look for Vala warnings usually.
+most of the time. You only want to look for NeoVala warnings usually.
 
 ## Why don't you use .typelib instead of .gir?
 
@@ -303,15 +303,15 @@ list some of these
 
 The .gir files are produced by libraries, while the .vapi are produced
 with `vapigen` using the .gir plus metadata files. These are the reasons
-why vala developers highly suggest using the .vapi instead of the .gir:
+why NeoVala developers highly suggest using the .vapi instead of the .gir:
 
 1.  Parsing .gir files is way slower because the gir parser is not much
-    optimized. The .vapi representation is vala code thus it doesn't
+    optimized. The .vapi representation is NeoVala code thus it doesn't
     need particular processing compared to the .gir. Remember that .gir
-    is a different language that needs to be transformed into vala.
+    is a different language that needs to be transformed into NeoVala.
 2.  Parsing a .gir file does also involve parsing the dependant .gir
     files, which means having the necessary metadata for all the .gir
-    files, which neither vala nor libraries distribute (not yet).
+    files, which neither NeoVala nor libraries distribute (not yet).
 3.  With a .vapi file you have a human readable representation of how
     vapigen interprets the .gir file plus metadata. So it serves as
     documentation for yourself, instead of going wild guessing the name
@@ -334,9 +334,9 @@ or link to a system-wide version.
 
 Perhaps the most significant advantage is that it is possible that the
 "upgraded" bindings will include a backwards-incompatible change which
-can break your project. Such changes were common when Vala was younger
+can break your project. Such changes were common when NeoVala was younger
 but these days such changes are exceedingly rare, particularly for
-bindings distributed with Vala or generated from GObject Introspection
+bindings distributed with NeoVala or generated from GObject Introspection
 repositories.
 
 Probably the biggest disadvantage is that you will not automatically
@@ -348,8 +348,8 @@ of the bindings your software uses.
 
 Of course, sometimes it isn't really feasible to depend on the
 system-wide binding because there isn't one installed. While we
-generally prefer for Vala bindings to be distributed with the project
-they bind, or with Vala itself for some popular libraries, third-party
+generally prefer for NeoVala bindings to be distributed with the project
+they bind, or with NeoVala itself for some popular libraries, third-party
 bindings generally aren't installed system-wide and including a local
 copy is considered the preferred method of use. For example, the
 [vala-extra-vapis](https://gitlab.gnome.org/GNOME/vala-extra-vapis)

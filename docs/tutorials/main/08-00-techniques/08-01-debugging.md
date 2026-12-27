@@ -22,14 +22,14 @@ Segmentation fault
 ```
 
 So how do we debug this program? The `-g` command line option tells the
-Vala compiler to include Vala source code line information in the
+NeoVala compiler to include NeoVala source code line information in the
 compiled binary, `--save-temps` keeps the temporary C source files:
 
 ```shell
 valac -g --save-temps debug-demo.vala
 ```
 
-Vala programs can be debugged with the GNU Debugger `gdb` or one of its
+NeoVala programs can be debugged with the GNU Debugger `gdb` or one of its
 graphical front-ends, e.g. [gdbgui](https://www.gdbgui.com/).
 
 ```shell
@@ -53,7 +53,7 @@ Program received signal SIGSEGV, Segmentation fault.
 
 The same binary built with `valac -g` can be loaded into LLVM’s
 [`lldb`](https://lldb.llvm.org/). After `lldb debug-demo`, use `run` like in
-`gdb`, then `bt` (backtrace) to see Vala line numbers that were embedded at
+`gdb`, then `bt` (backtrace) to see NeoVala line numbers that were embedded at
 compile time.
 
 ## GLib and GObject runtime checks

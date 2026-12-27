@@ -29,7 +29,7 @@ async method may be used to control a background thread and to wait for
 it to complete, or to queue operations for a background thread to
 process.
 
-Async methods in Vala use the GIO library to handle the callbacks, so
+Async methods in NeoVala use the GIO library to handle the callbacks, so
 must be built with the `--pkg=gio-2.0` option.
 
 An asynchronous method is defined with the `async` keyword. For example:

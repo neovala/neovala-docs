@@ -5,7 +5,7 @@ changed during the running of the program. These are known as constants.
 Data can also be allocated using two other schemes: the stack and the
 heap. These three schemes need to be understood when writing a binding.
 The main reason is so heap memory is allocated and deallocated properly
-by Vala code when using the binding, but also to make sure the binding
+by NeoVala code when using the binding, but also to make sure the binding
 doesn't apply heap rules to the other two schemes.
 
 To better understand these three schemes it is helpful to analyse how

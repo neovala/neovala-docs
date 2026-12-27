@@ -1,6 +1,6 @@
 # 3.1.2. Formatting
 
-Vala's documentation comment formatting syntax is inspired by wiki
+NeoVala's documentation comment formatting syntax is inspired by wiki
 markup ([wikitext](https://en.wikipedia.org/wiki/Help:Wikitext)).
 
 ::: info Note
@@ -186,7 +186,7 @@ Only local images can be used
 
 ```vala
 /**
- * [[https://vala.dev|Vala]] [[https://vala.dev]]
+ * [[https://neovala.dev/|Vala]] [[https://neovala.dev/]]
  *
  * {{/assets/logo.png}} {{/assets/logo.png|alt-message}}
  */
@@ -194,7 +194,7 @@ Only local images can be used
 
 ### 3.1.2.5.2. Output
 
-[Vala](https://vala.dev) [https://vala.dev](https://vala.dev)
+[NeoVala](https://neovala.dev/) [https://neovala.dev/](https://neovala.dev/)
 
 ![image](assets/logo.png)
 ![alt-message](assets/logo.png)

@@ -28,7 +28,7 @@ class Demo : Window
 }
 ```
 
-Vala
+NeoVala
 
 ```vala
 using Gtk;
@@ -55,7 +55,7 @@ class Demo : Window {
 }
 ```
 
-Vala's GTK+ API is very close to the original GTK+ API. In fact,
+NeoVala's GTK+ API is very close to the original GTK+ API. In fact,
 you're using GTK+ functions directly, only with different syntax.
 
 See

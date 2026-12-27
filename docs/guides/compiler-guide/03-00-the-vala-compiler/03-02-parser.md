@@ -1,14 +1,14 @@
 # 3.2. Parser
 
-The parser reads Vala and VAPI code and outputs an AST. In the eyes of
-the parser, Vala and VAPI are the same thing. The difference to us is
+The parser reads NeoVala and VAPI code and outputs an AST. In the eyes of
+the parser, NeoVala and VAPI are the same thing. The difference to us is
 that VAPI files never have method definitions, but the parser will read
 pretty much everything as long as it seems syntactically correct. Most
 errors are caught later by the **Semantic Analyzer**.
 
 ::: info Note
 
-Before 0.3.1, Vala's parser was the classic flex scanner and Bison LALR
+Before 0.3.1, NeoVala's parser was the classic flex scanner and Bison LALR
 parser combination. But as of [Commit eba85a](http://git.gnome.org/browse/vala/commit/?id=eba85accb7d719808c26d2624ed04d81c4b7c3ab),
 the parser is a hand-crafted recursive descent parser. The parser is in
 `vala/valaparser.vala` and its lexer is in `vala/valascanner.vala`.
@@ -24,7 +24,7 @@ called by `Vala.Compiler.run ()` (`compiler/valacompiler.vala`).
 `CodeVisitor` is an abstract base class which provides 75 empty virtual
 methods for each kind of code node. A class which inherits `CodeVisitor`
 is supposed to do some kind of processing of the code tree. Here are all
-the `CodeVisitor` classes in Vala:
+the `CodeVisitor` classes in NeoVala:
 
 ::: info Note
 All of these classes are found in the `vala` directory, following the
@@ -47,7 +47,7 @@ public class Vala.SymbolResolver : CodeVisitor
 ```
 
 `CodeVisitor` works closely with the different `Vala.CodeNode` classes to
-traverse the code tree. Here are all the code node types in Vala grouped
+traverse the code tree. Here are all the code node types in NeoVala grouped
 by superclass:
 
 ```vala
@@ -325,7 +325,7 @@ When an error with the parsing has been detected either of the following can hap
 - `Vala.Parser.report_parse_error` method is called - The error is printed to the console and the error count in the context is incremented by 1
 - A `ParseError` is thrown, which will be pasesd up the call stack until a `parse_` function catches the error, possibly calling the `Vala.Parser.report_parse_error` method.
 
-## 3.2.4. Grammar of Vala (BNF Notation)
+## 3.2.4. Grammar of NeoVala (BNF Notation)
 
 This grammar is hand-generated from `Vala.Parser`. Sometimes the structure
 of this grammar diverges slightly from the code, for example optional
@@ -663,7 +663,7 @@ expression_statement ::= statement_expression ";"
 
 ### 3.2.5.1. What the Parser Does With Attributes
 
-An attribute in Vala source code is written as `[Name (key = value, ...)]` in
+An attribute in NeoVala source code is written as `[Name (key = value, ...)]` in
 front of a declaration. `Vala.Parser.parse_attributes ()`
 (`vala/valaparser.vala`) reads that syntax and turns each one into a
 `Vala.Attribute` node (`vala/valaattribute.vala`), which holds nothing more than
@@ -686,7 +686,7 @@ data hanging off the code tree.
 The one exception is the `Vala.Attribute` constructor itself, which does a
 small piece of immediate interpretation as each attribute node is built: if the
 attribute is named `Deprecated` or `Experimental` - both superseded by
-`[Version (...)]`, see [3.4.4](./03-04-semantic-analyzer#3-4-4-attributes) -
+`[Version (...)]`, see [3.4.4](./03-04-semantic-analyzer#_3-4-4-attributes) -
 it calls `Report.deprecated ()` right away.
 
 ### 3.2.5.2. Attributes Are Read On Demand, Not Processed In One Pass
@@ -703,7 +703,7 @@ where it needs them, through generic accessor methods defined on
   `get_attribute_double ()` and `get_attribute_bool ()`, each of which takes a
   default value to fall back on when the attribute or argument is absent
 - matching `set_attribute*` methods, used by code that constructs symbols
-  programmatically rather than from Vala source
+  programmatically rather than from NeoVala source
 
 These simply look up the raw `Vala.Attribute` in the node's `attributes` list
 and read the requested argument out of its string map. Because interpretation is
@@ -717,13 +717,13 @@ Each of the following stages of the compiler has its own "Attributes" section
 describing what it reads and why, since which attributes matter - and what
 they're used for - changes from one stage to the next:
 
-- [3.3.3. Attributes](./03-03-symbol-resolution#3-3-3-attributes) - Symbol Resolution
-- [3.4.4. Attributes](./03-04-semantic-analyzer#3-4-4-attributes) - Semantic Analyzer
-- [3.5.3. Attributes](./03-05-flow-analyzer#3-5-3-attributes) - Flow Analyzer
-- [3.6.2. Attributes](./03-06-c-code-generation#3-6-2-attributes) - C Code Generation
-- [6.1.2. Attributes](../06-00-other-tools#6-1-2-attributes) - vapigen
+- [3.3.3. Attributes](./03-03-symbol-resolution#_3-3-3-attributes) - Symbol Resolution
+- [3.4.4. Attributes](./03-04-semantic-analyzer#_3-4-4-attributes) - Semantic Analyzer
+- [3.5.3. Attributes](./03-05-flow-analyzer#_3-5-3-attributes) - Flow Analyzer
+- [3.6.2. Attributes](./03-06-c-code-generation#_3-6-2-attributes) - C Code Generation
+- [6.1.2. Attributes](../06-00-other-tools#_6-1-2-attributes) - vapigen
 
-### 3.2.5.3. Attributes Recognized by Vala
+### 3.2.5.3. Attributes Recognized by NeoVala
 
 The `valac_default_attrs` list in `vala/valausedattr.vala` is the authoritative
 record of what the compiler accepts, since it is exactly what `Vala.UsedAttr`

@@ -10,14 +10,14 @@ void main () {
 }
 ```
 
-Of course, that is a Vala *Hello World* program. I expect you can recognise some parts of it well enough, but just to be thorough I shall go through it step by step.
+Of course, that is a NeoVala *Hello World* program. I expect you can recognise some parts of it well enough, but just to be thorough I shall go through it step by step.
 
 ```vala
 void main () {
 }
 ```
 
-This is the start of a method definition. A method is a function related to a type of object that can be executed on an object of that type. The fact that this method is called `main` and has the signature it does means that Vala will recognise it as the entry point for the program. `void` is the return type of the method, which means that the method does not return any value.
+This is the start of a method definition. A method is a function related to a type of object that can be executed on an object of that type. The fact that this method is called `main` and has the signature it does means that NeoVala will recognise it as the entry point for the program. `void` is the return type of the method, which means that the method does not return any value.
 
 ```vala
 void main () {
@@ -31,7 +31,7 @@ In some real-word projects people prefer `stdout.printf ()` instead: it works li
 
 ## Main Method Variants
 
-There are several ways to write a `main` method in Vala. The following are all valid.
+There are several ways to write a `main` method in NeoVala. The following are all valid.
 
 The examples above use `print ()` to keep the first program small. When you need formatted output or want to match common library style, use `stdout.printf ()` as in [2.9. Input / Output](02-00-basics/02-09-input-output).
 
@@ -70,7 +70,7 @@ public class Main {
 
 ## 1.2. Compile and Run
 
-Assuming you have Vala installed, then all it takes to compile and
+Assuming you have NeoVala installed, then all it takes to compile and
 execute this program is:
 
 ```shell
@@ -78,7 +78,7 @@ valac hello.vala
 ./hello
 ```
 
-`valac` is the Vala compiler, which will compile your Vala code into a
+`valac` is the NeoVala compiler, which will compile your NeoVala code into a
 binary. The resulting binary will have the same name as the source file
 and can then be directly executed on the machine. You can probably guess
 the output.
@@ -89,7 +89,7 @@ and solution.
 
 ## 1.3. Running as a Script
 
-On Unix-like operating systems, you can also run a Vala source file directly as a script. 
+On Unix-like operating systems, you can also run a NeoVala source file directly as a script. 
 This is achieved by adding a 'shebang' line at the very beginning of the file. 
 For example, you could save the "Hello, World" program as `hello.vala` with the following content:
 
@@ -113,6 +113,6 @@ Now you can run it directly from your terminal:
 ./hello.vala
 ```
 
-This will produce the same "Hello, World" output. Behind the scenes, the system invokes the Vala compiler to compile the source code into a temporary binary file, and then executes that binary.
+This will produce the same "Hello, World" output. Behind the scenes, the system invokes the NeoVala compiler to compile the source code into a temporary binary file, and then executes that binary.
 
 Simpler console-oriented Hello World and related snippets: [Basic Samples](../../sample-code/language-features-and-introductory-samples/basic-samples).

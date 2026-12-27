@@ -15,7 +15,7 @@ void Method(double d, int i, Foo foo)
 }
 ```
 
-Vala: reference type parameters are implicitly checked for `null` unless
+NeoVala: reference type parameters are implicitly checked for `null` unless
 they are marked nullable with `?`, so you don't have to check them
 manually. Methods may have preconditions:
 
@@ -28,7 +28,7 @@ void method (double d, int i, Foo foo)
 }
 ```
 
-Vala additionally supports postcontditions for checking the return
+NeoVala additionally supports postcontditions for checking the return
 value:
 
 ```vala

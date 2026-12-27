@@ -1,6 +1,6 @@
 # GValue Sample
 
-This sample shows [`GLib.Value`](https://valadoc.org/gobject-2.0/GLib.Value.html): Vala can assign
+This sample shows [`GLib.Value`](https://valadoc.org/gobject-2.0/GLib.Value.html): NeoVala can assign
 plain values into a `Value`, reset it, and read values back with casts.
 
 Save as `valuesample.vala`:

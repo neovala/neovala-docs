@@ -2,7 +2,7 @@
 
 ## 6.2.1. Compilation and linking using Command Line
 
-Vala is not yet capable of directly creating dynamic or static
+NeoVala is not yet capable of directly creating dynamic or static
 libraries. To create a library, proceed with the `-c` (compile only)
 switch and link the object files with your favorite linker, i.e.
 `libtool` or `ar`.
@@ -22,7 +22,7 @@ gcc -o my-best-library.so --shared -fPIC ...(compiled C code files)...
 
 ### 6.2.1.1. Example
 
-The following is an example of how to write a simple library in Vala,
+The following is an example of how to write a simple library in NeoVala,
 and also to compile and test it locally without having to install it
 first.
 

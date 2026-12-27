@@ -24,7 +24,7 @@ try {
 }
 ```
 
-Vala: checked exceptions, Vala terminology: _errors_, not
+NeoVala: checked exceptions, NeoVala terminology: _errors_, not
 class-based, no wrapping
 
 ```vala

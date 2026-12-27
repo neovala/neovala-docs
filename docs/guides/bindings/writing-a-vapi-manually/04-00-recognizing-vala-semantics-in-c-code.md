@@ -1,11 +1,11 @@
-# 4. Recognizing Vala Semantics in C Code
+# 4. Recognizing NeoVala Semantics in C Code
 
-An important difference between C and Vala is that Vala is more
+An important difference between C and NeoVala is that NeoVala is more
 semantically expressive. For instance, in C _char*_ can
 mean several things. It could be a string, an array, a pointer to a
 single character, an out parameter returning a character, a pointer to a
 character that will be modified by the routine. It is also completely
-unclear if this pointer can be null. Vala expresses these differences
+unclear if this pointer can be null. NeoVala expresses these differences
 syntactically, so writing the binding requires understanding the intent
 of the original code.
 

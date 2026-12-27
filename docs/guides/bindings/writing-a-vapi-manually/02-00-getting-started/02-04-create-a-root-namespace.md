@@ -11,7 +11,7 @@ namespace Foo {
 }
 ```
 
-The binding can then either be used in a Vala program by prefixing the
+The binding can then either be used in a NeoVala program by prefixing the
 namespace, e.g.:
 
 ```vala

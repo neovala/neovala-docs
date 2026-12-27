@@ -1,6 +1,6 @@
 # 7.6. Parameters of Variable Type (Generics)
 
-Vala's generics can be applied to C functions using void pointers as
+NeoVala's generics can be applied to C functions using void pointers as
 generic value arguments. Memory management and generics tend not to get
 along well, so it may be beneficial to avoid this situation where
 possible. In particular, generic structs that own instances of the
@@ -50,7 +50,7 @@ public void sort<T> (T[] array, FooFunc<T> compare);
 ## 7.6.2. Generic Classes and Structs
 
 If a data structure is container-like, then it may be possible to bind
-the structure using generics. However, Vala's assumptions about generic
+the structure using generics. However, NeoVala's assumptions about generic
 structures are rather rigid, so this may be impossible.
 
 -   Create a type variable over the class.
@@ -60,7 +60,7 @@ structures are rather rigid, so this may be impossible.
     argument if `simple_generics` is supplied. If the constructor takes
     no arguments, convert all constructors to static methods with
     `simple_generics`.
--   Verify all ownership. When Vala emits `simple_generics` code of an
+-   Verify all ownership. When NeoVala emits `simple_generics` code of an
     `owned` variable, it always passes the destructor. Frequently, C
     programs are written where the destructor is passed once in the
     constructor. In this case, set the destructor to be null, and insist

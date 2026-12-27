@@ -1,6 +1,6 @@
 # 3.2. Construction
 
-Vala supports two construction schemes that both target the same GObject type system:
+NeoVala supports two construction schemes that both target the same GObject type system:
 - Java/C#-style constructors (named creation methods with bodies where you assign fields and call helpers)
 - GObject-style construction (`Object (...)`, **construct properties**, and `construct { }` blocks).
 
@@ -14,10 +14,10 @@ Combining both is common in real code: named constructors provide a clear call s
 
 ## Java/C#-style constructors
 
-Vala does not support constructor overloading for the same reasons that
+NeoVala does not support constructor overloading for the same reasons that
 method overloading is not allowed, which means a class may not have
 multiple constructors with the same name. However, this is no problem
-because Vala supports named constructors. If you want to offer
+because NeoVala supports named constructors. If you want to offer
 multiple constructors you may give them different name additions:
 
 ```vala
@@ -134,7 +134,7 @@ In some cases you may also want to perform some action - not when
 instances of a class are created - but when the class itself is created
 by the GObject runtime. In GObject terminology we are talking about a
 snippet of code run inside the `class_init` function for the class in
-question. In Java this is known as **static initializer blocks**. In Vala
+question. In Java this is known as **static initializer blocks**. In NeoVala
 this looks like:
 
 ```vala

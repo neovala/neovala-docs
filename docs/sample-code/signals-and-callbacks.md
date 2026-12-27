@@ -150,7 +150,7 @@ class Sub : Demo {
 
 If you're coming from a GObject/C background you might be wondering
 how to pass a `user_data` argument to a signal handler.
-The answer is: Vala uses the `user_data` argument
+The answer is: NeoVala uses the `user_data` argument
 implicitly in the generated C code, either for the
 context of a closure or for the instance reference (`this`) of
 an instance method. So you can just access either

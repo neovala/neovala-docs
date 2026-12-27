@@ -10,7 +10,7 @@ public class Foo {
 }
 ```
 
-Vala: destructors, deterministic
+NeoVala: destructors, deterministic
 
 ```vala
 public class Foo : Object {

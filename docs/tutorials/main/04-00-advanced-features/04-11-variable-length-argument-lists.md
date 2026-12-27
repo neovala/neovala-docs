@@ -1,6 +1,6 @@
 # 4.11. Variable-Length Argument Lists
 
-Vala supports C-style variable-length argument lists ("varargs") for
+NeoVala supports C-style variable-length argument lists ("varargs") for
 methods. They are declared with an ellipsis ("...") in the method
 signature. A method with varargs requires at least one fixed argument:
 
@@ -43,14 +43,14 @@ void main () {
 ```
 
 It checks for `null` as a sentinel to recognize the end of the varargs
-list. Vala always implicitly passes `null` as the last argument of a
+list. NeoVala always implicitly passes `null` as the last argument of a
 varargs method call.
 
 Varargs have a serious drawback that you should be aware of: they are
 not type-safe. The compiler can't tell you whether you are passing
 arguments of the right type to the method or not. That's why you should
 consider using varargs only if you have a good reason, for example:
-providing a convenience function for C programmers using your Vala
+providing a convenience function for C programmers using your NeoVala
 library, binding a C function. Often an array argument is a better
 choice.
 

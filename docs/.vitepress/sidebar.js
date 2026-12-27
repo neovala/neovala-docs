@@ -69,7 +69,7 @@ export const sidebar = {
                                         ],
                                     },
                                     {
-                                        text: "3. Using Vala's Automatic Memory Management",
+                                        text: "3. Using NeoVala's Automatic Memory Management",
                                         link: "/guides/bindings/writing-a-vapi-manually/03-00-using-auto-memory-management",
                                         items: [
                                             {
@@ -81,7 +81,7 @@ export const sidebar = {
                                                 link: "/guides/bindings/writing-a-vapi-manually/03-00-using-auto-memory-management/03-02-constants-the-stack-and-the-heap-in-c",
                                             },
                                             {
-                                                text: '3.3. The Concept of "Ownership" in Vala',
+                                                text: '3.3. The Concept of "Ownership" in NeoVala',
                                                 link: "/guides/bindings/writing-a-vapi-manually/03-00-using-auto-memory-management/03-03-the-concept-of-ownership-in-vala",
                                             },
                                             {
@@ -91,7 +91,7 @@ export const sidebar = {
                                         ],
                                     },
                                     {
-                                        text: "4. Recognizing Vala Semantics in C Code",
+                                        text: "4. Recognizing NeoVala Semantics in C Code",
                                         link: "/guides/bindings/writing-a-vapi-manually/04-00-recognizing-vala-semantics-in-c-code",
                                         items: [
                                             {
@@ -153,7 +153,7 @@ export const sidebar = {
                                                 link: "/guides/bindings/writing-a-vapi-manually/05-00-fundamentals-of-binding-a-c-function/05-06-default-values-and-changing-an-argument-s-position",
                                             },
                                             {
-                                                text: "5.7. Adapting a Signature with a Vala Wrapper",
+                                                text: "5.7. Adapting a Signature with a NeoVala Wrapper",
                                                 link: "/guides/bindings/writing-a-vapi-manually/05-00-fundamentals-of-binding-a-c-function/05-07-adapting-a-signature-with-a-vala-wrapper",
                                             },
                                             {
@@ -175,7 +175,7 @@ export const sidebar = {
                                         ],
                                     },
                                     {
-                                        text: "6. Adding Vala Friendly Semantics",
+                                        text: "6. Adding NeoVala Friendly Semantics",
                                         link: "/guides/bindings/writing-a-vapi-manually/06-00-adding-vala-friendly-semantics",
                                         items: [
                                             {
@@ -373,11 +373,11 @@ export const sidebar = {
                                 link: "/guides/compiler-guide/02-00-environment-setup",
                             },
                             {
-                                text: "3. The Vala Compiler",
+                                text: "3. The NeoVala Compiler",
                                 link: "/guides/compiler-guide/03-00-the-vala-compiler",
                                 items: [
                                     {
-                                        text: "3.1. Vala in a Nutshell",
+                                        text: "3.1. NeoVala in a Nutshell",
                                         link: "/guides/compiler-guide/03-00-the-vala-compiler/03-01-vala-in-a-nutshell",
                                     },
                                     {
@@ -407,7 +407,7 @@ export const sidebar = {
                                 ],
                             },
                             {
-                                text: "4. Vala Bindings - VAPI",
+                                text: "4. NeoVala Bindings - VAPI",
                                 link: "/guides/compiler-guide/04-00-vala-bindings-vapi",
                             },
                             {
@@ -435,7 +435,7 @@ export const sidebar = {
             ],
             '/guides/vala-for-csharp-programmers': [
                     {
-                        text: "Vala for C# Programmers",
+                        text: "NeoVala for C# Programmers",
                         link: "/guides/vala-for-csharp-programmers",
                         items: [
                             {
@@ -595,7 +595,7 @@ export const sidebar = {
             ],
             '/guides/vala-for-java-programmers': [
                     {
-                        text: "Vala for Java Programmers",
+                        text: "NeoVala for Java Programmers",
                         link: "/guides/vala-for-java-programmers",
                         items: [
                             {
@@ -855,7 +855,7 @@ export const sidebar = {
                                 link: "/guides/syntax-guide",
                             },
                             {
-                                text: "Vala on Windows",
+                                text: "NeoVala on Windows",
                                 link: "/guides/vala-on-windows",
                             },
                         ],
@@ -864,11 +864,11 @@ export const sidebar = {
                         text: "Coming from Other Languages",
                         items: [
                             {
-                                text: "Vala for C# Programmers",
+                                text: "NeoVala for C# Programmers",
                                 link: "/guides/vala-for-csharp-programmers",
                             },
                             {
-                                text: "Vala for Java Programmers",
+                                text: "NeoVala for Java Programmers",
                                 link: "/guides/vala-for-java-programmers",
                             },
                         ],
@@ -940,7 +940,7 @@ export const sidebar = {
                         link: "/sample-code/basics",
                         items: [
                             {
-                                text: "Vala Collections: libgee",
+                                text: "NeoVala Collections: libgee",
                                 link: "/sample-code/basics/gee-samples",
                                 items: [
                                     {
@@ -1524,7 +1524,7 @@ export const sidebar = {
                                             link: "/tutorials/main/06-00-libraries/06-04-abi-and-api-design-choices",
                                         },
                                         {
-                                            text: "6.5. Binding to Vala Libraries from Other Languages",
+                                            text: "6.5. Binding to NeoVala Libraries from Other Languages",
                                             link: "/tutorials/main/06-00-libraries/06-05-binding-to-vala-libraries-from-other-languages",
                                         },
                                         {

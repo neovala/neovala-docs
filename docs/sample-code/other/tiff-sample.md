@@ -2,7 +2,7 @@
 
 Read a TIFF image into an RGBA raster, then write a grayscale TIFF. Adapted from the archived GNOME Wiki page [Projects/Vala/TiffSample](https://wiki.gnome.org/Projects/Vala/TiffSample).
 
-The wiki used `error ()`, which throws in Vala; this version reports failures on `stderr` and returns a non-zero exit status instead.
+The wiki used `error ()`, which throws in NeoVala; this version reports failures on `stderr` and returns a non-zero exit status instead.
 
 ```vala
 using Tiff;

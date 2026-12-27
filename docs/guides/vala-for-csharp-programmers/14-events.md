@@ -35,7 +35,7 @@ class Demo
 }
 ```
 
-Vala: signals
+NeoVala: signals
 
 ```vala
 class Foo {
@@ -59,7 +59,7 @@ class Demo {
 
 No extra delegate declaration, signals can be emitted directly (no null
 checking necessary). Use `.connect ()` and `.disconnect ()` instead of
-`+=` and `-=`. Both is possible in Vala, however `+=` and `-=` may
+`+=` and `-=`. Both is possible in NeoVala, however `+=` and `-=` may
 become deprecated for signal connection.
 
 Signals do not support `add {}` and `remove {}` blocks.

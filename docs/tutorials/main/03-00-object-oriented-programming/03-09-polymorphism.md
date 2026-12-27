@@ -2,7 +2,7 @@
 
 **Polymorphism** describes the way in which the same object can be used as
 though it were more than one distinct type of thing. Several of the
-techniques already described here suggest how this is possible in Vala:
+techniques already described here suggest how this is possible in NeoVala:
 An instance of a class may be used as an instance of a superclass, or of
 any implemented interfaces, without any knowledge of its actual type.
 
@@ -88,7 +88,7 @@ be `virtual`, and then subclasses can override as required.
 When writing a class, it is common to want to use functionality defined
 in a class you have inherited from. This is complicated where the method
 name is used more than once in the inheritance tree for your class. For
-this Vala provides the `base` keyword. The most common case is where you
+this NeoVala provides the `base` keyword. The most common case is where you
 have overridden a virtual method to provide extra functionality, but
 still need the parent class' method to be called. The following example
 shows this case:
@@ -100,7 +100,7 @@ public override void method_name () {
 }
 ```
 
-Vala also allows properties to be virtual:
+NeoVala also allows properties to be virtual:
 
 ```vala
 class SuperClass : GLib.Object {

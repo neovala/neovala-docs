@@ -1,8 +1,8 @@
 # 5. Internal libgee
 
-Currently the vala compiler repository uses its own internal copy of [libgee](https://gitlab.gnome.org/GNOME/libgee), located in [`vala/gee`](https://gitlab.gnome.org/GNOME/vala/-/tree/main/gee)
+Currently the NeoVala compiler repository uses its own internal copy of [libgee](https://gitlab.gnome.org/GNOME/libgee), located in [`vala/gee`](https://github.com/neovala/neovala/tree/main/gee)
 
-The copy was made to replace the use of GLib collections in the project ([See git commit 5a32f9e2](https://gitlab.gnome.org/GNOME/vala/-/commit/5a32f9e2108feff5cdc997fd79303e5f4e9b6175)). Internal libgee contains a subset of the features from external libgee. Some features get backported over time.
+The copy was made to replace the use of GLib collections in the project ([See git commit 5a32f9e2](https://github.com/neovala/neovala/commit/5a32f9e2108feff5cdc997fd79303e5f4e9b6175)). Internal libgee contains a subset of the features from external libgee. Some features get backported over time.
 
 There were issues preventing external libgee from being used in the compiler repository however, they have been resolved.
 

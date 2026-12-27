@@ -15,8 +15,19 @@ const blueprintGrammar = JSON.parse(
 
 /** Public site origin for absolute Open Graph URLs (no trailing slash). */
 const SITE_ORIGIN = (
-    process.env.VITEPRESS_SITE_ORIGIN ?? "https://docs.vala.dev"
+    process.env.VITEPRESS_SITE_ORIGIN ?? "https://docs.neovala.dev"
 ).replace(/\/+$/, "");
+
+/**
+ * Base path the site is served from. Defaults to the root; set VITEPRESS_BASE
+ * to build for a sub-path.
+ */
+const SITE_BASE = process.env.VITEPRESS_BASE ?? "/";
+
+/** @param {string} path Root-relative path of a file in docs/public. */
+function withSiteBase(path) {
+    return `${SITE_BASE.replace(/\/$/, "")}${path}`;
+}
 
 /** @param siteData Resolved VitePress site data (see SiteData in vitepress types). */
 function siteBasePrefix(siteData) {
@@ -60,7 +71,7 @@ function canonicalPageUrl(page, siteData, siteConfig) {
 /**
  * Absolute URL for a static asset under docs/public.
  * @param siteData Resolved VitePress site data.
- * @param {string} assetPath e.g. "/logo.png"
+ * @param {string} assetPath e.g. "/favicon.svg"
  */
 function absoluteAssetUrl(siteData, assetPath) {
     const path = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
@@ -146,18 +157,19 @@ function markdownToDescriptionSnippet(
 
 export default {
     // site-level options
+    base: SITE_BASE,
     lang: "en-US",
     license: "CC-BY-SA-4.0",
-    title: "Vala Documentation",
-    description: "Official documentation for the Vala programming language",
+    title: "NeoVala Documentation",
+    description: "Official documentation for the NeoVala programming language",
     head: [
-        [
-            "link",
-            {
-                rel: "icon",
-                href: "/favicon.png",
-            },
-        ],
+        ["meta", { name: "theme-color", content: "#7239b3" }],
+        ["meta", { name: "apple-mobile-web-app-title", content: "NeoVala" }],
+        ["link", { rel: "icon", type: "image/png", sizes: "96x96", href: withSiteBase("/favicon-96x96.png") }],
+        ["link", { rel: "icon", type: "image/svg+xml", href: withSiteBase("/favicon.svg") }],
+        ["link", { rel: "shortcut icon", href: withSiteBase("/favicon.ico") }],
+        ["link", { rel: "apple-touch-icon", sizes: "180x180", href: withSiteBase("/apple-touch-icon.png") }],
+        ["link", { rel: "manifest", href: withSiteBase("/site.webmanifest") }],
     ],
     transformPageData(pageData, { siteConfig }) {
         applySectionPrevNext(pageData, siteConfig);
@@ -183,7 +195,7 @@ export default {
     },
     transformHead({ page, siteData, siteConfig, title, description }) {
         const url = canonicalPageUrl(page, siteData, siteConfig);
-        const image = absoluteAssetUrl(siteData, "/logo.png");
+        const image = absoluteAssetUrl(siteData, "/img/neovala-hero-wide.png");
         const desc = description.replace(/\s+/g, " ").trim();
         const ogLocale = (siteData.lang || "en-US").replace(/-/g, "_");
         return [
@@ -194,8 +206,10 @@ export default {
             ["meta", { property: "og:site_name", content: siteData.title }],
             ["meta", { property: "og:locale", content: ogLocale }],
             ["meta", { property: "og:image", content: image }],
+            ["meta", { property: "og:image:width", content: "1200" }],
+            ["meta", { property: "og:image:height", content: "630" }],
             ["meta", { property: "og:image:alt", content: siteData.title }],
-            ["meta", { name: "twitter:card", content: "summary" }],
+            ["meta", { name: "twitter:card", content: "summary_large_image" }],
             ["meta", { name: "twitter:title", content: title }],
             ["meta", { name: "twitter:description", content: desc }],
             ["meta", { name: "twitter:image", content: image }],
@@ -212,17 +226,17 @@ export default {
     },
     themeConfig: {
         // theme-level options
-        logo: "/logo.png",
+        logo: "/favicon.svg",
         externalLinkIcon: true,
         socialLinks: [
             {
                 icon: "github",
-                link: "https://github.com/vala-lang/vala-docs",
+                link: "https://github.com/neovala/neovala-docs",
             },
         ],
         lastUpdated: true,
         editLink: {
-            pattern: "https://github.com/vala-lang/vala-docs/edit/main/docs/:path",
+            pattern: "https://github.com/neovala/neovala-docs/edit/main/docs/:path",
         },
         search: {
             provider: "local",
@@ -241,7 +255,7 @@ export default {
                     { text: "Tooling", link: "/tooling/build-systems" },
                     { text: "Genie", link: "/genie/" },
                     { text: "FAQ", link: "/faq" },
-                    { text: "About", link: "https://vala.dev/about/" },
+                    { text: "About", link: "https://neovala.dev/about/" },
                 ],
             },
         ],
@@ -274,7 +288,11 @@ export default {
          */
         function writeRedirect(destPath, targetUrl) {
             mkdirSync(dirname(destPath), { recursive: true });
-            writeFileSync(destPath, redirectHtmlFor(targetUrl));
+            // Root-relative targets need the site's base path in front.
+            const resolvedUrl = targetUrl.startsWith("/")
+                ? `${siteBasePrefix(siteConfig.site)}${targetUrl}`
+                : targetUrl;
+            writeFileSync(destPath, redirectHtmlFor(resolvedUrl));
         }
 
         /**

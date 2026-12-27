@@ -6,7 +6,7 @@ C#: mark nullable value types
 int? i = null;
 ```
 
-Vala: mark nullable reference type arguments and return values of
+NeoVala: mark nullable reference type arguments and return values of
 methods. They are non-nullable by default!
 
 ```vala

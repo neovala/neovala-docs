@@ -5,9 +5,9 @@ Visual Studio Code, but clients have now been developed for many other
 editors.
 
 Currently there are two active developing implementations of a language
-server for Vala:
+server for NeoVala:
 
--   [Vala Language Server](https://github.com/vala-lang/vala-language-server) -
+-   [NeoVala Language Server](https://github.com/vala-lang/vala-language-server) -
     designed for any editor that supports LSP, including VSCode, vim,
     and GNOME Builder. Fully compatible with Meson and
     `compile_commands.json`. Has diagnostics, robust completion,

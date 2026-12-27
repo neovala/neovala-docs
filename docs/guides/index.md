@@ -14,14 +14,14 @@
       <li><a href="design-patterns">Design Patterns</a></li>
       <li><a href="memory-management">Memory Management</a></li>
       <li><a href="syntax-guide">Syntax Guide</a></li>
-      <li><a href="vala-on-windows">Vala on Windows</a></li>
+      <li><a href="vala-on-windows">NeoVala on Windows</a></li>
     </ul>
   </li>
   <li>
     Coming from Other Languages
     <ul class="section-toc section-toc-sub">
-      <li><a href="vala-for-csharp-programmers">Vala for C# Programmers</a></li>
-      <li><a href="vala-for-java-programmers">Vala for Java Programmers</a></li>
+      <li><a href="vala-for-csharp-programmers">NeoVala for C# Programmers</a></li>
+      <li><a href="vala-for-java-programmers">NeoVala for Java Programmers</a></li>
     </ul>
   </li>
   <li>

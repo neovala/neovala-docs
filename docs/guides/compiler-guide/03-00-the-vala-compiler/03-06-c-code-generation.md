@@ -1,6 +1,6 @@
 # 3.6. C Code Generation
 
-In the previous Vala compiler steps, we verified that the validity of the Vala code. Now the compiler is ready to generate C code from the Vala source code.
+In the previous NeoVala compiler steps, we verified that the validity of the NeoVala code. Now the compiler is ready to generate C code from the NeoVala source code.
 
 In the `Vala.Compiler.run ()` (`compiler/valacompiler.vala`) method, the compiler will eventually call `Vala.CodeContext.codegen.emit ()` (`vala/valacodecontext.vala`) which starts the C code generation process.
 
@@ -20,11 +20,11 @@ Vala.CodeContext.codegen is a property for an instance of `Vala.CodeGenerator` (
 
 The actual code generation logic is contained in its subclasses. The direct subclass of `Vala.CodeGenerator` is `Vala.CCodeBaseModule` (`codegen/valaccodebasemodule.vala`). Which actually overrides the `Vala.CodeVisitor` methods.
 
-`Vala.CCodeBaseModule` contains the logic that provides the base functionality for generating C code from Vala code.
+`Vala.CCodeBaseModule` contains the logic that provides the base functionality for generating C code from NeoVala code.
 
 Inheritance is used to stack code generation functionality between subclasses, expanding on the method overrides of parent classes. are modules that provide functionality for the code generation process.
 
-`Vala.CCodeBaseModule` is a module that provides base functionality for the code generation process. For additional functionality, `Vala.CCodeStructModule` (`codegen/valaccodestructmodule.vala`) extends the `Vala.CCodeBaseModule` class, however the module specifically handles how C structs should be generated from Vala code. We keep stacking functionality using modules in the inheritance tree until we've reached the desired amount of functionality. That's where the instance types based on the profiles come in. They've implemented an appropriate amount of functionality to be able to generate code for those profiles.
+`Vala.CCodeBaseModule` is a module that provides base functionality for the code generation process. For additional functionality, `Vala.CCodeStructModule` (`codegen/valaccodestructmodule.vala`) extends the `Vala.CCodeBaseModule` class, however the module specifically handles how C structs should be generated from NeoVala code. We keep stacking functionality using modules in the inheritance tree until we've reached the desired amount of functionality. That's where the instance types based on the profiles come in. They've implemented an appropriate amount of functionality to be able to generate code for those profiles.
 
 ::: info Note
 All of the code generation modules (e.g. `CCodeArrayModule`, `CCodeAssignmentModule`, `GAsyncModule`, `GObjectModule`, and others) live in the `codegen` directory, following the `vala<class-name-lowercase>.vala` naming convention.
@@ -42,10 +42,10 @@ Here's the object hiearchy graph for the `Vala.GDBusServerModule` class:
 
 C code generation is the largest single consumer of attributes in the
 compiler, specifically of `CCode` - see
-[3.2.5. Attributes](./03-02-parser#3-2-5-attributes) for how attributes are
+[3.2.5. Attributes](./03-02-parser#_3-2-5-attributes) for how attributes are
 parsed and stored in general.
 
-Wherever a code generation module needs to know how a Vala symbol maps onto
+Wherever a code generation module needs to know how a NeoVala symbol maps onto
 C - its C identifier, header filename, type id, ref and unref functions and
 so on - it calls one of the `Vala.get_ccode_*()` functions in
 `codegen/valaccode.vala`, such as `Vala.get_ccode_name ()`,
@@ -59,9 +59,9 @@ generator needs as properties - `name`, `const_name`, `type_name`,
 `header_filenames`, `prefix`, `ref_function` and many more. Every property
 lazily reads the corresponding `CCode` argument from the node's raw
 `Vala.Attribute`, and, when that argument wasn't given in the source, computes
-a sensible default from the Vala symbol instead. So `[CCode (cname = "...")]`
+a sensible default from the NeoVala symbol instead. So `[CCode (cname = "...")]`
 overrides a C name that would otherwise be derived automatically from the
-Vala declaration's name.
+NeoVala declaration's name.
 
 `Vala.CodeNode` supports caching this generically: a node carries an
 `attributes_cache` array of `Vala.AttributeCache` slots, accessed with

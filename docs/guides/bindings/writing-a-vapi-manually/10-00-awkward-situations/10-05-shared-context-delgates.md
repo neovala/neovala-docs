@@ -8,7 +8,7 @@ void foo(void *context, void(*x)(int a, void *context), void(*y)(double a, void 
 ```
 
 Here, _x_ and _y_ are meant to share context,
-but Vala's delegates do not have a way of expressing this. However,
+but NeoVala's delegates do not have a way of expressing this. However,
 there is a workaround:
 
 ```vala

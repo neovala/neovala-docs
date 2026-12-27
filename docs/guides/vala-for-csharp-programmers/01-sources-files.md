@@ -2,4 +2,4 @@
 
 C#: `*.cs`
 
-Vala: `*.vala`
+NeoVala: `*.vala`

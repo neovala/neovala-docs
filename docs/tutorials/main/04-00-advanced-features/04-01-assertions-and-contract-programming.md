@@ -16,7 +16,7 @@ assertion methods within the GLib standard namespace, e.g.:
 `warn_if_reached ()`
 
 You might be tempted to use assertions in order to check method
-arguments for `null`. However, this is not necessary, since Vala does
+arguments for `null`. However, this is not necessary, since NeoVala does
 that implicitly for all parameters that are not marked with `?` as being
 **nullable**.
 
@@ -29,7 +29,7 @@ void method_name (Foo foo, Bar bar) {
 }
 ```
 
-Vala supports basic [contract programming](http://en.wikipedia.org/wiki/Contract_programming)
+NeoVala supports basic [contract programming](http://en.wikipedia.org/wiki/Contract_programming)
 features. A method may have preconditions (`requires`) and
 postconditions (`ensures`) that must be fulfilled at the beginning or
 the end of a method respectively:

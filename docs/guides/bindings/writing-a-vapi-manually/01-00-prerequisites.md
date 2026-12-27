@@ -7,7 +7,7 @@ To write the binding collect the following:
 -   the source, if possible
 -   examples or tutorials that you can use as tests for your binding
 
-If the library is written in C++, you cannot bind it to Vala unless
+If the library is written in C++, you cannot bind it to NeoVala unless
 there is a separate C binding of the C++ library (e.g., LLVM).
 
 If you are using vim, you may wish to add the following to your .vimrc:

@@ -16,7 +16,7 @@ new Foo(42);
 new Foo("hello");
 ```
 
-Vala: named constructors instead of constructor overloading
+NeoVala: named constructors instead of constructor overloading
 
 ```vala
 public class Foo : Object {

@@ -1,7 +1,7 @@
 # 7.3. Arrays
 
-Vala arrays are designed to match most of the C array semantics. Since C
-arrays, generally, have no explicit length, Vala needs special hints to
+NeoVala arrays are designed to match most of the C array semantics. Since C
+arrays, generally, have no explicit length, NeoVala needs special hints to
 know what to do. There are several cases for the length of an array,
 discussed below. For a parameter, a `CCode` attribute attached to that
 parameter controls the array's binding. For a return value, the `CCode`
@@ -9,7 +9,7 @@ attribute **of the method** controls the array's binding.
 
 ## 7.3.1. Array Length is Passed as an Argument
 
-By default, Vala assumes the first case and does the following
+By default, NeoVala assumes the first case and does the following
 transformation:
 
 ```vala
@@ -36,11 +36,11 @@ The `array_null_terminated` will assume the array is null terminated,
 like a string is, and set the array length automatically by iterating
 over the items in the array.
 
-Vala does not always null-terminate the arrays it creates, so don't rely
-on a Vala-declared array ending with a null element when passing it to C
+NeoVala does not always null-terminate the arrays it creates, so don't rely
+on a NeoVala-declared array ending with a null element when passing it to C
 code that expects one. For example, a `string[]` is null-terminated, but
 `uint[]` and `const string[]` arrays are not. If the C function needs a
-null-terminated array, make sure the array you pass in is one that Vala
+null-terminated array, make sure the array you pass in is one that NeoVala
 terminates, or add the terminating element yourself.
 
 ## 7.3.3. Array Length is a Constant Expression
@@ -53,7 +53,7 @@ context-free expression.
 ## 7.3.4. Array Length is Unknown
 
 If the array length is unknown, setting `array_length = false` in the
-`CCode` attribute will cause Vala to set the array's `.length` property
+`CCode` attribute will cause NeoVala to set the array's `.length` property
 to -1 and not pass the length when used as a parameter.
 
 ## 7.3.5. Array Length is Known by Some Awkward Means

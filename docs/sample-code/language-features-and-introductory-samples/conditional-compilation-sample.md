@@ -1,6 +1,6 @@
 # Conditional Compilation Sample
 
-Vala supports compile-time conditionals with `#if` / `#elif` / `#else` / `#endif`.
+NeoVala supports compile-time conditionals with `#if` / `#elif` / `#else` / `#endif`.
 This is **not** a full C-style macro preprocessor: it only selects code at
 compile time based on symbols defined with `valac -D`. 
 

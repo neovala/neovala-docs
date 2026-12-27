@@ -53,7 +53,7 @@
       <li><a href="02-00-basics/02-09-input-output#stdout">Stdout</a></li>
       <li><a href="02-00-basics/02-09-input-output#stderr">Stderr</a></li>
       <li><a href="02-00-basics/02-09-input-output#stdin">Stdin</a></li>
-      <li><a href="02-00-basics/02-09-input-output#opening-files">Opening Files</a></li>
+      <li><a href="02-00-basics/02-09-input-output#opening-files-file-streams">Opening Files</a></li>
     </ul>
   </li>
   <li>
